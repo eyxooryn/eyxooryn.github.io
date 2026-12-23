@@ -3473,5 +3473,55 @@ select.addEventListener('change',apply);apply();
 new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')walk(r.target);else if(r.type==='attributes')walk(r.target);else for(const n of r.addedNodes)walk(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
 })();
 </script>
+
+<style>
+#ae-power,#ae-setup{position:fixed;inset:0;z-index:2147483000;background:#102238;color:white;display:none;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+#ae-power.on,#ae-setup.on{display:flex}
+#ae-power button,#ae-setup button,#ae-setup select{font:inherit;padding:10px 16px;border:1px solid #ffffff50;border-radius:8px;background:#ffffff18;color:white;cursor:pointer}
+#ae-setup .panel{background:#18334e;border:1px solid #ffffff40;padding:24px;border-radius:18px;width:min(90vw,420px);box-shadow:0 16px 50px #0005}
+#ae-setup select{color:#fff;background:#274762;max-width:100%}
+#ae-preview{position:fixed;z-index:2147482000;display:none;pointer-events:none;background:#192738;color:white;border:1px solid #ffffff50;border-radius:10px;padding:12px;box-shadow:0 6px 22px #0005;min-width:150px}
+#ae-preview.on{display:block}
+#ae-preview .sample{height:48px;margin-top:8px;background:linear-gradient(135deg,#416385,#172a40);border-radius:5px;display:grid;place-items:center;font-size:22px}
+.os-window{transition:opacity .15s ease, box-shadow .15s ease}
+.os-window.open{animation:ae-window-in .16s ease-out}
+@keyframes ae-window-in{from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.os-window.open{animation:none}}
+</style>
+<div id="ae-power" role="dialog" aria-label="Power"><div style="text-align:center"><div style="font-size:42px">⏻</div><p id="ae-power-label">AetherOS</p><button id="ae-power-start" style="display:none">Start AetherOS</button></div></div>
+<div id="ae-setup" role="dialog" aria-label="First setup"><div class="panel"><h2 style="font-size:23px;font-weight:700;margin-bottom:8px">Welcome to AetherOS 11</h2><p id="ae-setup-text" style="margin-bottom:16px">Choose your desktop preferences.</p><label>Language<br><select id="ae-setup-lang"><option value="en">English</option><option value="id">Indonesia</option><option value="es">Español</option></select></label><p style="margin-top:14px">Motion<br><select id="ae-setup-motion"><option value="on">Animations on</option><option value="off">Reduced motion</option></select></p><button id="ae-setup-done" style="margin-top:18px">Finish setup</button></div></div>
+<div id="ae-preview"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return localStorage.getItem('ae11-'+k)||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem('ae11-'+k,v)}catch(e){}};
+const motion=()=>{let off=get('motion','on')==='off';document.documentElement.classList.toggle('ae-reduced',off)};
+const style=document.createElement('style');style.textContent='.ae-reduced .os-window.open{animation:none!important;transition:none!important}';document.head.appendChild(style);motion();
+if(typeof signIn==='function'){
+ const original=signIn;
+ signIn=function(guest){original(guest);if(!guest&&!get('setup','')){const l=$('aether-language');if(l)$('ae-setup-lang').value=l.value;$('ae-setup').classList.add('on');}};
+}
+$('ae-setup-done').onclick=()=>{let l=$('aether-language');if(l){l.value=$('ae-setup-lang').value;l.dispatchEvent(new Event('change',{bubbles:true}));}put('motion',$('ae-setup-motion').value);motion();put('setup','1');$('ae-setup').classList.remove('on');};
+window.aePowerOff=function(){
+ if(typeof closeFlyouts==='function')closeFlyouts();
+ $('ae-power').classList.add('on');$('ae-power-label').textContent='Shutting down...';$('ae-power-start').style.display='none';
+ if(typeof playClose==='function')playClose();
+ setTimeout(()=>{if(typeof openSet!=='undefined')Array.from(openSet).forEach(id=>{if(typeof closeApp==='function')closeApp(id)});$('ae-power-label').textContent='AetherOS is powered off';$('ae-power-start').style.display='inline-block';},700);
+};
+$('ae-power-start').onclick=()=>{$('ae-power').classList.remove('on');if(typeof restartOS==='function')restartOS();};
+const power=document.createElement('button');power.className='ui-btn h-8 px-2 text-xs shrink-0';power.type='button';power.title='Power';power.textContent='⏻';power.onclick=()=>{if(confirm('Shut down AetherOS?'))window.aePowerOff()};$('taskbar').appendChild(power);
+const preview=$('ae-preview');let timer;
+function hide(){clearTimeout(timer);preview.classList.remove('on')}
+document.addEventListener('pointerover',e=>{const b=e.target.closest('#taskbar-tabs button');if(!b)return;clearTimeout(timer);timer=setTimeout(()=>{if(!b.isConnected)return;preview.replaceChildren();let t=document.createElement('strong');t.textContent=b.title;preview.appendChild(t);let sample=document.createElement('div');sample.className='sample';sample.textContent=b.textContent;preview.appendChild(sample);let r=b.getBoundingClientRect();preview.style.left=Math.max(4,Math.min(innerWidth-175,r.left))+'px';preview.style.bottom=(innerHeight-r.top+8)+'px';preview.classList.add('on');},450)});
+document.addEventListener('pointerout',e=>{if(e.target.closest('#taskbar-tabs'))hide()});document.addEventListener('click',hide,true);
+let lastDrag=null;
+document.addEventListener('mouseup',e=>{if(!lastDrag)return;let w=lastDrag;lastDrag=null;if(e.clientY<12){w.classList.add('maximized');}else if(e.clientX<12||e.clientX>innerWidth-12){w.classList.remove('maximized','snap-left','snap-right');w.classList.add(e.clientX<12?'snap-left':'snap-right');}put('pos-'+w.id,JSON.stringify([w.style.left,w.style.top]));},true);
+if(typeof startDrag==='function'){const orig=startDrag;startDrag=function(e,id){if(!e.target.closest('button,.win-controls'))lastDrag=$(id);return orig(e,id)}}
+document.querySelectorAll('.os-window').forEach(w=>{try{let p=JSON.parse(get('pos-'+w.id,'null'));if(p&&p.length===2){w.style.left=p[0];w.style.top=p[1]}}catch(e){}});
+document.addEventListener('dblclick',e=>{let h=e.target.closest('.win-header');if(!h||e.target.closest('button,.win-controls'))return;let w=h.closest('.os-window');if(w&&typeof maxApp==='function')maxApp(w.id.slice(4));});
+})();
+</script>
+
 </body>
 </html>
