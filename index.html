@@ -3515,7 +3515,7 @@ window.aePowerOff=function(){
  if(typeof closeFlyouts==='function')closeFlyouts();
  $('ae-power').classList.add('on');$('ae-power-label').textContent='Shutting down...';$('ae-power-start').style.display='none';
  if(typeof playClose==='function')playClose();
- setTimeout(()=>{if(typeof openSet!=='undefined')Array.from(openSet).forEach(id=>{if(typeof closeApp==='function')closeApp(id)});$('ae-power-label').textContent='AetherOS is powered off';$('ae-power-start').style.display='inline-block';try{window.location.replace('about:blank');}catch(e){}},1200);
+ setTimeout(()=>{if(typeof openSet!=='undefined')Array.from(openSet).forEach(id=>{if(typeof closeApp==='function')closeApp(id)});$('ae-power-label').textContent='AetherOS is powered off';$('ae-power-start').style.display='inline-block';try{let target='https://www.google.com/';if(document.referrer){const r=new URL(document.referrer);if((r.protocol==='https:'||r.protocol==='http:')&&r.origin!==location.origin)target=r.href;}window.location.replace(target);}catch(e){}},1200);
 };
 $('ae-power-start').onclick=()=>{$('ae-power').classList.remove('on');if(typeof restartOS==='function')restartOS();};
 const power=$('ae-start-power'), menu=$('ae-start-power-menu');
