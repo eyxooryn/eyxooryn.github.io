@@ -435,6 +435,25 @@ const shapes={
 '❓':'<circle cx="12" cy="12" r="10" fill="#578fd1"/><text x="12" y="17" text-anchor="middle" font-size="15" fill="white">?</text>',
 'ℹ️':'<circle cx="12" cy="12" r="10" fill="#578fd1"/><text x="12" y="17" text-anchor="middle" font-size="15" fill="white">i</text>'
 };
+// Additional system icons, independent of the platform emoji font.
+Object.assign(shapes, {
+'📄':'<path d="M5 2h10l5 5v15H5z" fill="#dce8f5"/><path d="M15 2v6h5M8 12h9m-9 4h9" stroke="#6887a8" fill="none"/>',
+'📸':'<rect x="2" y="7" width="20" height="14" rx="3" fill="#6689ae"/><path d="M7 7l2-4h6l2 4" fill="#91b4d2"/><circle cx="12" cy="14" r="5" fill="#253e59"/><circle cx="12" cy="14" r="3" fill="#8ed5ff"/>',
+'🔑':'<circle cx="8" cy="8" r="6" fill="#e9b64d"/><circle cx="8" cy="8" r="2.5" fill="#fff2b6"/><path d="m12 12 9 9m-5-5 3-3m-1 6 3-3" stroke="#c28a32" stroke-width="3"/>',
+'🧩':'<path d="M3 5h6c-2-5 7-5 5 0h7v6c-5-2-5 7 0 5v5h-7c2-5-7-5-5 0H3z" fill="#8d80db"/>',
+'🌤️':'<circle cx="9" cy="9" r="6" fill="#f5c34f"/><path d="M5 20a5 5 0 0 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1 0 8z" fill="#b6d5ed"/>',
+'🌦️':'<path d="M4 15a5 5 0 0 1 2-10 7 7 0 0 1 13 3 4 4 0 0 1 0 8z" fill="#9db8d3"/><path d="m8 18-2 4m8-4-2 4m8-4-2 4" stroke="#4ca7ed" stroke-width="2"/>',
+'🌙':'<path d="M19 17A9 9 0 0 1 8 3a10 10 0 1 0 11 14z" fill="#e6c76a"/>',
+'❄️':'<path d="M12 2v20M3 7l18 10M3 17 21 7M8 4l4 4 4-4M8 20l4-4 4 4" stroke="#78c6ed" stroke-width="2" fill="none"/>',
+'🔔':'<path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4z" fill="#e6b34c"/><circle cx="12" cy="20" r="2" fill="#ba8735"/>',
+'✅':'<circle cx="12" cy="12" r="10" fill="#53ae83"/><path d="m6 12 4 4 8-9" stroke="white" stroke-width="2.5" fill="none"/>'
+});
+// Normalize emoji presentation selectors so both variants resolve to the same icon.
+if (!shapes[e] && typeof e === 'string') {
+  const normalized = e.replace(/\uFE0F/g, '');
+  const match = Object.keys(shapes).find(k => k.replace(/\uFE0F/g, '') === normalized);
+  if (match) e = match;
+}
 return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="true">'+shapes[e]+'</svg>':e;
 }
 </script>
@@ -1758,7 +1777,7 @@ Shortcuts:
                 const box = document.getElementById('toast-container');
                 const el = document.createElement('div');
                 el.className = 'toast-item glass';
-                el.innerHTML = `<span class="text-base">${icon}</span><div class="min-w-0"><div class="font-semibold">${title}</div>${msg ? `<div class="text-[11px] opacity-80">${msg}</div>` : ''}</div>`;
+                el.innerHTML = `<span class="text-base">${aetherIcon(icon)}</span><div class="min-w-0"><div class="font-semibold">${title}</div>${msg ? `<div class="text-[11px] opacity-80">${msg}</div>` : ''}</div>`;
                 box.appendChild(el);
                 requestAnimationFrame(() => el.classList.add('show'));
                 setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 260); }, 3000);
@@ -1769,7 +1788,7 @@ Shortcuts:
         function renderNotifs() {
             const l = document.getElementById('notif-list');
             if (!l) return;
-            l.innerHTML = notifLog.length ? notifLog.map(n => `<div class="p-2 rounded-lg bg-black/5 flex gap-2"><span>${n.icon}</span><div class="min-w-0 flex-1"><div class="font-semibold flex justify-between"><span>${n.title}</span><span class="opacity-60 text-[10px]">${n.time}</span></div><div class="opacity-80 text-[11px]">${n.msg}</div></div></div>`).join('') : '<div class="opacity-60 text-center py-3">No notifications yet.</div>';
+            l.innerHTML = notifLog.length ? notifLog.map(n => `<div class="p-2 rounded-lg bg-black/5 flex gap-2"><span>${aetherIcon(n.icon)}</span><div class="min-w-0 flex-1"><div class="font-semibold flex justify-between"><span>${n.title}</span><span class="opacity-60 text-[10px]">${n.time}</span></div><div class="opacity-80 text-[11px]">${n.msg}</div></div></div>`).join('') : '<div class="opacity-60 text-center py-3">No notifications yet.</div>';
         }
         function clearNotifs() { notifLog.length = 0; renderNotifs(); playClick(); }
 
@@ -2744,7 +2763,7 @@ Shortcuts:
                 const ix = 28, iy = 28 + i * 74;
                 ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(ix, iy, 58, 58);
                 ctx.fillStyle = '#ffffff'; ctx.font = '22px sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(apps[id].icon, ix + 29, iy + 32);
+                ctx.fillText(apps[id].name.slice(0, 1), ix + 29, iy + 32);
                 ctx.font = '10px Inter, sans-serif'; ctx.fillText(apps[id].name.slice(0, 9), ix + 29, iy + 50);
             });
             let wi = 0;
@@ -2755,7 +2774,7 @@ Shortcuts:
                 ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.strokeRect(wx, wy, 420, 260);
                 ctx.fillStyle = 'rgba(30,41,59,0.95)'; ctx.fillRect(wx, wy, 420, 30);
                 ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.textAlign = 'left';
-                ctx.fillText(`${aetherIcon(apps[id].icon)} ${apps[id].name}`, wx + 12, wy + 19);
+                ctx.fillText(apps[id].name, wx + 12, wy + 19);
             });
             ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.fillRect(w * 0.25, h - 46, w * 0.5, 36);
             ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Inter, sans-serif'; ctx.textAlign = 'center';
@@ -3086,7 +3105,7 @@ Shortcuts:
             g.innerHTML = worldCities.map(item => {
                 let timeStr = '--:--';
                 try { timeStr = new Intl.DateTimeFormat('en-US', { timeZone: item.tz, hour: '2-digit', minute: '2-digit', hour12: !use24 }).format(new Date()); } catch (_) {}
-                return `<div class="p-2.5 rounded-xl bg-black/5 flex items-center justify-between"><div><div class="font-semibold">${item.icon} ${item.city}</div><div class="text-[11px] opacity-70">${item.cond}</div></div><div class="text-right"><div class="font-mono-code font-bold">${timeStr}</div><div class="text-[11px] opacity-80">${fmtTempVal(item.c)}</div></div></div>`;
+                return `<div class="p-2.5 rounded-xl bg-black/5 flex items-center justify-between"><div><div class="font-semibold">${aetherIcon(item.icon)} ${item.city}</div><div class="text-[11px] opacity-70">${item.cond}</div></div><div class="text-right"><div class="font-mono-code font-bold">${timeStr}</div><div class="text-[11px] opacity-80">${fmtTempVal(item.c)}</div></div></div>`;
             }).join('');
         }
         setInterval(renderWorldClock, 1000);
