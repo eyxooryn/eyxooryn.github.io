@@ -73,7 +73,7 @@
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Aether UI', 'Segoe UI', Arial, sans-serif;
             width: 100vw;
             height: 100vh;
             overflow: hidden;
@@ -396,7 +396,49 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.38); border-radius: 99px; }
     </style>
-<style>.eyx-window .eyx-content{padding:16px;overflow:auto;max-height:min(68vh,650px);color:inherit;user-select:text}.eyx-content h2,.eyx-content h3{font-weight:700;margin:10px 0}.eyx-content p{margin:8px 0;line-height:1.55}.eyx-content .tile,.eyx-content .bts-card{padding:12px;border:1px solid #8885;border-radius:12px;background:#8881;margin:8px 0}.eyx-content img,.eyx-content video{max-width:100%;height:auto;border-radius:10px}.eyx-content .logo{max-width:130px}.eyx-content #avatar{max-width:180px}.eyx-content .gallery,.eyx-content .bts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.eyx-content .gallery img{cursor:zoom-in}.eyx-content input,.eyx-content textarea{display:block;width:100%;border:1px solid #8888;border-radius:8px;padding:8px;margin:6px 0;color:#18202d;background:#fff}.eyx-content button,.eyx-content .btn{display:inline-block;border:1px solid #8888;border-radius:8px;padding:7px 12px;background:#8882;cursor:pointer}.eyx-content audio{width:100%}.eyx-content .secret-error{color:#e34}.eyx-content .secret-error[hidden]{display:none}.eyx-content .tag{opacity:.7;font-size:.8em}.eyx-window.open{animation:eyxAppear .22s ease-out}@keyframes eyxAppear{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.eyx-window.open{animation:none}}</style></head>
+<style>.eyx-window .eyx-content{padding:16px;overflow:auto;max-height:min(68vh,650px);color:inherit;user-select:text}.eyx-content h2,.eyx-content h3{font-weight:700;margin:10px 0}.eyx-content p{margin:8px 0;line-height:1.55}.eyx-content .tile,.eyx-content .bts-card{padding:12px;border:1px solid #8885;border-radius:12px;background:#8881;margin:8px 0}.eyx-content img,.eyx-content video{max-width:100%;height:auto;border-radius:10px}.eyx-content .logo{max-width:130px}.eyx-content #avatar{max-width:180px}.eyx-content .gallery,.eyx-content .bts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.eyx-content .gallery img{cursor:zoom-in}.eyx-content input,.eyx-content textarea{display:block;width:100%;border:1px solid #8888;border-radius:8px;padding:8px;margin:6px 0;color:#18202d;background:#fff}.eyx-content button,.eyx-content .btn{display:inline-block;border:1px solid #8888;border-radius:8px;padding:7px 12px;background:#8882;cursor:pointer}.eyx-content audio{width:100%}.eyx-content .secret-error{color:#e34}.eyx-content .secret-error[hidden]{display:none}.eyx-content .tag{opacity:.7;font-size:.8em}.eyx-window.open{animation:eyxAppear .22s ease-out}@keyframes eyxAppear{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.eyx-window.open{animation:none}}</style><style>
+@font-face{font-family:'Aether UI';src:url('assets/fonts/Inter-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Aether UI';src:url('assets/fonts/Inter-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Aether UI';src:url('assets/fonts/Inter-Bold.otf') format('opentype');font-weight:600 900;font-display:swap}
+.aether-app-icon{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.23em;flex-shrink:0;overflow:visible}
+</style>
+<script>
+function aetherIcon(e){
+const shapes={
+'📁':'<path fill="#f7c65b" d="M2 6h8l2 2h10v12H2z"/><path fill="#ffe29a" d="M2 10h20l-2 10H2z"/>',
+'🖼️':'<rect x="3" y="3" width="18" height="18" rx="3" fill="#80c7ee"/><circle cx="15" cy="8" r="2" fill="#fff0a0"/><path d="m4 18 6-7 4 4 3-3 4 6z" fill="#3e8b72"/>',
+'🎵':'<rect x="3" y="3" width="18" height="18" rx="5" fill="#7955d9"/><path d="M10 16V8l7-2v9" fill="none" stroke="white" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="white"/><circle cx="15" cy="16" r="2" fill="white"/>',
+'⚙️':'<path fill="#7895ae" d="m10 2 4 0 1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/><circle cx="12" cy="12" r="4" fill="#e8f3fa"/>',
+'💻':'<rect x="3" y="4" width="18" height="14" rx="2" fill="#5c91c8"/><rect x="5" y="6" width="14" height="10" fill="#b9e9ff"/><path d="M1 19h22l-2 2H3z" fill="#8193aa"/>',
+'📊':'<rect x="3" y="3" width="18" height="18" rx="3" fill="#dce9f7"/><path d="M6 17v-5h3v5zm5 0V7h3v10zm5 0v-7h3v7z" fill="#4486d8"/>',
+'🛍️':'<rect x="3" y="8" width="18" height="13" rx="3" fill="#5888db"/><path d="M8 9V6a4 4 0 0 1 8 0v3" stroke="#b6d9ff" stroke-width="2" fill="none"/>',
+'🧑‍💻':'<rect x="2" y="3" width="20" height="18" rx="3" fill="#38537c"/><path d="m9 8-4 4 4 4m6-8 4 4-4 4" stroke="#a9e6ff" stroke-width="2" fill="none"/>',
+'✂️':'<path d="m8 8 13 12M8 16 21 4" stroke="#6486a6" stroke-width="2.5"/><circle cx="5" cy="6" r="3" fill="#63b9ed"/><circle cx="5" cy="18" r="3" fill="#63b9ed"/>',
+'🌍':'<circle cx="12" cy="12" r="10" fill="#4a9ad5"/><path d="m5 6 6 2 2 4-4 2-2-3-4-1zm11 7 5 2-4 6-3-4z" fill="#82c58c"/>',
+'⏱️':'<circle cx="12" cy="14" r="8" fill="#8db7e5"/><path d="M12 14V8m0 6 4 2M9 2h6" stroke="#fff" stroke-width="2"/>',
+'🎨':'<path d="M12 2a10 10 0 1 0 0 20c4 0 4-3 2-5s1-3 4-3c7-1 4-12-6-12" fill="#e5b27d"/><circle cx="7" cy="9" r="2" fill="#e45d65"/><circle cx="12" cy="6" r="2" fill="#4e9cdb"/><circle cx="17" cy="9" r="2" fill="#66b980"/>',
+'👤':'<circle cx="12" cy="7" r="5" fill="#70b4e7"/><path d="M2 22c0-7 4-10 10-10s10 3 10 10" fill="#4885c5"/>',
+'📖':'<path d="M2 4q6-2 10 2 4-4 10-2v16q-6-2-10 1-4-3-10-1z" fill="#6694d3"/><path d="M12 6v15" stroke="#d8eaff"/>',
+'✨':'<path d="m12 1 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f6c451"/>',
+'🛠️':'<path d="m3 19 11-11 3 3L6 22z" fill="#7995b1"/><path d="M13 5a6 6 0 0 1 8-3l-4 4 2 2 4-4a6 6 0 0 1-8 8z" fill="#91a9bd"/>',
+'📘':'<rect x="4" y="2" width="16" height="20" rx="2" fill="#5188d4"/><path d="M8 2v20m3-14h6m-6 4h6" stroke="#d9ebff" stroke-width="1.5"/>',
+'💡':'<path d="M8 17c0-3-4-4-4-9a8 8 0 1 1 16 0c0 5-4 6-4 9z" fill="#f5cb62"/><path d="M8 19h8l-2 3h-4z" fill="#8498ad"/>',
+'🌐':'<circle cx="12" cy="12" r="10" fill="#5d9de0"/><ellipse cx="12" cy="12" rx="4" ry="10" fill="none" stroke="#d8f1ff"/><path d="M2 12h20M4 7h16M4 17h16" stroke="#d8f1ff" fill="none"/>',
+'🔒':'<rect x="4" y="10" width="16" height="12" rx="3" fill="#e8b34e"/><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="#7b8da3" stroke-width="3" fill="none"/><circle cx="12" cy="15" r="2" fill="#765c37"/>',
+'🔓':'<rect x="4" y="10" width="16" height="12" rx="3" fill="#e8b34e"/><path d="M8 10V6a5 5 0 0 1 10 0" stroke="#7b8da3" stroke-width="3" fill="none"/>',
+'📝':'<rect x="4" y="2" width="16" height="20" rx="2" fill="#dceaf7"/><path d="M7 7h10m-10 4h10m-10 4h7" stroke="#7195bb" stroke-width="1.5"/>',
+'🗑️':'<path d="M5 7h14l-2 15H7z" fill="#8ca9bd"/><path d="M3 5h18M9 3h6" stroke="#668399" stroke-width="2"/>',
+'🔢':'<rect x="2" y="2" width="20" height="20" rx="4" fill="#c29a68"/><text x="12" y="15" text-anchor="middle" font-size="8" fill="white">2048</text>',
+'💣':'<circle cx="10" cy="15" r="7" fill="#46566c"/><path d="m14 9 4-5 3 1" stroke="#d4a15c" stroke-width="2" fill="none"/>',
+'❌':'<rect x="2" y="2" width="20" height="20" rx="4" fill="#d96b78"/><path d="m7 7 10 10m0-10L7 17" stroke="white" stroke-width="3"/>',
+'📜':'<rect x="4" y="2" width="16" height="20" rx="2" fill="#d4e3f3"/><path d="M7 7h10m-10 4h10m-10 4h7" stroke="#6988a8"/>',
+'❓':'<circle cx="12" cy="12" r="10" fill="#578fd1"/><text x="12" y="17" text-anchor="middle" font-size="15" fill="white">?</text>',
+'ℹ️':'<circle cx="12" cy="12" r="10" fill="#578fd1"/><text x="12" y="17" text-anchor="middle" font-size="15" fill="white">i</text>'
+};
+return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="true">'+shapes[e]+'</svg>':e;
+}
+</script>
+</head>
 <body>
     <div id="wallpaper-layer" class="wp-grid"></div>
     <div id="live-wp-bars"></div>
@@ -1946,7 +1988,7 @@ Shortcuts:
                     el.innerHTML = `<div class="relative text-4xl mb-1"><span>🗑️</span><span id="rb-badge" class="absolute -top-1 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">${rbItems.length}</span></div><span class="text-[11px] font-medium leading-tight">${info.name}</span>`;
                     if (!rbItems.length) el.querySelector('#rb-badge').classList.add('hidden');
                 } else {
-                    el.innerHTML = `<span class="text-4xl mb-1">${info.icon}</span><span class="text-[11px] font-medium leading-tight">${info.name}</span>`;
+                    el.innerHTML = `<span class="text-4xl mb-1">${aetherIcon(info.icon)}</span><span class="text-[11px] font-medium leading-tight">${info.name}</span>`;
                 }
                 el.onclick = () => openApp(id);
                 box.appendChild(el);
@@ -1963,7 +2005,7 @@ Shortcuts:
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'ui-btn p-2 flex flex-col items-center gap-1';
-                b.innerHTML = `<span class="text-xl">${info.icon}</span><span class="truncate w-full">${info.name}</span>`;
+                b.innerHTML = `<span class="text-xl">${aetherIcon(info.icon)}</span><span class="truncate w-full">${info.name}</span>`;
                 b.onclick = () => { openApp(id); closeFlyouts(); };
                 g.appendChild(b);
             });
@@ -1976,7 +2018,7 @@ Shortcuts:
                 const inst = installedPlugins.includes(id);
                 const row = document.createElement('div');
                 row.className = 'p-3 rounded-xl bg-black/5 flex items-center justify-between gap-2';
-                row.innerHTML = `<div><div class="font-semibold">${apps[id].icon} ${name}</div><div class="opacity-70 text-[11px]">${desc}</div></div>`;
+                row.innerHTML = `<div><div class="font-semibold">${aetherIcon(apps[id].icon)} ${name}</div><div class="opacity-70 text-[11px]">${desc}</div></div>`;
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ' + (inst ? 'bg-rose-500/20 text-rose-600' : 'accent-btn');
@@ -2091,7 +2133,7 @@ Shortcuts:
                     const a = arts[it.idx];
                     d.innerHTML = (a && a.src ? `<img src="${a.src}" class="w-full h-14 object-cover rounded-lg">` : (a ? artSvg(a, false) : '🖼️')) + `<span class="truncate w-full text-[11px]">${it.name}</span>`;
                 } else {
-                    d.innerHTML = `<span class="text-3xl">${it.icon || (it.type === 'folder' ? '📁' : '📄')}</span><span class="truncate w-full text-[11px]">${it.name}</span>`;
+                    d.innerHTML = `<span class="text-3xl">${aetherIcon(it.icon || (it.type === 'folder' ? '📁' : '📄'))}</span><span class="truncate w-full text-[11px]">${it.name}</span>`;
                 }
                 d.onclick = () => { expSel = i; playClick(); renderExplorer(); };
                 d.ondblclick = () => {
@@ -2262,7 +2304,7 @@ Shortcuts:
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'ui-btn h-8 px-2 text-xs flex items-center gap-1 shrink-0';
-                b.innerHTML = `<span>${apps[id].icon}</span>`;
+                b.innerHTML = `<span>${aetherIcon(apps[id].icon)}</span>`;
                 b.title = apps[id].name;
                 b.onclick = () => {
                     const w = document.getElementById('win-' + id);
@@ -2509,7 +2551,7 @@ Shortcuts:
             Object.entries(apps).filter(([id, v]) => id !== 'archive' && v.name.toLowerCase().includes(q.toLowerCase())).slice(0, 8).forEach(([id, v]) => {
                 const b = document.createElement('button');
                 b.type = 'button'; b.className = 'ui-btn w-full text-left px-3 py-1.5 flex items-center gap-2';
-                b.innerHTML = `<span>${v.icon}</span><span>Open ${v.name}</span>`;
+                b.innerHTML = `<span>${aetherIcon(v.icon)}</span><span>Open ${v.name}</span>`;
                 b.onclick = () => { togglePalette(false); openApp(id); };
                 box.appendChild(b);
             });
@@ -2543,7 +2585,7 @@ Shortcuts:
             openSet.forEach(id => {
                 const b = document.createElement('button');
                 b.type = 'button'; b.className = 'ui-btn p-3 flex flex-col items-center gap-1 text-xs';
-                b.innerHTML = `<span class="text-2xl">${apps[id].icon}</span><span>${apps[id].name}</span>`;
+                b.innerHTML = `<span class="text-2xl">${aetherIcon(apps[id].icon)}</span><span>${apps[id].name}</span>`;
                 b.onclick = () => { toggleAltTab(false); openApp(id); };
                 g.appendChild(b);
             });
@@ -2673,7 +2715,7 @@ Shortcuts:
             Object.entries(apps).forEach(([id, info]) => {
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between p-2 rounded-lg bg-black/5';
-                row.innerHTML = `<div><div class="font-semibold">${info.icon} ${info.name}</div><div class="text-[10px] opacity-65">v2.8.0 • ${info.core ? 'System App' : 'Store Plugin'}</div></div><button type="button" class="ui-btn px-2.5 py-0.5 text-[11px]" onclick="openApp('${id}')">Launch</button>`;
+                row.innerHTML = `<div><div class="font-semibold">${aetherIcon(info.icon)} ${info.name}</div><div class="text-[10px] opacity-65">v2.8.0 • ${info.core ? 'System App' : 'Store Plugin'}</div></div><button type="button" class="ui-btn px-2.5 py-0.5 text-[11px]" onclick="openApp('${id}')">Launch</button>`;
                 box.appendChild(row);
             });
         })();
@@ -2713,7 +2755,7 @@ Shortcuts:
                 ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.strokeRect(wx, wy, 420, 260);
                 ctx.fillStyle = 'rgba(30,41,59,0.95)'; ctx.fillRect(wx, wy, 420, 30);
                 ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.textAlign = 'left';
-                ctx.fillText(`${apps[id].icon} ${apps[id].name}`, wx + 12, wy + 19);
+                ctx.fillText(`${aetherIcon(apps[id].icon)} ${apps[id].name}`, wx + 12, wy + 19);
             });
             ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.fillRect(w * 0.25, h - 46, w * 0.5, 36);
             ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Inter, sans-serif'; ctx.textAlign = 'center';
@@ -2887,7 +2929,7 @@ Shortcuts:
             openSet.forEach(id => {
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-black/5';
-                row.innerHTML = `<span>${apps[id].icon} ${apps[id].name}</span><button type="button" class="ui-btn px-2 py-0.5 text-[11px] text-rose-600" onclick="closeApp('${id}')">End Task</button>`;
+                row.innerHTML = `<span>${aetherIcon(apps[id].icon)} ${apps[id].name}</span><button type="button" class="ui-btn px-2 py-0.5 text-[11px] text-rose-600" onclick="closeApp('${id}')">End Task</button>`;
                 list.appendChild(row);
             });
         }
