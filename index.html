@@ -2355,34 +2355,50 @@ Shortcuts:
 
         /* Drag Windows */
         let dragWin = null, dx = 0, dy = 0;
+        let dragStart = null, dragMoved = false, dragWasMax = false;
         function startDrag(e, winId) {
-            if (e.target.closest('.win-controls') || e.target.closest('button')) return;
-            dragWin = document.getElementById(winId);
-            dragWin.classList.remove('maximized', 'snap-left', 'snap-right');
-            focusApp(winId.replace('win-', ''));
-            const cx = e.touches ? e.touches[0].clientX : e.clientX;
-            const cy = e.touches ? e.touches[0].clientY : e.clientY;
+            if (e.target.closest('.win-controls,button') || (e.type === 'mousedown' && e.button !== 0)) return;
+            if (dragWin) endDrag();
+            dragWin = document.getElementById(winId); if (!dragWin) return;
+            const p = e.touches ? e.touches[0] : e;
             const r = dragWin.getBoundingClientRect();
-            dx = cx - r.left; dy = cy - r.top;
+            dragStart = {x:p.clientX,y:p.clientY,ratio:(p.clientX-r.left)/Math.max(1,r.width)};
+            dragMoved = false; dragWasMax = dragWin.classList.contains('maximized');
+            dx = p.clientX-r.left; dy = p.clientY-r.top;
+            focusApp(winId.replace('win-', ''));
             document.addEventListener('mousemove', onDrag);
             document.addEventListener('mouseup', endDrag);
-            document.addEventListener('touchmove', onDrag, { passive: false });
+            document.addEventListener('touchmove', onDrag, {passive:false});
             document.addEventListener('touchend', endDrag);
+            document.addEventListener('touchcancel', endDrag);
         }
         function onDrag(e) {
             if (!dragWin) return;
-            if (e.touches) e.preventDefault();
-            const cx = e.touches ? e.touches[0].clientX : e.clientX;
-            const cy = e.touches ? e.touches[0].clientY : e.clientY;
-            dragWin.style.left = Math.max(0, Math.min(window.innerWidth - 90, cx - dx)) + 'px';
-            dragWin.style.top = Math.max(0, Math.min(window.innerHeight - 90, cy - dy)) + 'px';
+            const p = e.touches ? e.touches[0] : e;
+            if (!p) return;
+            if (!dragMoved && Math.hypot(p.clientX-dragStart.x,p.clientY-dragStart.y)<5) return;
+            if (e.cancelable) e.preventDefault();
+            if (!dragMoved && (dragWasMax || dragWin.classList.contains('snap-left') || dragWin.classList.contains('snap-right'))) {
+                dragWin.classList.remove('maximized','snap-left','snap-right');
+                dx = dragStart.ratio * dragWin.offsetWidth; dy = 20;
+            }
+            dragMoved = true;
+            dragWin.style.left = Math.max(0,Math.min(window.innerWidth-80,p.clientX-dx))+'px';
+            dragWin.style.top = Math.max(0,Math.min(window.innerHeight-100,p.clientY-dy))+'px';
         }
-        function endDrag() {
-            dragWin = null;
-            document.removeEventListener('mousemove', onDrag);
-            document.removeEventListener('mouseup', endDrag);
-            document.removeEventListener('touchmove', onDrag);
-            document.removeEventListener('touchend', endDrag);
+        function endDrag(e) {
+            if (dragWin && dragMoved && e && e.type !== 'touchcancel') {
+                const p = e.changedTouches ? e.changedTouches[0] : e;
+                if (p && p.clientY < 12) { dragWin.classList.remove('snap-left','snap-right'); dragWin.classList.add('maximized'); }
+                else if (p && window.innerWidth >= 640 && (p.clientX<12 || p.clientX>window.innerWidth-12)) {
+                    dragWin.classList.remove('maximized','snap-left','snap-right');
+                    dragWin.classList.add(p.clientX<12?'snap-left':'snap-right');
+                }
+                try { localStorage.setItem('ae11-pos-'+dragWin.id,JSON.stringify([dragWin.style.left,dragWin.style.top])); } catch (_) {}
+            }
+            dragWin=null; dragStart=null; dragMoved=false;
+            document.removeEventListener('mousemove',onDrag); document.removeEventListener('mouseup',endDrag);
+            document.removeEventListener('touchmove',onDrag); document.removeEventListener('touchend',endDrag); document.removeEventListener('touchcancel',endDrag);
         }
 
         /* ---------- FLYOUTS & QUICK SETTINGS ---------- */
@@ -3536,9 +3552,6 @@ const preview=$('ae-preview');let timer;
 function hide(){clearTimeout(timer);preview.classList.remove('on')}
 document.addEventListener('pointerover',e=>{const b=e.target.closest('#taskbar-tabs button');if(!b)return;clearTimeout(timer);timer=setTimeout(()=>{if(!b.isConnected)return;preview.replaceChildren();let t=document.createElement('strong');t.textContent=b.title;preview.appendChild(t);let sample=document.createElement('div');sample.className='sample';sample.textContent=b.textContent;preview.appendChild(sample);let r=b.getBoundingClientRect();preview.style.left=Math.max(4,Math.min(innerWidth-175,r.left))+'px';preview.style.bottom=(innerHeight-r.top+8)+'px';preview.classList.add('on');},450)});
 document.addEventListener('pointerout',e=>{if(e.target.closest('#taskbar-tabs'))hide()});document.addEventListener('click',hide,true);
-let lastDrag=null;
-document.addEventListener('mouseup',e=>{if(!lastDrag)return;let w=lastDrag;lastDrag=null;if(e.clientY<12){w.classList.add('maximized');}else if(e.clientX<12||e.clientX>innerWidth-12){w.classList.remove('maximized','snap-left','snap-right');w.classList.add(e.clientX<12?'snap-left':'snap-right');}put('pos-'+w.id,JSON.stringify([w.style.left,w.style.top]));},true);
-if(typeof startDrag==='function'){const orig=startDrag;startDrag=function(e,id){if(!e.target.closest('button,.win-controls'))lastDrag=$(id);return orig(e,id)}}
 document.querySelectorAll('.os-window').forEach(w=>{try{let p=JSON.parse(get('pos-'+w.id,'null'));if(p&&p.length===2){w.style.left=p[0];w.style.top=p[1]}}catch(e){}});
 document.addEventListener('dblclick',e=>{let h=e.target.closest('.win-header');if(!h||e.target.closest('button,.win-controls'))return;let w=h.closest('.os-window');if(w&&typeof maxApp==='function')maxApp(w.id.slice(4));});
 })();
@@ -3549,5 +3562,53 @@ document.addEventListener('dblclick',e=>{let h=e.target.closest('.win-header');i
 #ae-start-power-menu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:6px;background:transparent;color:inherit;font-size:13px;cursor:pointer}
 #ae-start-power-menu button:hover,#ae-start-power-menu button:focus-visible{background:#ffffff25}
 </style>
+
+<style id="aether-window-layout-fix">
+/* Keep the window frame above the floating taskbar, including mobile browser chrome. */
+:root { --ae-view-h: 100vh; --ae-work-bottom: 72px; }
+@supports (height: 100dvh) { :root { --ae-view-h: 100dvh; } }
+body { height: var(--ae-view-h); }
+.os-window { max-height: calc(var(--ae-view-h) - 80px); min-height: 0; }
+.os-window.maximized, .os-window.snap-left, .os-window.snap-right {
+ top: 6px !important; height: calc(var(--ae-view-h) - 78px) !important;
+ max-height: none !important; overflow: auto !important;
+}
+.os-window.maximized { left: 6px !important; width: calc(100vw - 12px) !important; }
+.os-window .win-header { flex-shrink: 0; }
+.os-window.maximized > .win-header, .os-window.snap-left > .win-header, .os-window.snap-right > .win-header { position: sticky; top: 0; z-index: 5; }
+.os-window.maximized > *, .os-window.snap-left > *, .os-window.snap-right > * { flex-shrink: 0; }
+.os-window.maximized > .eyx-content { max-height: none; overflow: auto; flex: 1 1 auto; min-height: 0; }
+#win-terminal.maximized > .win-header + div, #win-terminal.snap-left > .win-header + div, #win-terminal.snap-right > .win-header + div { height: auto; flex: 1 1 0; min-height: 0; }
+#term-out { min-height: 0; }
+#win-settings.maximized > .win-header + div, #win-settings.snap-left > .win-header + div, #win-settings.snap-right > .win-header + div,
+#win-explorer.maximized > .win-header ~ div:last-child, #win-explorer.snap-left > .win-header ~ div:last-child, #win-explorer.snap-right > .win-header ~ div:last-child { height: auto; flex: 1 1 0; min-height: 0; }
+#win-settings .set-tab { min-width: 0; }
+#win-settings.maximized .set-tab, #win-settings.snap-left .set-tab, #win-settings.snap-right .set-tab { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+ #win-settings.maximized > .win-header + div, #win-settings.snap-left > .win-header + div, #win-settings.snap-right > .win-header + div { overflow: auto; }
+ #win-settings.maximized aside, #win-settings.snap-left aside, #win-settings.snap-right aside { max-height: 42%; overflow: auto; }
+ #win-settings.maximized > .win-header ~ div > .overflow-y-auto, #win-settings.snap-left > .win-header ~ div > .overflow-y-auto, #win-settings.snap-right > .win-header ~ div > .overflow-y-auto { min-height: 100px; }
+ .os-window .win-header { touch-action: none; }
+ .os-window .win-controls { flex-shrink: 0; }
+}
+</style>
+<script id="aether-window-position-fix">
+(function(){
+ function fit(w){
+  if(!w || w.classList.contains('maximized') || w.classList.contains('snap-left') || w.classList.contains('snap-right')) return;
+  const r=w.getBoundingClientRect(), width=window.innerWidth, height=window.innerHeight;
+  if(r.width && r.height){
+   w.style.left=Math.max(0,Math.min(r.left,width-r.width))+'px';
+   w.style.top=Math.max(0,Math.min(r.top,height-72-w.offsetHeight))+'px';
+  }
+ }
+ if(typeof openApp==='function'){
+  const original=openApp;
+  openApp=function(id){original(id);const w=document.getElementById('win-'+id);if(w){fit(w);requestAnimationFrame(()=>fit(w));}};
+ }
+ window.addEventListener('resize',()=>document.querySelectorAll('.os-window.open').forEach(fit));
+})();
+</script>
+
 </body>
 </html>
