@@ -585,6 +585,12 @@ html:has(#boot-screen:not(.hidden-boot)):not(:has(#bios-screen.open)),
 html:has(#ae-factory-reset) *, html:has(#ae-factory-reset),
 html:has(#ae-emergency) *, html:has(#ae-emergency) { cursor: none !important; }
 </style>
+<style id="slider-touch-fix">
+input[type="range"] { touch-action: none; }
+/* Follow the finger directly instead of easing each intermediate value. */
+html.ae-range-active #brightness-overlay,
+html.ae-range-active #nightlight-overlay { transition: none !important; }
+</style>
 </head>
 <body>
     <div id="wallpaper-layer" class="wp-grid"></div>
@@ -1980,17 +1986,23 @@ Shortcuts:
                 if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             } catch (_) {}
         }
+        function setRangeReadout(el, value) {
+            if (!el || el.textContent === value) return;
+            if (el.firstChild && el.firstChild.nodeType === 3 && el.childNodes.length === 1) el.firstChild.data = value;
+            else el.textContent = value;
+        }
         function setVolume(v) {
+            const wasMuted = muted;
             volume = Number(v) / 100; muted = volume === 0;
-            ['set-vol-lbl', 'ac-vol-lbl'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v + '%'; });
-            ['set-vol-slider', 'ac-vol-slider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = v; });
-            document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
+            ['set-vol-lbl', 'ac-vol-lbl'].forEach(id => { const el = document.getElementById(id); setRangeReadout(el, v + '%'); });
+            ['set-vol-slider', 'ac-vol-slider'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; });
+            if (wasMuted !== muted) document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
             if (masterGain) masterGain.gain.value = muted ? 0 : volume;
-            if (window.aqRefresh) window.aqRefresh();
+            if (wasMuted !== muted && window.aqRefresh) window.aqRefresh();
         }
         function setBrightness(v) {
-            ['set-br-lbl', 'ac-br-lbl'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v + '%'; });
-            ['set-br-slider', 'ac-br-slider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = v; });
+            ['set-br-lbl', 'ac-br-lbl'].forEach(id => { const el = document.getElementById(id); setRangeReadout(el, v + '%'); });
+            ['set-br-slider', 'ac-br-slider'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; });
             document.getElementById('brightness-overlay').style.opacity = ((100 - v) / 100) * 0.6;
         }
         function toggleMute() {
@@ -2691,17 +2703,20 @@ Shortcuts:
             });
         }
 
-        /* Drag Windows */
+        /* Drag Windows: compositor-based movement, one update per frame. */
         let dragWin = null, dx = 0, dy = 0;
         let dragStart = null, dragMoved = false, dragWasMax = false;
+        let dragFrame = 0, dragPoint = null, dragBaseX = 0, dragBaseY = 0;
         function startDrag(e, winId) {
             if (e.target.closest('.win-controls,button') || (e.type === 'mousedown' && e.button !== 0)) return;
             if (dragWin) endDrag();
-            dragWin = document.getElementById(winId); if (!dragWin) return;
-            const p = e.touches ? e.touches[0] : e;
-            const r = dragWin.getBoundingClientRect();
+            const w = document.getElementById(winId); if (!w) return;
+            const p = e.touches ? e.touches[0] : e; if (!p) return;
+            const r = w.getBoundingClientRect();
+            dragWin = w;
             dragStart = {x:p.clientX,y:p.clientY,ratio:(p.clientX-r.left)/Math.max(1,r.width)};
-            dragMoved = false; dragWasMax = dragWin.classList.contains('maximized');
+            dragMoved = false;
+            dragWasMax = w.classList.contains('maximized') || w.classList.contains('snap-left') || w.classList.contains('snap-right');
             dx = p.clientX-r.left; dy = p.clientY-r.top;
             focusApp(winId.replace('win-', ''));
             document.addEventListener('mousemove', onDrag);
@@ -2709,34 +2724,60 @@ Shortcuts:
             document.addEventListener('touchmove', onDrag, {passive:false});
             document.addEventListener('touchend', endDrag);
             document.addEventListener('touchcancel', endDrag);
+            window.addEventListener('blur', endDrag);
+        }
+        function paintDrag() {
+            dragFrame = 0;
+            if (!dragWin || !dragMoved || !dragPoint) return;
+            const x = Math.max(0,Math.min(window.innerWidth-80,dragPoint.x-dx));
+            const y = Math.max(0,Math.min(window.innerHeight-100,dragPoint.y-dy));
+            dragWin.style.translate = (x-dragBaseX)+'px '+(y-dragBaseY)+'px';
         }
         function onDrag(e) {
             if (!dragWin) return;
-            const p = e.touches ? e.touches[0] : e;
-            if (!p) return;
+            const p = e.touches ? e.touches[0] : e; if (!p) return;
             if (!dragMoved && Math.hypot(p.clientX-dragStart.x,p.clientY-dragStart.y)<5) return;
             if (e.cancelable) e.preventDefault();
-            if (!dragMoved && (dragWasMax || dragWin.classList.contains('snap-left') || dragWin.classList.contains('snap-right'))) {
-                dragWin.classList.remove('maximized','snap-left','snap-right');
-                dx = dragStart.ratio * dragWin.offsetWidth; dy = 20;
+            if (!dragMoved) {
+                if (dragWasMax) {
+                    dragWin.classList.remove('maximized','snap-left','snap-right');
+                    dx = dragStart.ratio * dragWin.offsetWidth; dy = 20;
+                }
+                const r = dragWin.getBoundingClientRect();
+                dragBaseX = r.left; dragBaseY = r.top;
+                dragWin.classList.add('ae-dragging');
+                dragMoved = true;
             }
-            dragMoved = true;
-            dragWin.style.left = Math.max(0,Math.min(window.innerWidth-80,p.clientX-dx))+'px';
-            dragWin.style.top = Math.max(0,Math.min(window.innerHeight-100,p.clientY-dy))+'px';
+            dragPoint = {x:p.clientX,y:p.clientY};
+            if (!dragFrame) dragFrame = requestAnimationFrame(paintDrag);
         }
         function endDrag(e) {
-            if (dragWin && dragMoved && e && e.type !== 'touchcancel') {
-                const p = e.changedTouches ? e.changedTouches[0] : e;
-                if (p && p.clientY < 12) { dragWin.classList.remove('snap-left','snap-right'); dragWin.classList.add('maximized'); }
-                else if (p && window.innerWidth >= 640 && (p.clientX<12 || p.clientX>window.innerWidth-12)) {
-                    dragWin.classList.remove('maximized','snap-left','snap-right');
-                    dragWin.classList.add(p.clientX<12?'snap-left':'snap-right');
+            if (dragFrame) { cancelAnimationFrame(dragFrame); dragFrame = 0; }
+            if (dragWin && dragMoved) {
+                if (e && e.type !== 'touchcancel' && e.type !== 'blur') {
+                    const p = e.changedTouches ? e.changedTouches[0] : e;
+                    if (p && Number.isFinite(p.clientX)) dragPoint = {x:p.clientX,y:p.clientY};
                 }
-                try { localStorage.setItem('ae11-pos-'+dragWin.id,JSON.stringify([dragWin.style.left,dragWin.style.top])); } catch (_) {}
+                if (dragPoint) {
+                    const x = Math.max(0,Math.min(window.innerWidth-80,dragPoint.x-dx));
+                    const y = Math.max(0,Math.min(window.innerHeight-100,dragPoint.y-dy));
+                    dragWin.style.left=x+'px'; dragWin.style.top=y+'px';
+                    dragWin.style.translate='';
+                    if (e && e.type !== 'touchcancel' && e.type !== 'blur') {
+                        if (dragPoint.y < 12) { dragWin.classList.remove('snap-left','snap-right'); dragWin.classList.add('maximized'); }
+                        else if (window.innerWidth >= 640 && (dragPoint.x<12 || dragPoint.x>window.innerWidth-12)) {
+                            dragWin.classList.remove('maximized','snap-left','snap-right');
+                            dragWin.classList.add(dragPoint.x<12?'snap-left':'snap-right');
+                        }
+                    }
+                    try { localStorage.setItem('ae11-pos-'+dragWin.id,JSON.stringify([dragWin.style.left,dragWin.style.top])); } catch (_) {}
+                }
+                dragWin.classList.remove('ae-dragging');
             }
-            dragWin=null; dragStart=null; dragMoved=false;
+            dragWin=null; dragStart=null; dragMoved=false; dragPoint=null;
             document.removeEventListener('mousemove',onDrag); document.removeEventListener('mouseup',endDrag);
             document.removeEventListener('touchmove',onDrag); document.removeEventListener('touchend',endDrag); document.removeEventListener('touchcancel',endDrag);
+            window.removeEventListener('blur',endDrag);
         }
 
         /* ---------- FLYOUTS & QUICK SETTINGS ---------- */
@@ -2778,7 +2819,7 @@ Shortcuts:
             playClick();
         }
         function setNightWarmth(v) {
-            document.getElementById('set-warm-lbl').textContent = v + '%';
+            const label = document.getElementById('set-warm-lbl'); setRangeReadout(label, v + '%');
             document.getElementById('nightlight-overlay').style.background = `rgba(255, 160, 60, ${Number(v)/100})`;
         }
         function setNightLight(on) {
@@ -3057,7 +3098,7 @@ Shortcuts:
         }
         function setCustomBlur(px) {
             document.documentElement.style.setProperty('--glass-blur', `${px}px`);
-            const lbl = document.getElementById('builder-blur-lbl'); if (lbl) lbl.textContent = `${px}px`;
+            const lbl = document.getElementById('builder-blur-lbl'); setRangeReadout(lbl, `${px}px`);
         }
         function setWp(w) { document.getElementById('wallpaper-layer').className = 'wp-' + w; playClick(); }
         function setTaskbarAlign(a) { document.getElementById('taskbar').classList.toggle('align-left', a === 'left'); playClick(); }
@@ -3086,7 +3127,7 @@ Shortcuts:
                 document.documentElement.style.setProperty('--glass-blur', snap.blur);
                 const px = parseInt(snap.blur, 10) || 18;
                 const sl = document.getElementById('builder-blur'); if (sl) sl.value = String(px);
-                const lbl = document.getElementById('builder-blur-lbl'); if (lbl) lbl.textContent = `${px}px`;
+                const lbl = document.getElementById('builder-blur-lbl'); setRangeReadout(lbl, `${px}px`);
             }
             sysLog('SYSTEM', `Restored snapshot from ${snap.time}`);
             showToast('System Restore', `Restored state from ${snap.time}`, '↩️');
@@ -3861,7 +3902,7 @@ const sfx=$('aether-sfx'),start=$('aether-startup'),vol=$('aether-volume');
 function sync(){sfx.checked=$('chk-sfx').checked;start.checked=$('chk-startup').checked;vol.value=$('set-vol-slider').value}
 try{const saved=JSON.parse(read('aether-sound-prefs','{}'));if(typeof saved.sfx==='boolean')$('chk-sfx').checked=saved.sfx;if(typeof saved.start==='boolean')$('chk-startup').checked=saved.start;if(saved.vol!=null)setVolume(saved.vol);}catch(e){}
 function persist(){save('aether-sound-prefs',JSON.stringify({sfx:$('chk-sfx').checked,start:$('chk-startup').checked,vol:$('set-vol-slider').value}));}
-['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>{$(id).addEventListener('change',persist);$(id).addEventListener('input',persist)});
+['chk-sfx','chk-startup','set-vol-slider','ac-vol-slider','aether-volume'].forEach(id=>{$(id).addEventListener('change',persist)});
 sync();sfx.onchange=()=>{$('chk-sfx').checked=sfx.checked;$('chk-sfx').dispatchEvent(new Event('change'))};start.onchange=()=>{$('chk-startup').checked=start.checked;$('chk-startup').dispatchEvent(new Event('change'))};vol.oninput=()=>setVolume(vol.value);
 ['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>$(id).addEventListener('change',sync));
 })();
@@ -3875,7 +3916,7 @@ const select=document.getElementById('aether-language');
 let lang=select.value; const idx=()=>lang==='id'?0:lang==='es'?1:-1;
 function tr(s){const key=s.trim(), i=idx();return i>=0&&dict[key]?s.replace(key,dict[key][i]):s;}
 function walk(root){if(!root||root.nodeType===1&&root.closest('script,style,textarea,input,select,option,canvas,pre,code,[contenteditable],#term-out'))return;
-if(root.nodeType===3){let n=root;if(!n.parentElement||n.parentElement.closest('script,style,textarea,input,select,option,canvas,pre,code,[contenteditable],#term-out'))return;
+if(root.nodeType===3){let n=root;if(!n.parentElement||n.parentElement.closest('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl')||n.parentElement.closest('script,style,textarea,input,select,option,canvas,pre,code,[contenteditable],#term-out'))return;
 let old=originals.get(n);if(!old||n.nodeValue!==old.last){old={src:n.nodeValue,last:n.nodeValue};originals.set(n,old);}let out=tr(old.src);old.last=out;if(n.nodeValue!==out)n.nodeValue=out;return;}
 if(root.nodeType!==1)return;
 for(const a of ['placeholder','title','aria-label']){if(!root.hasAttribute(a))continue;let m=attrs.get(root);if(!m){m={};attrs.set(root,m)}let v=root.getAttribute(a),o=m[a];if(!o||v!==o.last)o=m[a]={src:v,last:v};let out=tr(o.src);o.last=out;if(v!==out)root.setAttribute(a,out);}
@@ -3883,7 +3924,7 @@ for(const n of root.childNodes)walk(n);
 }
 function apply(){lang=select.value;document.documentElement.lang=lang;walk(document.body);}
 select.addEventListener('change',apply);apply();
-new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')walk(r.target);else if(r.type==='attributes')walk(r.target);else for(const n of r.addedNodes)walk(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+new MutationObserver(records=>{for(const r of records){if(r.target.nodeType===1 && r.target.matches('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl') || r.target.nodeType===3 && r.target.parentElement?.closest('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl'))continue;if(r.type==='characterData')walk(r.target);else if(r.type==='attributes')walk(r.target);else for(const n of r.addedNodes)walk(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
 })();
 </script>
 
@@ -3897,6 +3938,7 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
 #ae-preview.on{display:block}
 #ae-preview .sample{height:48px;margin-top:8px;background:linear-gradient(135deg,#416385,#172a40);border-radius:5px;display:grid;place-items:center;font-size:22px}
 .os-window{transition:opacity .15s ease, box-shadow .15s ease}
+.os-window.ae-dragging{transition:none!important;animation:none!important;will-change:translate;user-select:none;-webkit-user-select:none;}
 .os-window.open{animation:ae-window-in .16s ease-out}
 @keyframes ae-window-in{from{opacity:.5}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.os-window.open{animation:none}}
@@ -3990,7 +4032,7 @@ body { height: var(--ae-view-h); }
  const re=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?(?:\u200D[\u{1F300}-\u{1FAFF}]\uFE0F?)*/gu;
  function convert(root){
   if(root.nodeType===3){
-   const parent=root.parentElement;if(!parent||parent.closest('script,style,textarea,input,pre,code,[contenteditable],svg,.aether-app-icon'))return;
+   const parent=root.parentElement;if(!parent||parent.closest('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl')||parent.closest('script,style,textarea,input,pre,code,[contenteditable],svg,.aether-app-icon'))return;
    const str=root.data; re.lastIndex=0; let m,last=0,frag=document.createDocumentFragment(),changed=false;
    while((m=re.exec(str))){const html=aetherIcon(m[0]);if(!html.startsWith('<svg'))continue;
     frag.append(document.createTextNode(str.slice(last,m.index)));const span=document.createElement('span');span.className='aether-glyph';span.innerHTML=html;frag.append(span);last=m.index+m[0].length;changed=true;
@@ -4174,12 +4216,86 @@ const ids={wifi:'ac-wifi',air:'ac-air',night:'ac-night',sound:'ac-mute'};
 const labels={wifi:'Wi-Fi',air:'Airplane',night:'Night Light',sound:'Sound'};
 const prev={};
 function icon(kind,off){return '<span class="aq-icon" aria-hidden="true" data-off="'+off+'"><svg viewBox="0 0 24 24">'+paths[kind]+'<path class="aq-slash" d="M3 3 21 21"/></svg></span>';}
-function render(kind,on,animate){const el=document.getElementById(ids[kind]);if(!el)return;const old=prev[kind];const changed=old!==undefined&&old!==on;prev[kind]=on;el.innerHTML=icon(kind,!on)+'<span>'+ (kind==='sound'&&!on?'Muted':labels[kind])+'</span>';el.setAttribute('aria-pressed',String(on));if(animate&&changed){const i=el.querySelector('.aq-icon');i.classList.add(on?'aq-on':'aq-off');}}
+function render(kind,on,animate){const el=document.getElementById(ids[kind]);if(!el)return;const old=prev[kind];if(old===on)return;const changed=old!==undefined&&old!==on;prev[kind]=on;el.innerHTML=icon(kind,!on)+'<span>'+ (kind==='sound'&&!on?'Muted':labels[kind])+'</span>';el.setAttribute('aria-pressed',String(on));if(animate&&changed){const i=el.querySelector('.aq-icon');i.classList.add(on?'aq-on':'aq-off');}}
 function state(id){const e=document.getElementById(id);return !!(e&&e.checked);}
 window.aqRefresh=function(animate=true){render('wifi',state('chk-wifi')&&!state('chk-airplane'),animate);render('air',state('chk-airplane'),animate);render('night',state('chk-night-sys'),animate);render('sound',document.getElementById('tray-vol')?.textContent!=='🔇',animate);};
 window.aqRefresh(false);
 })();
 </script>
 
+<style id="ae-slider-performance">
+/* Avoid recompositing a large translucent Settings window on every touch. */
+html.ae-settings-slider-active #win-settings {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: color-mix(in srgb, var(--win-bg) 94%, #202630) !important;
+}
+</style>
+<script id="ae-range-interaction">
+(function(){
+  const root=document.documentElement;
+  let active=null;
+  function apply(a,x){
+    const el=a.el, r=a.rect, inset=Math.min(8,r.width/2), width=r.width-2*inset;
+    if(width<=0)return;
+    let t=Math.max(0,Math.min(1,(x-r.left-inset-a.offset)/width));
+    if(a.rtl)t=1-t;
+    const raw=a.min+t*(a.max-a.min);
+    const value=a.any?raw:Math.min(a.max,Math.max(a.min,a.min+Math.round((raw-a.min)/a.step)*a.step));
+    const old=el.value; el.value=String(value);
+    if(el.value===old)return;
+    if(a.defer){
+      // Changing the global blur radius repaints every glass surface. Preview
+      // the number now, and apply the expensive effect once on release.
+      const label=document.getElementById('builder-blur-lbl');
+      if(label)label.textContent=el.value+'px';
+    }else el.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  function flush(a){
+    if(a.frame){cancelAnimationFrame(a.frame);a.frame=0;}
+    if(a.pending){a.pending=false;apply(a,a.x);}
+  }
+  function finish(e){
+    if(!active || (e && e.pointerId!==undefined && e.pointerId!==active.id))return;
+    const a=active;
+    if(a.touch && e && e.type==='pointerup'){a.x=e.clientX;a.pending=true;}
+    flush(a); active=null;
+    if(a.defer && a.el.value!==a.start)a.el.dispatchEvent(new Event('input',{bubbles:true}));
+    root.classList.remove('ae-range-active','ae-settings-slider-active');
+    if(a.touch){
+      if(a.el.value!==a.start)a.el.dispatchEvent(new Event('change',{bubbles:true}));
+      try{if(a.el.hasPointerCapture(a.id))a.el.releasePointerCapture(a.id);}catch(_){}
+    }
+  }
+  document.addEventListener('pointerdown',e=>{
+    const el=e.target.closest?.('input[type="range"]');
+    if(!el||el.disabled||active||e.button!==0)return;
+    const touch=e.pointerType==='touch'||e.pointerType==='pen';
+    const rect=el.getBoundingClientRect(), min=Number(el.min||0), max=Number(el.max||100);
+    const rtl=getComputedStyle(el).direction==='rtl';
+    const a=active={el,id:e.pointerId,touch,start:el.value,rect,min,max,rtl,step:Number(el.step)||1,any:el.step==='any',offset:0,frame:0,pending:false,defer:touch&&el.id==='builder-blur'};
+    root.classList.add('ae-range-active');
+    if(touch && el.closest('#win-settings'))root.classList.add('ae-settings-slider-active');
+    if(touch){
+      e.preventDefault();
+      let t=max===min?0:(Number(el.value)-min)/(max-min); if(rtl)t=1-t;
+      const inset=Math.min(8,rect.width/2), center=rect.left+inset+t*Math.max(0,rect.width-2*inset);
+      if(Math.abs(e.clientX-center)<=12)a.offset=e.clientX-center;
+      try{el.setPointerCapture(e.pointerId);}catch(_){}
+      apply(a,e.clientX);
+    }
+  },{capture:true,passive:false});
+  document.addEventListener('pointermove',e=>{
+    const a=active;if(!a||!a.touch||e.pointerId!==a.id)return;
+    if(e.cancelable)e.preventDefault();
+    a.x=e.clientX;a.pending=true;
+    if(!a.frame)a.frame=requestAnimationFrame(()=>{a.frame=0;if(active===a)flush(a);});
+  },{capture:true,passive:false});
+  document.addEventListener('pointerup',finish,true);
+  document.addEventListener('pointercancel',finish,true);
+  document.addEventListener('lostpointercapture',finish,true);
+  window.addEventListener('blur',()=>finish());
+})();
+</script>
 </body>
 </html>
