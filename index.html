@@ -948,13 +948,10 @@ return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="
                             <div class="flex justify-between"><span>Night Light Warmth</span><span id="set-warm-lbl" class="font-mono-code">20%</span></div>
                             <input id="set-warm-slider" type="range" min="5" max="55" value="20" class="w-full" oninput="setNightWarmth(this.value)">
                         </div>
-                        <div class="p-3 rounded-xl bg-black/5 space-y-2" id="ae-display-controls">
-                            <div class="font-semibold">Display layout</div>
-                            <label class="flex justify-between items-center">Scale <select id="ae-scale" class="ui-btn p-1"><option value="0.8">80%</option><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130%</option><option value="1.5">150%</option></select></label>
-                            <label class="flex justify-between items-center">Resolution <select id="ae-resolution" class="ui-btn p-1"><option value="auto">Automatic</option><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="1024x768">1024 × 768</option></select></label>
-                            <label class="flex justify-between items-center">Orientation <select id="ae-orientation" class="ui-btn p-1"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
-                            <p class="opacity-70">Virtual workspace settings; does not change your device display.</p>
-                            <button type="button" class="ui-btn p-2" id="ae-display-apply">Apply display settings</button>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2" id="ae-optional-features">
+                            <div class="font-semibold">Optional features</div>
+                            <p class="opacity-75">Manage optional AetherOS components.</p>
+                            <div id="ae-feature-list" class="space-y-2"></div>
                         </div>
                         <button type="button" class="ui-btn p-3 w-full text-left" id="ae-about-open">About AetherOS · Device information ›</button>
                         <div id="ae-system-about" class="p-3 rounded-xl bg-black/5 space-y-2 hidden">
@@ -3930,28 +3927,14 @@ function launchVirtualExe(name) {
 }
 (function(){
  const $=id=>document.getElementById(id), h=window.AetherHardware;
- const scale=$('ae-scale'), res=$('ae-resolution'), orient=$('ae-orientation');
- let prefs={scale:'1',resolution:'auto',orientation:'landscape'};
- try{Object.assign(prefs,JSON.parse(localStorage.getItem('ae_display')||'{}'));}catch(_){}
- function apply(){
-   const root=document.documentElement;
-   root.style.setProperty('--ae-ui-scale',prefs.scale);
-   let w=innerWidth, ht=innerHeight;
-   if(prefs.resolution!=='auto'){
-     const [a,b]=prefs.resolution.split('x').map(Number);
-     if(a&&b){const ratio=prefs.orientation==='portrait'?b/a:a/b; w=Math.min(innerWidth,innerHeight*ratio);ht=Math.min(innerHeight,innerWidth/ratio);}
-   } else if(prefs.orientation==='portrait' && innerWidth>innerHeight){w=innerHeight*0.5625;}
-   else if(prefs.orientation==='landscape' && innerHeight>innerWidth){ht=innerWidth*0.5625;}
-   root.style.setProperty('--ae-vw',w+'px');root.style.setProperty('--ae-vh',ht+'px');
-   root.style.setProperty('--ae-vleft',Math.max(0,(innerWidth-w)/2)+'px');
-   root.style.setProperty('--ae-vtop',Math.max(0,(innerHeight-ht)/2)+'px');
- }
- scale.value=prefs.scale;res.value=prefs.resolution;orient.value=prefs.orientation;apply();
- $('ae-display-apply').onclick=()=>{prefs={scale:scale.value,resolution:res.value,orientation:orient.value};try{localStorage.setItem('ae_display',JSON.stringify(prefs));}catch(_){}apply();};
- window.addEventListener('resize',apply);
+ const prefs={scale:'1'};
+ try{localStorage.removeItem('ae_display');}catch(_){}
+ const root=document.documentElement;
+ root.classList.remove('ae-monitor');
+ for(const k of ['--ae-ui-scale','--ae-vw','--ae-vh','--ae-vleft','--ae-vtop'])root.style.removeProperty(k);
  const fmt=n=>Number.isFinite(n)?(n/1073741824).toFixed(2)+' GB':'Unavailable';
  function info(){
-  const b=h.battery, st=h.storage, rows=[['Product','AetherOS 11'],['Build','26.12'],['Platform','Web browser'],['CPU threads',h.threads||'Unavailable'],['RAM (browser estimate)',h.ram?'~'+h.ram+' GB':'Unavailable'],['Battery',b?Math.round(b.level*100)+'% · '+(b.charging?'Charging':'Not charging'):'Unavailable'],['Site storage quota',st?fmt(st.quota):'Unavailable'],['Site storage used',st?fmt(st.usage):'Unavailable'],['Display viewport',innerWidth+' × '+innerHeight+' CSS px'],['Virtual workspace',Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ae-vw')))+' × '+Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ae-vh')))],['Scale',Math.round(Number(prefs.scale)*100)+'%']];
+  const b=h.battery, st=h.storage, rows=[['Product','AetherOS 11'],['Build','26.12'],['Platform','Web browser'],['CPU threads',h.threads||'Unavailable'],['RAM (browser estimate)',h.ram?'~'+h.ram+' GB':'Unavailable'],['Battery',b?Math.round(b.level*100)+'% · '+(b.charging?'Charging':'Not charging'):'Unavailable'],['Site storage quota',st?fmt(st.quota):'Unavailable'],['Site storage used',st?fmt(st.usage):'Unavailable'],['Display viewport',innerWidth+' × '+innerHeight+' CSS px'],];
   const box=$('ae-about-info');box.replaceChildren();for(const [k,v] of rows){const row=document.createElement('div');row.className='flex justify-between gap-3 border-b border-black/10 py-1';const a=document.createElement('span'),c=document.createElement('strong');a.textContent=k;c.textContent=v;row.append(a,c);box.append(row);}
  }
  $('ae-about-open').onclick=()=>{$('ae-system-about').classList.remove('hidden');info();};
@@ -3960,11 +3943,35 @@ function launchVirtualExe(name) {
  if(navigator.getBattery)navigator.getBattery().then(b=>{b.addEventListener('levelchange',info);b.addEventListener('chargingchange',info);info();}).catch(()=>{});
 })();
 </script>
-<style>
-/* Virtual display: scale content and constrain maximized windows to workspace. */
-#desktop .os-window > :not(.win-header){zoom:var(--ae-ui-scale,1)}
-#desktop .os-window.maximized{left:calc(var(--ae-vleft,0px) + 6px)!important;top:calc(var(--ae-vtop,0px) + 6px)!important;width:calc(var(--ae-vw,100vw) - 12px)!important;height:calc(var(--ae-vh,100vh) - 76px)!important}
-</style>
-
+<script>
+(function(){
+ const list=document.getElementById('ae-feature-list');
+ const features=[['calculator','Calculator','Quick arithmetic utility.'],['notepad','Notepad','Plain text editing.'],['terminal','Terminal','Command-line workspace.'],['taskmgr','Task Manager','Inspect running virtual applications.'],['explorer','File Explorer','Browse virtual folders.']];
+ let enabled={};try{enabled=JSON.parse(localStorage.getItem('ae_optional')||'{}')||{};}catch(_){}
+ for(const [id,name,desc] of features){
+  const row=document.createElement('div');row.className='flex items-center justify-between gap-2 p-2 rounded-lg bg-black/5';
+  const label=document.createElement('label');label.className='flex items-center gap-2';
+  const check=document.createElement('input');check.type='checkbox';check.checked=enabled[id]!==false;
+  // Core navigation and recovery remain available.
+  if(id==='explorer'){check.disabled=true;check.checked=true;}
+  const title=document.createElement('span');title.textContent=name+(id==='explorer'?' (required)':'');
+  const detail=document.createElement('small');detail.textContent=desc;detail.className='opacity-70';
+  const info=document.createElement('div');info.append(title,document.createElement('br'),detail);
+  label.append(check,info);row.append(label);list.append(row);
+  check.addEventListener('change',()=>{enabled[id]=check.checked;try{localStorage.setItem('ae_optional',JSON.stringify(enabled));}catch(_){} });
+ }
+})();
+</script>
+<script>
+(function(){
+ const original=window.openApp;
+ if(typeof original!=='function')return;
+ window.openApp=function(id,...args){
+  let flags={};try{flags=JSON.parse(localStorage.getItem('ae_optional')||'{}')||{};}catch(_){}
+  if(['calculator','notepad','terminal','taskmgr'].includes(id)&&flags[id]===false){showToast('Optional features','This feature is disabled. Enable it in Settings > System > Optional features.','⚠️');return;}
+  return original.call(this,id,...args);
+ };
+})();
+</script>
 </body>
 </html>
