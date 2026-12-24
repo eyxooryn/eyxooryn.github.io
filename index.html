@@ -1841,7 +1841,7 @@ Shortcuts:
             try {
                 for(let n=localStorage.length-1;n>=0;n--) {
                     const k=localStorage.key(n);
-                    if(k && (k.startsWith('aether') || k.startsWith('ae11-') || k.startsWith('eyxoo-local-'))) localStorage.removeItem(k);
+                    if(k && (k.startsWith('aether') || k.startsWith('ae11-') || k.startsWith('eyxoo-local-') || k === 'ae-christmas-welcome-seen')) localStorage.removeItem(k);
                 }
             } catch (_) {}
             update('Restoring default settings and applications...', 30); await wait(1600);
