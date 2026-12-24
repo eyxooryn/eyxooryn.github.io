@@ -948,6 +948,19 @@ return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="
                             <div class="flex justify-between"><span>Night Light Warmth</span><span id="set-warm-lbl" class="font-mono-code">20%</span></div>
                             <input id="set-warm-slider" type="range" min="5" max="55" value="20" class="w-full" oninput="setNightWarmth(this.value)">
                         </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2" id="ae-display-controls">
+                            <div class="font-semibold">Display layout</div>
+                            <label class="flex justify-between items-center">Scale <select id="ae-scale" class="ui-btn p-1"><option value="0.8">80%</option><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130%</option><option value="1.5">150%</option></select></label>
+                            <label class="flex justify-between items-center">Resolution <select id="ae-resolution" class="ui-btn p-1"><option value="auto">Automatic</option><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="1024x768">1024 × 768</option></select></label>
+                            <label class="flex justify-between items-center">Orientation <select id="ae-orientation" class="ui-btn p-1"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+                            <p class="opacity-70">Virtual workspace settings; does not change your device display.</p>
+                            <button type="button" class="ui-btn p-2" id="ae-display-apply">Apply display settings</button>
+                        </div>
+                        <button type="button" class="ui-btn p-3 w-full text-left" id="ae-about-open">About AetherOS · Device information ›</button>
+                        <div id="ae-system-about" class="p-3 rounded-xl bg-black/5 space-y-2 hidden">
+                            <div class="font-bold text-base">About AetherOS</div><div id="ae-about-info" class="space-y-1"></div>
+                            <button type="button" class="ui-btn p-2" id="ae-about-back">Back to System</button>
+                        </div>
                         <div class="p-3 rounded-xl bg-black/5 space-y-2">
                             <div class="font-semibold text-[13px]">Sound</div>
                             <div class="flex justify-between"><span>Master Volume</span><span id="set-vol-lbl" class="font-mono-code">70%</span></div>
@@ -1674,6 +1687,7 @@ Shortcuts:
 </form>
 </div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[720px]" id="win-archive" onmousedown="focusApp('archive')" style="top:45px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-archive')" ontouchstart="startDrag(event,'win-archive')"><span>🔓 Behind the Scenes &amp; Secret Note</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="archive">−</button><button class="win-ctrl-btn" data-act="max" data-app="archive">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="archive">×</button></div></div><div class="eyx-content"><div class="inside">
 <p>Welcome to the secret room! Here's a look at how some of my Roblox creations come together.</p><div class="bts-grid"><article class="bts-card"><video controls="" playsinline="" poster="assets/bts-poster-1.jpg" preload="none" src="assets/bts-1.mp4"></video><h3>Behind the Scenes 01</h3><p>3D scene and character setup.</p></article><article class="bts-card"><video controls="" playsinline="" poster="assets/bts-poster-2.jpg" preload="none" src="assets/bts-2.mp4"></video><h3>Behind the Scenes 02</h3><p>Another peek into the creative process.</p></article></div><p class="tag">A small archive of my creative process · eyxoo</p>
+<div class="bts-grid"><article class="bts-card"><video controls playsinline preload="none" style="width:100%;max-height:60vh" src="assets/secret-bts-3.mp4"></video><h3>Behind the Scenes 03</h3></article><article class="bts-card"><video controls playsinline preload="none" style="width:100%;max-height:60vh" src="assets/secret-bts-4.mp4"></video><h3>Behind the Scenes 04</h3></article></div>
 <div class="secret-note">
 <h3>✦ A little secret note</h3>
 <p>Teehee, you found these! I didn't expect that you would find this page, actually it looks clear on the website. whatever</p>
@@ -2280,6 +2294,74 @@ Shortcuts:
             'C:\\Logs': [{ name: 'boot.log', type: 'file', icon: '📜', content: '[OK] Boot complete\n[OK] Shell loaded' }],
             'C:\\Registry': [{ name: 'aether_prefs.reg', type: 'file', icon: '🔑', content: '[HKEY_LOCAL_MACHINE\\AetherOS]\n"Version"="11.0.28"' }]
         };
+        // Bundled virtual system inventory. These are virtual files, not host OS files.
+        {
+            const inventories = {
+                'C:\\System32': [
+                    ['bootmgr.efi','Boot manager'], ['winload.efi','System loader'], ['hal.dll','Hardware abstraction layer'],
+                    ['aethercore.dll','Core runtime'], ['aether_ui.dll','Window and interface services'], ['aether_audio.dll','Audio services'],
+                    ['aether_net.dll','Network services'], ['aetherfs.sys','Virtual file system'], ['sessionmgr.exe','Session manager'],
+                    ['services.exe','Service controller'], ['taskhost.exe','Background task host'], ['explorer.exe','Desktop shell'],
+                    ['conhost.exe','Console host'], ['runtimebroker.exe','Application runtime broker'], ['fontcache.dat','Font cache'],
+                    ['iconcache.db','Icon cache'], ['bootconfig.ini','Boot configuration'], ['locale.dat','Language resources'],
+                    ['display.dll','Display composition'], ['input.dll','Keyboard and pointer input'], ['powercfg.exe','Power configuration'],
+                    ['diagnostics.exe','System diagnostics'], ['eventlog.dll','Event logging'], ['recovery.exe','Recovery environment'],
+                    ['configsvc.exe','Configuration service'], ['update_agent.exe','Update service'], ['themeengine.dll','Theme engine'],
+                    ['mediafoundation.dll','Media framework'], ['clipboardsvc.exe','Clipboard service'], ['notifications.dll','Notification service'],
+                    ['taskschd.dll','Task scheduling'], ['version.ini','Version metadata'], ['shutdown.exe','Power management'],
+                    ['aether_session.dat','Session state'], ['resources.pak','Interface resources'], ['shell32.dll','Shell library']
+                ],
+                'C:\\Drivers': [
+                    ['display_wddm.drv','Display compositor'], ['input_touch.drv','Touch input'], ['keyboard_hid.drv','Keyboard input'],
+                    ['mouse_hid.drv','Pointer input'], ['storage_vfs.drv','Virtual storage'], ['network_web.drv','Browser network adapter'],
+                    ['battery_acpi.drv','Battery status bridge'], ['audio_output.drv','Audio output'], ['audio_input.drv','Audio input'],
+                    ['clipboard_bridge.drv','Clipboard bridge'], ['screen_scale.drv','Display scaling'], ['timer_service.drv','Timer service'],
+                    ['media_codec.drv','Media decoding'], ['file_picker.drv','File selection'], ['notification_bridge.drv','Notification bridge'],
+                    ['power_manager.drv','Power management'], ['sensor_orientation.drv','Screen orientation'], ['font_renderer.drv','Font rendering'],
+                    ['graphics_canvas.drv','Canvas graphics'], ['usb_virtual.drv','Virtual peripheral interface'], ['driver_index.inf','Driver manifest']
+                ],
+                'C:\\Registry': [
+                    ['system.reg','[HKEY_LOCAL_MACHINE\\SYSTEM]\n"Shell"="AetherShell"'],
+                    ['software.reg','[HKEY_LOCAL_MACHINE\\SOFTWARE\\AetherOS]\n"Edition"="11"'],
+                    ['user_profile.reg','[HKEY_CURRENT_USER\\Profile]\n"Mode"="Local"'],
+                    ['desktop.reg','[HKEY_CURRENT_USER\\Desktop]\n"Theme"="Default"'],
+                    ['taskbar.reg','[HKEY_CURRENT_USER\\Taskbar]\n"Alignment"="Center"'],
+                    ['explorer.reg','[HKEY_CURRENT_USER\\Explorer]\n"View"="Grid"'],
+                    ['audio.reg','[HKEY_CURRENT_USER\\Audio]\n"Enabled"=dword:00000001'],
+                    ['display.reg','[HKEY_CURRENT_USER\\Display]\n"Scale"="Auto"'],
+                    ['language.reg','[HKEY_CURRENT_USER\\International]\n"Locale"="en-US"'],
+                    ['accessibility.reg','[HKEY_CURRENT_USER\\Accessibility]\n"ReducedMotion"=dword:00000000'],
+                    ['network.reg','[HKEY_LOCAL_MACHINE\\Network]\n"Adapter"="Web"'],
+                    ['startup.reg','[HKEY_LOCAL_MACHINE\\Startup]\n"Shell"="Enabled"'],
+                    ['services.reg','[HKEY_LOCAL_MACHINE\\Services]\n"Session"="Auto"'],
+                    ['filetypes.reg','[HKEY_CLASSES_ROOT]\n".txt"="TextDocument"'],
+                    ['recovery.reg','[HKEY_LOCAL_MACHINE\\Recovery]\n"Enabled"=dword:00000001'],
+                    ['theme.reg','[HKEY_CURRENT_USER\\Themes]\n"Accent"="Default"'],
+                    ['media.reg','[HKEY_CURRENT_USER\\Media]\n"Library"="Music"'],
+                    ['notifications.reg','[HKEY_CURRENT_USER\\Notifications]\n"Enabled"=dword:00000001']
+                ],
+                'C:\\Website': [
+                    ['manifest.json','{"name":"AetherOS 11","display":"standalone"}'],
+                    ['service-worker.js','// Virtual website service worker resource'],
+                    ['styles.css','/* Virtual desktop stylesheet */'], ['shell.js','// Virtual shell resource'],
+                    ['boot.js','// Virtual startup resource'], ['recovery.js','// Virtual recovery resource'],
+                    ['apps.json','{"description":"Bundled application catalog"}'], ['assets.json','{"base":"https://eyxooryn.github.io/"}'],
+                    ['config.json','{"product":"AetherOS","version":"11"}'], ['locales.json','{"languages":["en","id","es"]}'],
+                    ['theme.css','/* Virtual theme resource */'], ['icons.svg','<!-- Virtual icon resource -->'],
+                    ['wallpapers.json','{"description":"Wallpaper catalog"}'], ['media.json','{"description":"Media library index"}'],
+                    ['version.txt','AetherOS 11 | Build 26.12'], ['robots.txt','User-agent: *\nAllow: /'],
+                    ['offline.html','<h1>AetherOS offline</h1>'], ['README.txt','Virtual website resource directory.'],
+                    ['resource-map.json','{"origin":"https://eyxooryn.github.io/"}'], ['startup.html','<h1>AetherOS Startup</h1>']
+                ]
+            };
+            for (const [path, entries] of Object.entries(inventories)) {
+                for (const [name, description] of entries) {
+                    if (!vfs[path].some(item => item.name.toLowerCase() === name.toLowerCase())) {
+                        vfs[path].push({name, type:'file', icon:'📄', content:description});
+                    }
+                }
+            }
+        }
         let curPath = 'C:\\', expSel = -1;
 
         function goPath(p) { curPath = p; expSel = -1; renderExplorer(); playClick(); }
@@ -2332,6 +2414,7 @@ Shortcuts:
                 d.ondblclick = () => {
                     if (it.type === 'reset') { confirmFactoryReset(); }
                     else if (it.type === 'music') { mpIdx = it.idx; mpStart(); openApp('media'); }
+                    else if (/\.exe$/i.test(it.name)) launchVirtualExe(it.name);
                     else if (it.type === 'folder') goPath(it.path);
                     else if (it.type === 'image') { photoIdx = it.idx; photoScale = 1; renderPhoto(); openApp('photos'); }
                     else {
@@ -3826,5 +3909,62 @@ for(const [title,items] of groups){const d=document.createElement('details');d.c
 renderNotifs();tabs();
 })();
 </script>
+
+<script>
+// Virtual executable launcher and display / device information.
+function launchVirtualExe(name) {
+    const map = {'explorer.exe':'explorer','taskhost.exe':'taskmgr','sessionmgr.exe':'taskmgr','services.exe':'taskmgr','conhost.exe':'terminal','runtimebroker.exe':'taskmgr','powercfg.exe':'settings','diagnostics.exe':'taskmgr','recovery.exe':'syslog','configsvc.exe':'settings','update_agent.exe':'settings','shutdown.exe':'settings','aether_shell.exe':'explorer'};
+    const id=map[name.toLowerCase()];
+    if(id && document.getElementById('win-'+id)) {
+        openApp(id);
+        if(name.toLowerCase()==='update_agent.exe') switchTab('update');
+        else if(id==='settings') switchTab('system');
+        return;
+    }
+    const w=document.getElementById('win-notepad');
+    if(w){
+        document.getElementById('notepad-title').textContent='Executable properties: '+name;
+        document.getElementById('notepad-text').value='AetherOS virtual executable\nName: '+name+'\nStatus: System component\nThis component is not a standalone application.';
+        openApp('notepad');
+    }
+}
+(function(){
+ const $=id=>document.getElementById(id), h=window.AetherHardware;
+ const scale=$('ae-scale'), res=$('ae-resolution'), orient=$('ae-orientation');
+ let prefs={scale:'1',resolution:'auto',orientation:'landscape'};
+ try{Object.assign(prefs,JSON.parse(localStorage.getItem('ae_display')||'{}'));}catch(_){}
+ function apply(){
+   const root=document.documentElement;
+   root.style.setProperty('--ae-ui-scale',prefs.scale);
+   let w=innerWidth, ht=innerHeight;
+   if(prefs.resolution!=='auto'){
+     const [a,b]=prefs.resolution.split('x').map(Number);
+     if(a&&b){const ratio=prefs.orientation==='portrait'?b/a:a/b; w=Math.min(innerWidth,innerHeight*ratio);ht=Math.min(innerHeight,innerWidth/ratio);}
+   } else if(prefs.orientation==='portrait' && innerWidth>innerHeight){w=innerHeight*0.5625;}
+   else if(prefs.orientation==='landscape' && innerHeight>innerWidth){ht=innerWidth*0.5625;}
+   root.style.setProperty('--ae-vw',w+'px');root.style.setProperty('--ae-vh',ht+'px');
+   root.style.setProperty('--ae-vleft',Math.max(0,(innerWidth-w)/2)+'px');
+   root.style.setProperty('--ae-vtop',Math.max(0,(innerHeight-ht)/2)+'px');
+ }
+ scale.value=prefs.scale;res.value=prefs.resolution;orient.value=prefs.orientation;apply();
+ $('ae-display-apply').onclick=()=>{prefs={scale:scale.value,resolution:res.value,orientation:orient.value};try{localStorage.setItem('ae_display',JSON.stringify(prefs));}catch(_){}apply();};
+ window.addEventListener('resize',apply);
+ const fmt=n=>Number.isFinite(n)?(n/1073741824).toFixed(2)+' GB':'Unavailable';
+ function info(){
+  const b=h.battery, st=h.storage, rows=[['Product','AetherOS 11'],['Build','26.12'],['Platform','Web browser'],['CPU threads',h.threads||'Unavailable'],['RAM (browser estimate)',h.ram?'~'+h.ram+' GB':'Unavailable'],['Battery',b?Math.round(b.level*100)+'% · '+(b.charging?'Charging':'Not charging'):'Unavailable'],['Site storage quota',st?fmt(st.quota):'Unavailable'],['Site storage used',st?fmt(st.usage):'Unavailable'],['Display viewport',innerWidth+' × '+innerHeight+' CSS px'],['Virtual workspace',Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ae-vw')))+' × '+Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ae-vh')))],['Scale',Math.round(Number(prefs.scale)*100)+'%']];
+  const box=$('ae-about-info');box.replaceChildren();for(const [k,v] of rows){const row=document.createElement('div');row.className='flex justify-between gap-3 border-b border-black/10 py-1';const a=document.createElement('span'),c=document.createElement('strong');a.textContent=k;c.textContent=v;row.append(a,c);box.append(row);}
+ }
+ $('ae-about-open').onclick=()=>{$('ae-system-about').classList.remove('hidden');info();};
+ $('ae-about-back').onclick=()=>$('ae-system-about').classList.add('hidden');
+ h.storageReady.then(info);if(h.battery){h.battery.addEventListener('levelchange',info);h.battery.addEventListener('chargingchange',info);}
+ if(navigator.getBattery)navigator.getBattery().then(b=>{b.addEventListener('levelchange',info);b.addEventListener('chargingchange',info);info();}).catch(()=>{});
+})();
+</script>
+<style>
+/* Virtual display: scale content and constrain maximized windows to workspace. */
+#desktop .os-window > :not(.win-header){zoom:var(--ae-ui-scale,1)}
+#desktop .os-window.maximized{left:calc(var(--ae-vleft,0px) + 6px)!important;top:calc(var(--ae-vtop,0px) + 6px)!important;width:calc(var(--ae-vw,100vw) - 12px)!important;height:calc(var(--ae-vh,100vh) - 76px)!important}
+</style>
+
 </body>
 </html>
