@@ -7,7 +7,7 @@
  const key='ae-reset-active';
  const assets=["assets/angel-bite.mp3", "assets/arts/art-1.png", "assets/arts/art-2.png", "assets/arts/art-3.png", "assets/arts/art-4.png", "assets/arts/eyxoo-banner.png", "assets/arts/eyxoo-gray.png", "assets/arts/eyxoo-profile.png", "assets/avatar.png", "assets/bts-1.mp4", "assets/bts-2.mp4", "assets/bts-poster-1.jpg", "assets/bts-poster-2.jpg", "assets/fonts/Inter-Bold.otf", "assets/fonts/Inter-Medium.otf", "assets/fonts/Inter-Regular.otf", "assets/logo.png", "assets/looks-can-kill.mp3", "assets/rude.mp3", "assets/secret-bts-3.mp4", "assets/secret-bts-4.mp4", "assets/style.mp3"];
  window.aetherRecoveryAssets=assets;
- let interrupted=false; try { interrupted=sessionStorage.getItem(key)==='1'; } catch(_) {}
+ let interrupted=false; try { interrupted=localStorage.getItem(key)==='1' || sessionStorage.getItem(key)==='1'; } catch(_) {}
  if(!interrupted)return;
  document.documentElement.style.background='#080b12';
  const style=document.createElement('style');style.textContent='html body{visibility:hidden!important} #ae-emergency{visibility:visible!important;position:fixed;inset:0;z-index:2147483647;background:#080b12;color:#fff;display:grid;place-items:center;font:16px/1.5 system-ui;padding:24px;box-sizing:border-box}';document.head.appendChild(style);
@@ -17,7 +17,7 @@
  async function recover(){if(busy)return;busy=true;const status=panel.querySelector('#ae-rescue-status'),bar=panel.querySelector('#ae-rescue-bar');panel.querySelector('#ae-rescue-progress').style.display='block';let failed=0;
  for(let i=0;i<assets.length;i++){status.textContent='Restoring resources: '+(i+1)+' / '+assets.length;bar.style.width=(100*i/assets.length)+'%';try{const url=new URL(assets[i],location.href);if(!/^https?:$/.test(url.protocol))throw Error('Network unavailable');const r=await fetch(url.href,{cache:'reload',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Download failed');await r.arrayBuffer();}catch(_){failed++;}}
  bar.style.width='100%';if(failed){status.textContent=failed+' resources could not be downloaded. Check your connection, then use W + D or tap 5 times to retry.';busy=false;taps=0;keys.clear();return;}
- status.textContent='Recovery complete. Restarting AetherOS...';try{sessionStorage.removeItem(key);}catch(_){}setTimeout(()=>location.reload(),800);
+ status.textContent='Recovery complete. Restarting AetherOS...';try{localStorage.removeItem(key);sessionStorage.removeItem(key);}catch(_){}setTimeout(()=>location.reload(),800);
  }
  document.addEventListener('keydown',e=>{keys.add(e.key.toLowerCase());if(keys.has('w')&&keys.has('d')){e.preventDefault();recover();}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
  panel.addEventListener('pointerup',()=>{const now=Date.now();taps=now-last>2000?1:taps+1;last=now;if(taps>=5){taps=0;recover();}});
@@ -1803,7 +1803,7 @@ Shortcuts:
             shade.querySelector('#ae-reset-go').onclick = () => { cancel(); runFactoryRecovery(); };
         }
         async function runFactoryRecovery() {
-            try { sessionStorage.setItem('ae-reset-active','1'); } catch (_) {}
+            try { localStorage.setItem('ae-reset-active','1'); sessionStorage.setItem('ae-reset-active','1'); } catch (_) {}
             const overlay = document.createElement('div');
             overlay.id = 'ae-factory-reset';
             overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#07111f;color:#fff;display:flex;align-items:center;justify-content:center;font:16px/1.5 system-ui;padding:24px;box-sizing:border-box';
@@ -1838,7 +1838,7 @@ Shortcuts:
                 await wait(100);
             }
             update(failed ? 'Some resources unavailable. Continuing recovery...' : 'Finalizing installation...', 95); await wait(1500);
-            update('Restarting AetherOS...', 100); await wait(900); try { sessionStorage.removeItem('ae-reset-active'); } catch (_) {} location.reload();
+            update('Restarting AetherOS...', 100); await wait(900); try { localStorage.removeItem('ae-reset-active'); sessionStorage.removeItem('ae-reset-active'); } catch (_) {} location.reload();
         }
         function resetAllData() {
             try { localStorage.clear(); } catch (_) {}
