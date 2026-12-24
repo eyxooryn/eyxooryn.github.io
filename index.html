@@ -585,12 +585,6 @@ html:has(#boot-screen:not(.hidden-boot)):not(:has(#bios-screen.open)),
 html:has(#ae-factory-reset) *, html:has(#ae-factory-reset),
 html:has(#ae-emergency) *, html:has(#ae-emergency) { cursor: none !important; }
 </style>
-<style id="slider-touch-fix">
-input[type="range"] { touch-action: none; }
-/* Follow the finger directly instead of easing each intermediate value. */
-html.ae-range-active #brightness-overlay,
-html.ae-range-active #nightlight-overlay { transition: none !important; }
-</style>
 </head>
 <body>
     <div id="wallpaper-layer" class="wp-grid"></div>
@@ -1500,8 +1494,6 @@ Shortcuts:
                     <span class="opacity-75">Global Time &amp; Weather</span>
                     <button type="button" id="wc-unit-btn" class="ui-btn px-2.5 py-1 font-semibold" onclick="toggleTempUnit()">°C / °F</button>
                 </div>
-                <form id="wc-search" class="flex gap-2" autocomplete="off"><input id="wc-query" aria-label="Search city" placeholder="Search city worldwide…" maxlength="100" class="min-w-0 flex-1 rounded-lg px-2 py-1 text-black" required><button class="ui-btn px-2" type="submit">Search</button></form>
-                <div id="wc-results" aria-live="polite"></div>
                 <div id="wc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
         </div>
@@ -1653,7 +1645,7 @@ Shortcuts:
     <div id="widget-board" class="flyout-panel glass p-3.5 space-y-3 text-xs">
         <div class="flex items-center justify-between font-semibold text-sm"><span>Widgets</span><span id="w-clock" class="font-mono-code text-xs opacity-75"></span></div>
         <div class="p-3 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 space-y-1">
-            <div class="flex justify-between items-center"><span id="w-weather-temp" class="text-2xl">—</span><span class="font-semibold">Semarang</span></div>
+            <div class="flex justify-between items-center"><span id="w-weather-temp" class="text-2xl">—</span><span id="ae-weather-city" class="font-semibold">Semarang</span></div>
             <div class="opacity-75 text-[11px]"><span id="ae-weather-condition">Loading weather…</span></div>
         </div>
         <div class="p-3 rounded-xl bg-black/5 space-y-1.5">
@@ -1986,23 +1978,16 @@ Shortcuts:
                 if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             } catch (_) {}
         }
-        function setRangeReadout(el, value) {
-            if (!el || el.textContent === value) return;
-            if (el.firstChild && el.firstChild.nodeType === 3 && el.childNodes.length === 1) el.firstChild.data = value;
-            else el.textContent = value;
-        }
         function setVolume(v) {
-            const wasMuted = muted;
             volume = Number(v) / 100; muted = volume === 0;
-            ['set-vol-lbl', 'ac-vol-lbl'].forEach(id => { const el = document.getElementById(id); setRangeReadout(el, v + '%'); });
-            ['set-vol-slider', 'ac-vol-slider'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; });
-            if (wasMuted !== muted) document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
+            ['set-vol-lbl', 'ac-vol-lbl'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v + '%'; });
+            ['set-vol-slider', 'ac-vol-slider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = v; });
+            document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
             if (masterGain) masterGain.gain.value = muted ? 0 : volume;
-            if (wasMuted !== muted && window.aqRefresh) window.aqRefresh();
         }
         function setBrightness(v) {
-            ['set-br-lbl', 'ac-br-lbl'].forEach(id => { const el = document.getElementById(id); setRangeReadout(el, v + '%'); });
-            ['set-br-slider', 'ac-br-slider'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; });
+            ['set-br-lbl', 'ac-br-lbl'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v + '%'; });
+            ['set-br-slider', 'ac-br-slider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = v; });
             document.getElementById('brightness-overlay').style.opacity = ((100 - v) / 100) * 0.6;
         }
         function toggleMute() {
@@ -2010,7 +1995,6 @@ Shortcuts:
             document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
             document.getElementById('ac-mute').textContent = muted ? '🔇 Muted' : '🔊 Sound';
             if (masterGain) masterGain.gain.value = muted ? 0 : volume;
-            if (window.aqRefresh) window.aqRefresh();
             playClick();
         }
         function sfxOn() { const c = document.getElementById('chk-sfx'); return !c || c.checked; }
@@ -2703,20 +2687,17 @@ Shortcuts:
             });
         }
 
-        /* Drag Windows: compositor-based movement, one update per frame. */
+        /* Drag Windows */
         let dragWin = null, dx = 0, dy = 0;
         let dragStart = null, dragMoved = false, dragWasMax = false;
-        let dragFrame = 0, dragPoint = null, dragBaseX = 0, dragBaseY = 0;
         function startDrag(e, winId) {
             if (e.target.closest('.win-controls,button') || (e.type === 'mousedown' && e.button !== 0)) return;
             if (dragWin) endDrag();
-            const w = document.getElementById(winId); if (!w) return;
-            const p = e.touches ? e.touches[0] : e; if (!p) return;
-            const r = w.getBoundingClientRect();
-            dragWin = w;
+            dragWin = document.getElementById(winId); if (!dragWin) return;
+            const p = e.touches ? e.touches[0] : e;
+            const r = dragWin.getBoundingClientRect();
             dragStart = {x:p.clientX,y:p.clientY,ratio:(p.clientX-r.left)/Math.max(1,r.width)};
-            dragMoved = false;
-            dragWasMax = w.classList.contains('maximized') || w.classList.contains('snap-left') || w.classList.contains('snap-right');
+            dragMoved = false; dragWasMax = dragWin.classList.contains('maximized');
             dx = p.clientX-r.left; dy = p.clientY-r.top;
             focusApp(winId.replace('win-', ''));
             document.addEventListener('mousemove', onDrag);
@@ -2724,60 +2705,34 @@ Shortcuts:
             document.addEventListener('touchmove', onDrag, {passive:false});
             document.addEventListener('touchend', endDrag);
             document.addEventListener('touchcancel', endDrag);
-            window.addEventListener('blur', endDrag);
-        }
-        function paintDrag() {
-            dragFrame = 0;
-            if (!dragWin || !dragMoved || !dragPoint) return;
-            const x = Math.max(0,Math.min(window.innerWidth-80,dragPoint.x-dx));
-            const y = Math.max(0,Math.min(window.innerHeight-100,dragPoint.y-dy));
-            dragWin.style.translate = (x-dragBaseX)+'px '+(y-dragBaseY)+'px';
         }
         function onDrag(e) {
             if (!dragWin) return;
-            const p = e.touches ? e.touches[0] : e; if (!p) return;
+            const p = e.touches ? e.touches[0] : e;
+            if (!p) return;
             if (!dragMoved && Math.hypot(p.clientX-dragStart.x,p.clientY-dragStart.y)<5) return;
             if (e.cancelable) e.preventDefault();
-            if (!dragMoved) {
-                if (dragWasMax) {
-                    dragWin.classList.remove('maximized','snap-left','snap-right');
-                    dx = dragStart.ratio * dragWin.offsetWidth; dy = 20;
-                }
-                const r = dragWin.getBoundingClientRect();
-                dragBaseX = r.left; dragBaseY = r.top;
-                dragWin.classList.add('ae-dragging');
-                dragMoved = true;
+            if (!dragMoved && (dragWasMax || dragWin.classList.contains('snap-left') || dragWin.classList.contains('snap-right'))) {
+                dragWin.classList.remove('maximized','snap-left','snap-right');
+                dx = dragStart.ratio * dragWin.offsetWidth; dy = 20;
             }
-            dragPoint = {x:p.clientX,y:p.clientY};
-            if (!dragFrame) dragFrame = requestAnimationFrame(paintDrag);
+            dragMoved = true;
+            dragWin.style.left = Math.max(0,Math.min(window.innerWidth-80,p.clientX-dx))+'px';
+            dragWin.style.top = Math.max(0,Math.min(window.innerHeight-100,p.clientY-dy))+'px';
         }
         function endDrag(e) {
-            if (dragFrame) { cancelAnimationFrame(dragFrame); dragFrame = 0; }
-            if (dragWin && dragMoved) {
-                if (e && e.type !== 'touchcancel' && e.type !== 'blur') {
-                    const p = e.changedTouches ? e.changedTouches[0] : e;
-                    if (p && Number.isFinite(p.clientX)) dragPoint = {x:p.clientX,y:p.clientY};
+            if (dragWin && dragMoved && e && e.type !== 'touchcancel') {
+                const p = e.changedTouches ? e.changedTouches[0] : e;
+                if (p && p.clientY < 12) { dragWin.classList.remove('snap-left','snap-right'); dragWin.classList.add('maximized'); }
+                else if (p && window.innerWidth >= 640 && (p.clientX<12 || p.clientX>window.innerWidth-12)) {
+                    dragWin.classList.remove('maximized','snap-left','snap-right');
+                    dragWin.classList.add(p.clientX<12?'snap-left':'snap-right');
                 }
-                if (dragPoint) {
-                    const x = Math.max(0,Math.min(window.innerWidth-80,dragPoint.x-dx));
-                    const y = Math.max(0,Math.min(window.innerHeight-100,dragPoint.y-dy));
-                    dragWin.style.left=x+'px'; dragWin.style.top=y+'px';
-                    dragWin.style.translate='';
-                    if (e && e.type !== 'touchcancel' && e.type !== 'blur') {
-                        if (dragPoint.y < 12) { dragWin.classList.remove('snap-left','snap-right'); dragWin.classList.add('maximized'); }
-                        else if (window.innerWidth >= 640 && (dragPoint.x<12 || dragPoint.x>window.innerWidth-12)) {
-                            dragWin.classList.remove('maximized','snap-left','snap-right');
-                            dragWin.classList.add(dragPoint.x<12?'snap-left':'snap-right');
-                        }
-                    }
-                    try { localStorage.setItem('ae11-pos-'+dragWin.id,JSON.stringify([dragWin.style.left,dragWin.style.top])); } catch (_) {}
-                }
-                dragWin.classList.remove('ae-dragging');
+                try { localStorage.setItem('ae11-pos-'+dragWin.id,JSON.stringify([dragWin.style.left,dragWin.style.top])); } catch (_) {}
             }
-            dragWin=null; dragStart=null; dragMoved=false; dragPoint=null;
+            dragWin=null; dragStart=null; dragMoved=false;
             document.removeEventListener('mousemove',onDrag); document.removeEventListener('mouseup',endDrag);
             document.removeEventListener('touchmove',onDrag); document.removeEventListener('touchend',endDrag); document.removeEventListener('touchcancel',endDrag);
-            window.removeEventListener('blur',endDrag);
         }
 
         /* ---------- FLYOUTS & QUICK SETTINGS ---------- */
@@ -2797,9 +2752,7 @@ Shortcuts:
             playClick();
         }
         document.addEventListener('click', e => {
-            // The animated icons can replace the clicked SVG during the click handler.
-            // Use the original event path so an inside click is never treated as outside.
-            if (e.composedPath().some(node => node instanceof Element && node.matches('.flyout-panel, #taskbar, #context-menu, #snap-menu, .win-controls'))) return;
+            if (e.target.closest('.flyout-panel') || e.target.closest('#taskbar') || e.target.closest('#context-menu') || e.target.closest('#snap-menu') || e.target.closest('.win-controls')) return;
             closeFlyouts();
         });
         function toggleQuick(which) {
@@ -2819,7 +2772,7 @@ Shortcuts:
             playClick();
         }
         function setNightWarmth(v) {
-            const label = document.getElementById('set-warm-lbl'); setRangeReadout(label, v + '%');
+            document.getElementById('set-warm-lbl').textContent = v + '%';
             document.getElementById('nightlight-overlay').style.background = `rgba(255, 160, 60, ${Number(v)/100})`;
         }
         function setNightLight(on) {
@@ -2827,7 +2780,6 @@ Shortcuts:
             document.getElementById('nightlight-overlay').style.opacity = on ? '1' : '0';
             document.getElementById('ac-night').classList.toggle('!bg-amber-600', on);
             document.getElementById('ac-night').classList.toggle('text-white', on);
-            if (window.aqRefresh) window.aqRefresh();
         }
         function syncNetwork() {
             const wifi = document.getElementById('chk-wifi').checked, air = document.getElementById('chk-airplane').checked;
@@ -2836,7 +2788,6 @@ Shortcuts:
             if (air) { st.textContent = 'Airplane Mode'; document.getElementById('tray-wifi').textContent = '✈️'; if (sbNet) sbNet.textContent = '✈️ Airplane'; }
             else if (wifi) { st.textContent = 'Connected • Aether_5G'; document.getElementById('tray-wifi').textContent = '📶'; if (sbNet) sbNet.textContent = '📶 Online'; }
             else { st.textContent = 'Disconnected'; document.getElementById('tray-wifi').textContent = '📵'; if (sbNet) sbNet.textContent = '📵 Offline'; }
-            if (window.aqRefresh) window.aqRefresh();
         }
 
         /* ---------- STATUS BADGE & CLIPBOARD ---------- */
@@ -3098,7 +3049,7 @@ Shortcuts:
         }
         function setCustomBlur(px) {
             document.documentElement.style.setProperty('--glass-blur', `${px}px`);
-            const lbl = document.getElementById('builder-blur-lbl'); setRangeReadout(lbl, `${px}px`);
+            const lbl = document.getElementById('builder-blur-lbl'); if (lbl) lbl.textContent = `${px}px`;
         }
         function setWp(w) { document.getElementById('wallpaper-layer').className = 'wp-' + w; playClick(); }
         function setTaskbarAlign(a) { document.getElementById('taskbar').classList.toggle('align-left', a === 'left'); playClick(); }
@@ -3127,7 +3078,7 @@ Shortcuts:
                 document.documentElement.style.setProperty('--glass-blur', snap.blur);
                 const px = parseInt(snap.blur, 10) || 18;
                 const sl = document.getElementById('builder-blur'); if (sl) sl.value = String(px);
-                const lbl = document.getElementById('builder-blur-lbl'); setRangeReadout(lbl, `${px}px`);
+                const lbl = document.getElementById('builder-blur-lbl'); if (lbl) lbl.textContent = `${px}px`;
             }
             sysLog('SYSTEM', `Restored snapshot from ${snap.time}`);
             showToast('System Restore', `Restored state from ${snap.time}`, '↩️');
@@ -3502,70 +3453,128 @@ Shortcuts:
         }
         function resetTTT() { ttt = Array(9).fill(''); tttOver = false; document.getElementById('ttt-status').textContent = 'Turn: X'; playClick(); renderTTT(); }
 
-        /* ---------- MODULE 1: WORLD CLOCK & WEATHER (°C / °F) ---------- */
+        /* ---------- MODULE 1: WORLD CLOCK & LIVE WEATHER ---------- */
         let useFahrenheit = false;
-        const worldCities = [
+        const defaultCities = [
             {city:'Semarang', tz:'Asia/Jakarta', lat:-6.9667, lon:110.4167},
             {city:'Tokyo', tz:'Asia/Tokyo', lat:35.6762, lon:139.6503},
             {city:'London', tz:'Europe/London', lat:51.5074, lon:-0.1278},
-            {city:'New York', tz:'America/New_York', lat:40.7128, lon:-74.006}
+            {city:'New York', tz:'America/New_York', lat:40.7128, lon:-74.0060}
         ];
+        const weatherStoreKey = 'aether-weather-cities-v2';
+        let savedWeatherCities = [];
+        try { savedWeatherCities = JSON.parse(localStorage.getItem(weatherStoreKey) || '[]'); } catch (_) {}
+        if (!Array.isArray(savedWeatherCities)) savedWeatherCities = [];
+        const worldCities = [...defaultCities, ...savedWeatherCities.filter(c => c && typeof c.city === 'string' && Number.isFinite(c.lat) && Number.isFinite(c.lon))];
         let weatherCurrent = null;
-        const codeInfo = code => code === 0 ? ['☀️','Clear'] : code <= 3 ? ['🌤️','Partly Cloudy'] : code <= 48 ? ['🌫️','Fog'] : code <= 57 ? ['🌦️','Drizzle'] : code <= 67 ? ['🌧️','Rain'] : code <= 77 ? ['❄️','Snow'] : code <= 82 ? ['🌦️','Rain Showers'] : code <= 86 ? ['❄️','Snow Showers'] : ['⛈️','Thunderstorm'];
-        const wcEsc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        async function fetchCityWeather(city) {
+        let widgetCity = worldCities[0];
+        try { const key=localStorage.getItem('aether-weather-widget-city'); widgetCity=worldCities.find(c=>c.lat+','+c.lon===key)||widgetCity; } catch (_) {}
+        let weatherBusy = false;
+        const weatherInfo = code => code === 0 ? ['☀️','Clear'] : code === 1 ? ['🌤️','Mostly clear'] : code === 2 ? ['⛅','Partly cloudy'] : code === 3 ? ['☁️','Overcast'] : code <= 48 ? ['🌫️','Fog'] : code <= 57 ? ['🌦️','Drizzle'] : code <= 67 ? ['🌧️','Rain'] : code <= 77 ? ['❄️','Snow'] : code <= 82 ? ['🌦️','Rain showers'] : code <= 86 ? ['❄️','Snow showers'] : ['⛈️','Thunderstorm'];
+        function saveWeatherCities() {
+            try { localStorage.setItem(weatherStoreKey, JSON.stringify(worldCities.slice(defaultCities.length).map(({city,tz,lat,lon,region})=>({city,tz,lat,lon,region})))); } catch (_) {}
+        }
+        async function fetchCityWeather(item) {
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(city.lat)+'&longitude='+encodeURIComponent(city.lon)+'&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto';
-                const r = await fetch(url,{cache:'no-store'}); if (!r.ok) throw Error();
-                const d = (await r.json()).current; if (!d || !Number.isFinite(d.temperature_2m) || !Number.isFinite(d.weather_code)) throw Error();
-                const [icon,cond] = codeInfo(d.weather_code);
-                city.c=Math.round(d.temperature_2m); city.icon=icon; city.cond=cond; city.humidity=d.relative_humidity_2m;
-            } catch (_) { city.c=null; city.icon='🌐'; city.cond='Weather unavailable'; }
-            if (city === worldCities[0]) {
-                weatherCurrent = city.c === null ? null : city;
-                const temp=document.getElementById('w-weather-temp'), condition=document.getElementById('ae-weather-condition');
-                if(temp) temp.textContent=weatherCurrent ? `${city.icon} ${fmtTempVal(city.c)}` : '—';
-                if(condition) condition.textContent=weatherCurrent ? `${city.cond} • Humidity ${city.humidity}% • Live estimate` : 'Weather unavailable • Check connection';
-            }
-            renderWorldClock();
+                const url = new URL('https://api.open-meteo.com/v1/forecast');
+                url.search = new URLSearchParams({latitude:item.lat,longitude:item.lon,current:'temperature_2m,relative_humidity_2m,weather_code,is_day',timezone:'auto'});
+                const response = await fetch(url, {cache:'no-store'});
+                if (!response.ok) throw new Error('Weather unavailable');
+                const json = await response.json(), data = json.current;
+                if (!data || !Number.isFinite(data.temperature_2m) || !Number.isFinite(data.weather_code)) throw new Error('Invalid weather');
+                const [icon,cond] = weatherInfo(data.weather_code);
+                item.weather = {c:Math.round(data.temperature_2m),icon,cond,humidity:data.relative_humidity_2m,time:data.time};
+                item.error = false;
+                if (json.timezone) item.tz = json.timezone;
+            } catch (_) { item.error = true; }
         }
-        function refreshLiveWeather() { worldCities.forEach(fetchCityWeather); }
-        window.addEventListener('load', refreshLiveWeather);
-        setInterval(refreshLiveWeather, 15*60*1000);
-        let wcMatches=[], wcSearchSeq=0;
-        document.getElementById('wc-search').addEventListener('submit',async e=>{
-            e.preventDefault(); const q=document.getElementById('wc-query').value.trim(); if(!q) return;
-            const out=document.getElementById('wc-results'), seq=++wcSearchSeq; out.textContent='Searching…'; wcMatches=[];
+        function updateWeatherWidget() {
+            const item = widgetCity, temp = document.getElementById('w-weather-temp'), condition = document.getElementById('ae-weather-condition');
+            const cityLabel=document.getElementById('ae-weather-city'); if(cityLabel) cityLabel.textContent=item.city;
+            weatherCurrent = item.weather || null;
+            if (temp) temp.textContent = weatherCurrent ? weatherCurrent.icon+' '+fmtTempVal(weatherCurrent.c) : '—';
+            if (condition) condition.textContent = item.error ? 'Weather unavailable • Check connection' : weatherCurrent ? weatherCurrent.cond+' • Humidity '+weatherCurrent.humidity+'% • Live estimate' : 'Loading weather…';
+        }
+        async function refreshLiveWeather() {
+            if (weatherBusy) return;
+            weatherBusy = true;
             try {
-                const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=10&language=en&format=json'); if(!r.ok) throw Error();
-                const data=await r.json(); if(seq!==wcSearchSeq) return; wcMatches=data.results||[];
-                out.replaceChildren(); if(!wcMatches.length) {out.textContent='No cities found.'; return;}
-                wcMatches.forEach((c,i)=>{const b=document.createElement('button'); b.type='button'; b.className='ui-btn block w-full text-left px-2 py-1'; b.textContent=[c.name,c.admin1,c.country].filter(Boolean).join(', '); b.onclick=()=>{
-                    if(!worldCities.some(x=>x.lat===c.latitude && x.lon===c.longitude)) {const city={city:c.name,tz:c.timezone||'UTC',lat:c.latitude,lon:c.longitude}; worldCities.push(city); try {localStorage.setItem('ae-weather-cities',JSON.stringify(worldCities.slice(4).map(x=>({city:x.city,tz:x.tz,lat:x.lat,lon:x.lon}))));} catch(_){} fetchCityWeather(city);}
-                    out.replaceChildren(); document.getElementById('wc-query').value=''; renderWorldClock();
-                }; out.appendChild(b);});
-            } catch(_) {if(seq===wcSearchSeq) out.textContent='Search unavailable • Check connection';}
-        });
-        try {const saved=JSON.parse(localStorage.getItem('ae-weather-cities')||'[]'); if(Array.isArray(saved)) saved.forEach(c=>{if(typeof c.city==='string' && typeof c.tz==='string' && Number.isFinite(c.lat) && Number.isFinite(c.lon)) worldCities.push(c);});} catch(_){}
-        function fmtTempVal(c) {
-            return useFahrenheit ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`;
+                await Promise.all(worldCities.map(fetchCityWeather));
+                updateWeatherWidget(); renderWorldClock(true);
+            } finally { weatherBusy = false; }
         }
-        function toggleTempUnit() {
-            useFahrenheit = !useFahrenheit;
-            renderWorldClock();
-            const wTemp = document.getElementById('w-weather-temp');
-            if (wTemp) wTemp.textContent = weatherCurrent ? `${weatherCurrent.icon} ${fmtTempVal(weatherCurrent.c)}` : '—';
-            playClick();
-        }
-        function renderWorldClock() {
+        function fmtTempVal(c) { return useFahrenheit ? Math.round(c*9/5+32)+'°F' : c+'°C'; }
+        function toggleTempUnit() { useFahrenheit = !useFahrenheit; updateWeatherWidget(); renderWorldClock(true); playClick(); }
+        function renderWorldClock(force=false) {
             const g = document.getElementById('wc-grid'); if (!g) return;
-            g.innerHTML = worldCities.map(item => {
-                let timeStr = '--:--';
-                try { timeStr = new Intl.DateTimeFormat('en-US', { timeZone: item.tz, hour: '2-digit', minute: '2-digit', hour12: !use24 }).format(new Date()); } catch (_) {}
-                return `<div class="p-2.5 rounded-xl bg-black/5 flex items-center justify-between"><div><div class="font-semibold">${aetherIcon(item.icon)} ${wcEsc(item.city)}</div><div class="text-[11px] opacity-70">${wcEsc(item.cond || "Loading…")}</div></div><div class="text-right"><div class="font-mono-code font-bold">${timeStr}</div><div class="text-[11px] opacity-80">${Number.isFinite(item.c) ? fmtTempVal(item.c) : "—"}</div></div></div>`;
-            }).join('');
+            // Rebuild only when weather or city list changes; update clocks in place.
+            if (force || g.children.length !== worldCities.length) {
+                g.replaceChildren();
+                worldCities.forEach((item,i)=>{
+                    const card = document.createElement('div');
+                    card.className = 'p-2.5 rounded-xl bg-black/5 flex items-center justify-between';
+                    const left = document.createElement('div'), name = document.createElement('div'), desc = document.createElement('div');
+                    name.className='font-semibold'; desc.className='text-[11px] opacity-70';
+                    name.textContent=(item.weather ? item.weather.icon+' ' : '🌍 ')+item.city;
+                    desc.textContent=item.error ? 'Weather unavailable' : item.weather ? item.weather.cond : 'Loading weather…';
+                    left.append(name,desc);
+                    const right=document.createElement('div'); right.className='text-right';
+                    const clock=document.createElement('div'); clock.className='font-mono-code font-bold wc-live-time';
+                    const temp=document.createElement('div'); temp.className='text-[11px] opacity-80';
+                    temp.textContent=item.weather ? fmtTempVal(item.weather.c) : '—';
+                    right.append(clock,temp); card.append(left,right);
+                    const select=document.createElement('button'); select.type='button'; select.className='ui-btn px-2 py-1'; select.textContent=widgetCity===item?'★':'☆'; select.title='Set as desktop weather'; select.setAttribute('aria-label','Set '+item.city+' as desktop weather');
+                    select.onclick=()=>{widgetCity=item;try{localStorage.setItem('aether-weather-widget-city',item.lat+','+item.lon);}catch(_){} updateWeatherWidget();renderWorldClock(true);}; card.append(select);
+                    if (i>=defaultCities.length) {
+                        const remove=document.createElement('button'); remove.type='button'; remove.textContent='×'; remove.title='Remove city'; remove.className='ui-btn px-2';
+                        remove.onclick=()=>{if(widgetCity===item){widgetCity=worldCities[0];try{localStorage.removeItem('aether-weather-widget-city');}catch(_){} updateWeatherWidget();} worldCities.splice(worldCities.indexOf(item),1);saveWeatherCities();renderWorldClock(true);}; card.append(remove);
+                    }
+                    g.append(card);
+                });
+            }
+            g.querySelectorAll('.wc-live-time').forEach((el,i)=>{
+                try { el.textContent=new Intl.DateTimeFormat('en-US',{timeZone:worldCities[i].tz || 'UTC',hour:'2-digit',minute:'2-digit',hour12:!use24}).format(new Date()); } catch (_) { el.textContent='--:--'; }
+            });
         }
-        setInterval(renderWorldClock, 1000);
+        let weatherSearchTimer, weatherSearchVersion=0;
+        function initWeatherSearch() {
+            const grid=document.getElementById('wc-grid'); if (!grid) return;
+            const panel=document.createElement('div'); panel.className='space-y-2';
+            panel.innerHTML='<label for="wc-city-search" class="font-semibold">Add a weather location</label><input id="wc-city-search" type="search" placeholder="Search city or town…" autocomplete="off" class="w-full rounded-lg p-2 text-black" style="background:#fff"><div id="wc-search-results" role="status" class="space-y-1"></div><button type="button" id="wc-refresh" class="ui-btn px-3 py-1">↻ Refresh weather</button>';
+            grid.before(panel);
+            const input=panel.querySelector('input'), results=panel.querySelector('#wc-search-results');
+            panel.querySelector('#wc-refresh').onclick=refreshLiveWeather;
+            input.addEventListener('input',()=>{
+                clearTimeout(weatherSearchTimer); const version=++weatherSearchVersion, q=input.value.trim();
+                results.replaceChildren(); if(q.length<2) return;
+                weatherSearchTimer=setTimeout(async()=>{
+                    results.textContent='Searching…';
+                    try {
+                        const url=new URL('https://geocoding-api.open-meteo.com/v1/search');
+                        url.search=new URLSearchParams({name:q,count:10,language:'en',format:'json'});
+                        const r=await fetch(url); if(!r.ok) throw new Error();
+                        const data=await r.json(); if(version!==weatherSearchVersion) return;
+                        results.replaceChildren();
+                        if(!data.results?.length) {results.textContent='No locations found.';return;}
+                        data.results.forEach(place=>{
+                            const b=document.createElement('button'); b.type='button'; b.className='ui-btn block w-full text-left p-2';
+                            b.textContent=[place.name,place.admin1,place.country].filter(Boolean).join(', ');
+                            b.onclick=async()=>{
+                                if(!worldCities.some(c=>c.lat===place.latitude && c.lon===place.longitude)){
+                                    const item={city:place.name,region:place.country,lat:place.latitude,lon:place.longitude,tz:place.timezone||'UTC'};
+                                    worldCities.push(item);saveWeatherCities();renderWorldClock(true);
+                                    await fetchCityWeather(item);updateWeatherWidget();renderWorldClock(true);
+                                }
+                                input.value=''; ++weatherSearchVersion; results.replaceChildren();
+                            }; results.append(b);
+                        });
+                    } catch (_) {if(version===weatherSearchVersion) results.textContent='Search unavailable. Check connection.';}
+                },350);
+            });
+        }
+        window.addEventListener('load',()=>{initWeatherSearch();renderWorldClock(true);refreshLiveWeather();});
+        setInterval(()=>renderWorldClock(),1000);
+        setInterval(refreshLiveWeather,15*60*1000);
 
         /* ---------- MODULE 2: CLOCK, TIMER & STOPWATCH ---------- */
         let swElapsed = 0, swTimer = null, swLast = 0, lapNum = 0;
@@ -3902,7 +3911,7 @@ const sfx=$('aether-sfx'),start=$('aether-startup'),vol=$('aether-volume');
 function sync(){sfx.checked=$('chk-sfx').checked;start.checked=$('chk-startup').checked;vol.value=$('set-vol-slider').value}
 try{const saved=JSON.parse(read('aether-sound-prefs','{}'));if(typeof saved.sfx==='boolean')$('chk-sfx').checked=saved.sfx;if(typeof saved.start==='boolean')$('chk-startup').checked=saved.start;if(saved.vol!=null)setVolume(saved.vol);}catch(e){}
 function persist(){save('aether-sound-prefs',JSON.stringify({sfx:$('chk-sfx').checked,start:$('chk-startup').checked,vol:$('set-vol-slider').value}));}
-['chk-sfx','chk-startup','set-vol-slider','ac-vol-slider','aether-volume'].forEach(id=>{$(id).addEventListener('change',persist)});
+['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>{$(id).addEventListener('change',persist);$(id).addEventListener('input',persist)});
 sync();sfx.onchange=()=>{$('chk-sfx').checked=sfx.checked;$('chk-sfx').dispatchEvent(new Event('change'))};start.onchange=()=>{$('chk-startup').checked=start.checked;$('chk-startup').dispatchEvent(new Event('change'))};vol.oninput=()=>setVolume(vol.value);
 ['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>$(id).addEventListener('change',sync));
 })();
@@ -3916,7 +3925,7 @@ const select=document.getElementById('aether-language');
 let lang=select.value; const idx=()=>lang==='id'?0:lang==='es'?1:-1;
 function tr(s){const key=s.trim(), i=idx();return i>=0&&dict[key]?s.replace(key,dict[key][i]):s;}
 function walk(root){if(!root||root.nodeType===1&&root.closest('script,style,textarea,input,select,option,canvas,pre,code,[contenteditable],#term-out'))return;
-if(root.nodeType===3){let n=root;if(!n.parentElement||n.parentElement.closest('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl')||n.parentElement.closest('script,style,textarea,input,select,option,canvas,pre,code,[contenteditable],#term-out'))return;
+if(root.nodeType===3){let n=root;if(!n.parentElement||n.parentElement.closest('script,style,textarea,input,select,option,canvas,pre,code,[contenteditable],#term-out'))return;
 let old=originals.get(n);if(!old||n.nodeValue!==old.last){old={src:n.nodeValue,last:n.nodeValue};originals.set(n,old);}let out=tr(old.src);old.last=out;if(n.nodeValue!==out)n.nodeValue=out;return;}
 if(root.nodeType!==1)return;
 for(const a of ['placeholder','title','aria-label']){if(!root.hasAttribute(a))continue;let m=attrs.get(root);if(!m){m={};attrs.set(root,m)}let v=root.getAttribute(a),o=m[a];if(!o||v!==o.last)o=m[a]={src:v,last:v};let out=tr(o.src);o.last=out;if(v!==out)root.setAttribute(a,out);}
@@ -3924,7 +3933,7 @@ for(const n of root.childNodes)walk(n);
 }
 function apply(){lang=select.value;document.documentElement.lang=lang;walk(document.body);}
 select.addEventListener('change',apply);apply();
-new MutationObserver(records=>{for(const r of records){if(r.target.nodeType===1 && r.target.matches('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl') || r.target.nodeType===3 && r.target.parentElement?.closest('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl'))continue;if(r.type==='characterData')walk(r.target);else if(r.type==='attributes')walk(r.target);else for(const n of r.addedNodes)walk(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')walk(r.target);else if(r.type==='attributes')walk(r.target);else for(const n of r.addedNodes)walk(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
 })();
 </script>
 
@@ -3938,7 +3947,6 @@ new MutationObserver(records=>{for(const r of records){if(r.target.nodeType===1 
 #ae-preview.on{display:block}
 #ae-preview .sample{height:48px;margin-top:8px;background:linear-gradient(135deg,#416385,#172a40);border-radius:5px;display:grid;place-items:center;font-size:22px}
 .os-window{transition:opacity .15s ease, box-shadow .15s ease}
-.os-window.ae-dragging{transition:none!important;animation:none!important;will-change:translate;user-select:none;-webkit-user-select:none;}
 .os-window.open{animation:ae-window-in .16s ease-out}
 @keyframes ae-window-in{from{opacity:.5}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.os-window.open{animation:none}}
@@ -4032,7 +4040,7 @@ body { height: var(--ae-view-h); }
  const re=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?(?:\u200D[\u{1F300}-\u{1FAFF}]\uFE0F?)*/gu;
  function convert(root){
   if(root.nodeType===3){
-   const parent=root.parentElement;if(!parent||parent.closest('#set-vol-lbl,#ac-vol-lbl,#set-br-lbl,#ac-br-lbl,#set-warm-lbl,#builder-blur-lbl')||parent.closest('script,style,textarea,input,pre,code,[contenteditable],svg,.aether-app-icon'))return;
+   const parent=root.parentElement;if(!parent||parent.closest('script,style,textarea,input,pre,code,[contenteditable],svg,.aether-app-icon'))return;
    const str=root.data; re.lastIndex=0; let m,last=0,frag=document.createDocumentFragment(),changed=false;
    while((m=re.exec(str))){const html=aetherIcon(m[0]);if(!html.startsWith('<svg'))continue;
     frag.append(document.createTextNode(str.slice(last,m.index)));const span=document.createElement('span');span.className='aether-glyph';span.innerHTML=html;frag.append(span);last=m.index+m[0].length;changed=true;
@@ -4191,110 +4199,6 @@ function launchVirtualExe(name) {
   document.addEventListener('dragstart',e=>{
     if(e.target.closest && e.target.closest('img,video'))e.preventDefault();
   },true);
-})();
-</script>
-
-<!-- Animated Quick Settings icons -->
-<style>
-.aq-icon{display:inline-flex;vertical-align:middle;width:1.3em;height:1.3em;align-items:center;justify-content:center;margin-right:.3em;transform-origin:center;pointer-events:none}
-.aq-icon svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.aq-icon .aq-slash{opacity:0;transition:opacity .18s ease}
-.aq-icon[data-off="true"] .aq-slash{opacity:1}
-.aq-icon[data-off="true"] .aq-signal{opacity:.38}
-.aq-icon.aq-on{animation:aqOn .38s ease-out}
-.aq-icon.aq-off{animation:aqOff .32s ease-out}
-.aq-icon.aq-on .aq-signal{animation:aqSignal .38s ease-out}
-@keyframes aqOn{0%{transform:scale(.8)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
-@keyframes aqOff{0%{transform:scale(1)}40%{transform:scale(.8)}100%{transform:scale(1)}}
-@keyframes aqSignal{0%{opacity:.15}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.aq-icon,.aq-icon *{animation:none!important;transition:none!important}}
-</style>
-<script>
-(function(){
-const paths={wifi:'<g class="aq-signal"><path d="M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></g>',air:'<g class="aq-signal"><path d="M22 3 13 13l-1 8-2-1-1-6-6 1-1-2 7-3 9-8c2-2 4-1 4 1Z"/></g>',night:'<g class="aq-signal"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/><path d="m17 3 .6 1.8L19.5 5l-1.9.6L17 7.5l-.6-1.9-1.9-.6 1.9-.2Z"/></g>',sound:'<g class="aq-signal"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g>'};
-const ids={wifi:'ac-wifi',air:'ac-air',night:'ac-night',sound:'ac-mute'};
-const labels={wifi:'Wi-Fi',air:'Airplane',night:'Night Light',sound:'Sound'};
-const prev={};
-function icon(kind,off){return '<span class="aq-icon" aria-hidden="true" data-off="'+off+'"><svg viewBox="0 0 24 24">'+paths[kind]+'<path class="aq-slash" d="M3 3 21 21"/></svg></span>';}
-function render(kind,on,animate){const el=document.getElementById(ids[kind]);if(!el)return;const old=prev[kind];if(old===on)return;const changed=old!==undefined&&old!==on;prev[kind]=on;el.innerHTML=icon(kind,!on)+'<span>'+ (kind==='sound'&&!on?'Muted':labels[kind])+'</span>';el.setAttribute('aria-pressed',String(on));if(animate&&changed){const i=el.querySelector('.aq-icon');i.classList.add(on?'aq-on':'aq-off');}}
-function state(id){const e=document.getElementById(id);return !!(e&&e.checked);}
-window.aqRefresh=function(animate=true){render('wifi',state('chk-wifi')&&!state('chk-airplane'),animate);render('air',state('chk-airplane'),animate);render('night',state('chk-night-sys'),animate);render('sound',document.getElementById('tray-vol')?.textContent!=='🔇',animate);};
-window.aqRefresh(false);
-})();
-</script>
-
-<style id="ae-slider-performance">
-/* Avoid recompositing a large translucent Settings window on every touch. */
-html.ae-settings-slider-active #win-settings {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: color-mix(in srgb, var(--win-bg) 94%, #202630) !important;
-}
-</style>
-<script id="ae-range-interaction">
-(function(){
-  const root=document.documentElement;
-  let active=null;
-  function apply(a,x){
-    const el=a.el, r=a.rect, inset=Math.min(8,r.width/2), width=r.width-2*inset;
-    if(width<=0)return;
-    let t=Math.max(0,Math.min(1,(x-r.left-inset-a.offset)/width));
-    if(a.rtl)t=1-t;
-    const raw=a.min+t*(a.max-a.min);
-    const value=a.any?raw:Math.min(a.max,Math.max(a.min,a.min+Math.round((raw-a.min)/a.step)*a.step));
-    const old=el.value; el.value=String(value);
-    if(el.value===old)return;
-    if(a.defer){
-      // Changing the global blur radius repaints every glass surface. Preview
-      // the number now, and apply the expensive effect once on release.
-      const label=document.getElementById('builder-blur-lbl');
-      if(label)label.textContent=el.value+'px';
-    }else el.dispatchEvent(new Event('input',{bubbles:true}));
-  }
-  function flush(a){
-    if(a.frame){cancelAnimationFrame(a.frame);a.frame=0;}
-    if(a.pending){a.pending=false;apply(a,a.x);}
-  }
-  function finish(e){
-    if(!active || (e && e.pointerId!==undefined && e.pointerId!==active.id))return;
-    const a=active;
-    if(a.touch && e && e.type==='pointerup'){a.x=e.clientX;a.pending=true;}
-    flush(a); active=null;
-    if(a.defer && a.el.value!==a.start)a.el.dispatchEvent(new Event('input',{bubbles:true}));
-    root.classList.remove('ae-range-active','ae-settings-slider-active');
-    if(a.touch){
-      if(a.el.value!==a.start)a.el.dispatchEvent(new Event('change',{bubbles:true}));
-      try{if(a.el.hasPointerCapture(a.id))a.el.releasePointerCapture(a.id);}catch(_){}
-    }
-  }
-  document.addEventListener('pointerdown',e=>{
-    const el=e.target.closest?.('input[type="range"]');
-    if(!el||el.disabled||active||e.button!==0)return;
-    const touch=e.pointerType==='touch'||e.pointerType==='pen';
-    const rect=el.getBoundingClientRect(), min=Number(el.min||0), max=Number(el.max||100);
-    const rtl=getComputedStyle(el).direction==='rtl';
-    const a=active={el,id:e.pointerId,touch,start:el.value,rect,min,max,rtl,step:Number(el.step)||1,any:el.step==='any',offset:0,frame:0,pending:false,defer:touch&&el.id==='builder-blur'};
-    root.classList.add('ae-range-active');
-    if(touch && el.closest('#win-settings'))root.classList.add('ae-settings-slider-active');
-    if(touch){
-      e.preventDefault();
-      let t=max===min?0:(Number(el.value)-min)/(max-min); if(rtl)t=1-t;
-      const inset=Math.min(8,rect.width/2), center=rect.left+inset+t*Math.max(0,rect.width-2*inset);
-      if(Math.abs(e.clientX-center)<=12)a.offset=e.clientX-center;
-      try{el.setPointerCapture(e.pointerId);}catch(_){}
-      apply(a,e.clientX);
-    }
-  },{capture:true,passive:false});
-  document.addEventListener('pointermove',e=>{
-    const a=active;if(!a||!a.touch||e.pointerId!==a.id)return;
-    if(e.cancelable)e.preventDefault();
-    a.x=e.clientX;a.pending=true;
-    if(!a.frame)a.frame=requestAnimationFrame(()=>{a.frame=0;if(active===a)flush(a);});
-  },{capture:true,passive:false});
-  document.addEventListener('pointerup',finish,true);
-  document.addEventListener('pointercancel',finish,true);
-  document.addEventListener('lostpointercapture',finish,true);
-  window.addEventListener('blur',()=>finish());
 })();
 </script>
 </body>
