@@ -451,6 +451,7 @@ function shellGlyph(e) {
 
 function aetherIcon(e){
 const shapes={
+'🧮':'<rect x="4" y="2" width="16" height="20" rx="3" fill="#537ca8"/><rect x="6" y="4" width="12" height="5" rx="1" fill="#d5efff"/><path d="M7 12h3v3H7zm5 0h3v3h-3zm-5 5h3v3H7zm5 0h3v3h-3z" fill="#eef7ff"/><rect x="16" y="12" width="2" height="8" rx="1" fill="#65d4f4"/>',
 '📁':'<path fill="#f7c65b" d="M2 6h8l2 2h10v12H2z"/><path fill="#ffe29a" d="M2 10h20l-2 10H2z"/>',
 '🖼️':'<rect x="3" y="3" width="18" height="18" rx="3" fill="#80c7ee"/><circle cx="15" cy="8" r="2" fill="#fff0a0"/><path d="m4 18 6-7 4 4 3-3 4 6z" fill="#3e8b72"/>',
 '🎵':'<rect x="3" y="3" width="18" height="18" rx="5" fill="#7955d9"/><path d="M10 16V8l7-2v9" fill="none" stroke="white" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="white"/><circle cx="15" cy="16" r="2" fill="white"/>',
@@ -2124,6 +2125,7 @@ Shortcuts:
 
         /* ---------- APP REGISTRY, STORE & VIRTUAL DESKTOPS ---------- */
         const apps = {
+            calculator: { name: 'Calculator', icon: '🧮', core: true, cat: 'utility' },
             explorer: { name: 'File Explorer', icon: '📁', core: true, cat: 'system' },
             photos: { name: 'Photos', icon: '🖼️', core: true, cat: 'media' },
             media: { name: 'Media Player', icon: '🎵', core: true, cat: 'media' },
