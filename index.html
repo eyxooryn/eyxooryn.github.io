@@ -5,7 +5,7 @@
 // Recovery gate: only an interrupted AetherOS reset triggers this screen.
 (function(){
  const key='ae-reset-active';
- const assets=["assets/angel-bite.mp3", "assets/arts/art-1.png", "assets/arts/art-2.png", "assets/arts/art-3.png", "assets/arts/art-4.png", "assets/arts/eyxoo-banner.png", "assets/arts/eyxoo-gray.png", "assets/arts/eyxoo-profile.png", "assets/avatar.png", "assets/bts-1.mp4", "assets/bts-2.mp4", "assets/bts-poster-1.jpg", "assets/bts-poster-2.jpg", "assets/fonts/Inter-Bold.otf", "assets/fonts/Inter-Medium.otf", "assets/fonts/Inter-Regular.otf", "assets/logo.png", "assets/looks-can-kill.mp3", "assets/rude.mp3", "assets/secret-bts-3.mp4", "assets/secret-bts-4.mp4", "assets/style.mp3"];
+ const assets=["assets/angel-bite.mp3", "assets/arts/art-1.png", "assets/arts/art-2.png", "assets/arts/art-3.png", "assets/arts/art-4.png", "assets/arts/eyxoo-banner.png", "assets/arts/Gruy P Banner.png", "assets/arts/eyxoo-profile.png", "assets/avatar.png", "assets/bts-1.mp4", "assets/bts-2.mp4", "assets/bts-poster-1.jpg", "assets/bts-poster-2.jpg", "assets/fonts/Inter-Bold.otf", "assets/fonts/Inter-Medium.otf", "assets/fonts/Inter-Regular.otf", "assets/logo.png", "assets/looks-can-kill.mp3", "assets/rude.mp3", "assets/secret-bts-3.mp4", "assets/secret-bts-4.mp4", "assets/style.mp3"];
  window.aetherRecoveryAssets=assets;
  let interrupted=false; try { interrupted=localStorage.getItem(key)==='1' || sessionStorage.getItem(key)==='1'; } catch(_) {}
  if(!interrupted)return;
@@ -528,6 +528,22 @@ if (!shapes[e] && typeof e === 'string') {
 return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="true">'+shapes[e]+'</svg>':(typeof e==='string' ? shellGlyph(e)||e : e);
 }
 </script>
+<style>
+[data-theme="christmas"]{--bg-base:linear-gradient(145deg,#071e1b 0%,#10452e 40%,#721c2a 100%);--bloom-1:radial-gradient(circle at 18% 22%,#d7a74b66,transparent 42%);--bloom-2:radial-gradient(circle at 85% 70%,#e8494b66,transparent 48%);--glass-bg:rgba(20,48,37,.90);--glass-border:rgba(255,220,145,.42);--text-main:#fff8e8;--text-sub:#e5d3b1;--accent:#e4ac48;--win-bg:rgba(20,43,35,.97);--win-bar:rgba(93,26,35,.96);--icon-text:#fff8e8;--icon-shadow:0 2px 7px #0009;}
+[data-theme="christmas"] .os-window,[data-theme="christmas"] .glass{border-color:#d9ad60!important;}
+[data-theme="christmas"] .win-header{background:linear-gradient(100deg,#761f2c,#174b35)!important;color:#fff8e8!important;}
+[data-theme="christmas"] .ui-btn{border-color:#d9ad6080;}
+[data-theme="christmas"] #ae-snow{display:block;}
+#ae-snow{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8;}
+#ae-snow i{position:absolute;top:-15px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff8;animation:ae-snowfall linear infinite;}
+@keyframes ae-snowfall{to{transform:translate(35px,110vh)}}
+@media(prefers-reduced-motion:reduce){#ae-snow i{animation:none!important;display:none}}
+#ae-xmas-modal{position:fixed;inset:0;z-index:2147483600;background:#061b16bb;display:grid;place-items:center;padding:16px;font:16px/1.5 system-ui;color:#fff8e8;}
+#ae-xmas-modal .xmas-card{width:min(520px,100%);max-height:90vh;overflow:auto;border:1px solid #d9ad60;border-radius:18px;background:linear-gradient(145deg,#123b2b,#571b26);box-shadow:0 22px 75px #0008;padding:20px;text-align:center;}
+#ae-xmas-modal h2{font-size:clamp(24px,5vw,36px);margin:0 0 12px;color:#ffe1a0;}
+#ae-xmas-modal video{width:100%;max-height:45vh;background:#000;border-radius:10px;display:block;}
+#ae-xmas-modal button{border:1px solid #e4ac48;border-radius:9px;padding:9px 24px;background:#a52332;color:white;font:inherit;cursor:pointer;}
+</style>
 </head>
 <body>
     <div id="wallpaper-layer" class="wp-grid"></div>
@@ -1027,6 +1043,7 @@ return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="
                             <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('midnight')"><span class="w-4 h-4 rounded-full bg-indigo-900"></span>Midnight Dark</button>
                             <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('sunset')"><span class="w-4 h-4 rounded-full bg-pink-500"></span>Sunset Glow</button>
                             <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('forest')"><span class="w-4 h-4 rounded-full bg-emerald-600"></span>Forest Mint</button>
+                            <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('christmas')"><span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#b91c1c 50%,#15803d 50%)"></span>Christmas Night</button>
                         </div>
                         <div class="p-3 rounded-xl bg-black/5 space-y-2">
                             <div class="font-semibold text-[13px]">Custom Accent &amp; Blur Builder</div>
@@ -1587,8 +1604,8 @@ Shortcuts:
     <div id="widget-board" class="flyout-panel glass p-3.5 space-y-3 text-xs">
         <div class="flex items-center justify-between font-semibold text-sm"><span>Widgets</span><span id="w-clock" class="font-mono-code text-xs opacity-75"></span></div>
         <div class="p-3 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 space-y-1">
-            <div class="flex justify-between items-center"><span id="w-weather-temp" class="text-2xl">🌤️ 27°C</span><span class="font-semibold">Semarang</span></div>
-            <div class="opacity-75 text-[11px]">Partly Cloudy • Humidity 68%</div>
+            <div class="flex justify-between items-center"><span id="w-weather-temp" class="text-2xl">—</span><span class="font-semibold">Semarang</span></div>
+            <div class="opacity-75 text-[11px]"><span id="ae-weather-condition">Loading weather…</span></div>
         </div>
         <div class="p-3 rounded-xl bg-black/5 space-y-1.5">
             <div class="font-semibold">Quick Note</div>
@@ -1694,7 +1711,7 @@ Shortcuts:
         </div>
     </footer>
 
-    <div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-profile" onmousedown="focusApp('profile')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-profile')" ontouchstart="startDrag(event,'win-profile')"><span class="text-sm font-semibold">👤 Creator Profile</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="profile">−</button><button class="win-ctrl-btn" data-act="max" data-app="profile">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="profile">×</button></div></div><div class="eyx-content"><div class="inside hero"><div><img alt="eyxoo creator logo" class="logo" src="assets/logo.png"/><h1>Creator Profile</h1><p>Roblox GFX Artist / 3D Animator / Editor</p><p class="tag">MOBILE CREATOR · INDONESIA</p></div><div class="screen stage"><h3>Roblox Avatar</h3><img alt="Roblox avatar" id="avatar" src="assets/avatar.png"/><p id="eyx-avatar-status">Roblox / Reyy_ZA2</p><p><a class="btn" href="https://www.roblox.com/search/users?keyword=Reyy_ZA2" rel="noopener" target="_blank">Find Reyy_ZA2 on Roblox</a></p></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-aboutme" onmousedown="focusApp('aboutme')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-aboutme')" ontouchstart="startDrag(event,'win-aboutme')"><span class="text-sm font-semibold">📖 About Me</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="aboutme">−</button><button class="win-ctrl-btn" data-act="max" data-app="aboutme">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="aboutme">×</button></div></div><div class="eyx-content"><div class="inside"><p>Hey! I'm eyxoo, an Indonesian Roblox creator who enjoys turning ideas into GFX, 3D animations and video edits.</p><p>I mostly create on my phone using Prisma3D and Alight Motion. I enjoy working on character poses, lighting, composition, keyframes and music sync. Roblox is not just a game to me, it's also a place to experiment with visual storytelling.</p><p>Outside of editing, I enjoy gaming, listening to music and exploring technology. I'm always learning new techniques and trying to improve my work, one project at a time.</p><p>Here you'll find a collection of my artwork and creative projects. Thanks for stopping by!</p></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-creative" onmousedown="focusApp('creative')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-creative')" ontouchstart="startDrag(event,'win-creative')"><span class="text-sm font-semibold">✨ Creative Stats</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="creative">−</button><button class="win-ctrl-btn" data-act="max" data-app="creative">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="creative">×</button></div></div><div class="eyx-content"><div class="inside grid"><div class="tile"><h3>Roblox GFX</h3>Character posing, lighting and composition.</div><div class="tile"><h3>3D Animation</h3>Keyframes and character movement.</div><div class="tile"><h3>Video Editing</h3>Effects, transitions and music sync.</div><div class="tile"><h3>My Tools</h3>Prisma3D / Alight Motion</div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-gallery" onmousedown="focusApp('gallery')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-gallery')" ontouchstart="startDrag(event,'win-gallery')"><span class="text-sm font-semibold">🖼️ Artwork Gallery</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="gallery">−</button><button class="win-ctrl-btn" data-act="max" data-app="gallery">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="gallery">×</button></div></div><div class="eyx-content"><div class="inside"><div class="grid gallery" id="eyx-gallery"><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Profile" src="assets/arts/eyxoo-profile.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Profile</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Banner" src="assets/arts/eyxoo-banner.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Banner</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Gray" src="assets/arts/eyxoo-gray.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Gray</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Blue Roblox GFX"  src="assets/arts/art-1.png" style="width:100%;height:auto;cursor:pointer"/><h3>Blue Roblox GFX</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Block Tales"  src="assets/arts/art-2.png" style="width:100%;height:auto;cursor:pointer"/><h3>Block Tales</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Birthday GFX"  src="assets/arts/art-3.png" style="width:100%;height:auto;cursor:pointer"/><h3>Birthday GFX</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Birthday Collaboration"  src="assets/arts/art-4.png" style="width:100%;height:auto;cursor:pointer"/><h3>Birthday Collaboration</h3></div></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-projects" onmousedown="focusApp('projects')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-projects')" ontouchstart="startDrag(event,'win-projects')"><span class="text-sm font-semibold">📁 Projects</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="projects">−</button><button class="win-ctrl-btn" data-act="max" data-app="projects">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="projects">×</button></div></div><div class="eyx-content"><div class="inside grid">
+    <div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-profile" onmousedown="focusApp('profile')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-profile')" ontouchstart="startDrag(event,'win-profile')"><span class="text-sm font-semibold">👤 Creator Profile</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="profile">−</button><button class="win-ctrl-btn" data-act="max" data-app="profile">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="profile">×</button></div></div><div class="eyx-content"><div class="inside hero"><div><img alt="eyxoo creator logo" class="logo" src="assets/logo.png"/><h1>Creator Profile</h1><p>Roblox GFX Artist / 3D Animator / Editor</p><p class="tag">MOBILE CREATOR · INDONESIA</p></div><div class="screen stage"><h3>Roblox Avatar</h3><img alt="Roblox avatar" id="avatar" src="assets/avatar.png"/><p id="eyx-avatar-status">Roblox / Reyy_ZA2</p><p><a class="btn" href="https://www.roblox.com/search/users?keyword=Reyy_ZA2" rel="noopener" target="_blank">Find Reyy_ZA2 on Roblox</a></p></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-aboutme" onmousedown="focusApp('aboutme')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-aboutme')" ontouchstart="startDrag(event,'win-aboutme')"><span class="text-sm font-semibold">📖 About Me</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="aboutme">−</button><button class="win-ctrl-btn" data-act="max" data-app="aboutme">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="aboutme">×</button></div></div><div class="eyx-content"><div class="inside"><p>Hey! I'm eyxoo, an Indonesian Roblox creator who enjoys turning ideas into GFX, 3D animations and video edits.</p><p>I mostly create on my phone using Prisma3D and Alight Motion. I enjoy working on character poses, lighting, composition, keyframes and music sync. Roblox is not just a game to me, it's also a place to experiment with visual storytelling.</p><p>Outside of editing, I enjoy gaming, listening to music and exploring technology. I'm always learning new techniques and trying to improve my work, one project at a time.</p><p>Here you'll find a collection of my artwork and creative projects. Thanks for stopping by!</p></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-creative" onmousedown="focusApp('creative')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-creative')" ontouchstart="startDrag(event,'win-creative')"><span class="text-sm font-semibold">✨ Creative Stats</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="creative">−</button><button class="win-ctrl-btn" data-act="max" data-app="creative">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="creative">×</button></div></div><div class="eyx-content"><div class="inside grid"><div class="tile"><h3>Roblox GFX</h3>Character posing, lighting and composition.</div><div class="tile"><h3>3D Animation</h3>Keyframes and character movement.</div><div class="tile"><h3>Video Editing</h3>Effects, transitions and music sync.</div><div class="tile"><h3>My Tools</h3>Prisma3D / Alight Motion</div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-gallery" onmousedown="focusApp('gallery')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-gallery')" ontouchstart="startDrag(event,'win-gallery')"><span class="text-sm font-semibold">🖼️ Artwork Gallery</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="gallery">−</button><button class="win-ctrl-btn" data-act="max" data-app="gallery">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="gallery">×</button></div></div><div class="eyx-content"><div class="inside"><div class="grid gallery" id="eyx-gallery"><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Profile" src="assets/arts/eyxoo-profile.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Profile</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Banner" src="assets/arts/eyxoo-banner.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Banner</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Gruy P Banner" src="assets/arts/Gruy P Banner.png" style="width:100%;height:auto;cursor:pointer"/><h3>Gruy P Banner</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Blue Roblox GFX"  src="assets/arts/art-1.png" style="width:100%;height:auto;cursor:pointer"/><h3>Blue Roblox GFX</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Block Tales"  src="assets/arts/art-2.png" style="width:100%;height:auto;cursor:pointer"/><h3>Block Tales</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Birthday GFX"  src="assets/arts/art-3.png" style="width:100%;height:auto;cursor:pointer"/><h3>Birthday GFX</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Birthday Collaboration"  src="assets/arts/art-4.png" style="width:100%;height:auto;cursor:pointer"/><h3>Birthday Collaboration</h3></div></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-projects" onmousedown="focusApp('projects')" style="top:55px;left:45px"><div class="win-header" onmousedown="startDrag(event,'win-projects')" ontouchstart="startDrag(event,'win-projects')"><span class="text-sm font-semibold">📁 Projects</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="projects">−</button><button class="win-ctrl-btn" data-act="max" data-app="projects">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="projects">×</button></div></div><div class="eyx-content"><div class="inside grid">
 <div class="tile"><h3>Roblox GFX</h3><p>Character posing, lighting and composition. See selected work in the gallery.</p><a class="btn" href="#" onclick="openApp('gallery');return false">View gallery</a></div>
 <div class="tile"><h3>3D Animation</h3><p>Roblox character animation and keyframe experiments in Prisma3D.</p></div>
 <div class="tile"><h3>Video Editing</h3><p>Mobile edits, transitions and music synchronization in Alight Motion.</p></div>
@@ -1804,6 +1821,12 @@ Shortcuts:
         }
         async function runFactoryRecovery() {
             try { localStorage.setItem('ae-reset-active','1'); sessionStorage.setItem('ae-reset-active','1'); } catch (_) {}
+            let interrupted = false;
+            const interrupt = () => { interrupted = true; };
+            const visibility = () => { if(document.hidden) interrupt(); else if(interrupted) location.reload(); };
+            document.addEventListener('visibilitychange', visibility);
+            window.addEventListener('pagehide', interrupt, {once:true});
+            const guard = () => { if(interrupted || document.hidden) { interrupt(); return false; } return true; };
             const overlay = document.createElement('div');
             overlay.id = 'ae-factory-reset';
             overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#07111f;color:#fff;display:flex;align-items:center;justify-content:center;font:16px/1.5 system-ui;padding:24px;box-sizing:border-box';
@@ -1833,12 +1856,14 @@ Shortcuts:
             for(const path of (window.aetherRecoveryAssets || [])) { try { urls.add(new URL(path, location.href).href); } catch (_) {} }
             const files=[...urls]; let failed=0;
             for(let i=0;i<files.length;i++) {
+                if (!guard()) return;
                 update('Downloading system resources... ('+(i+1)+' / '+files.length+')', 40+Math.floor(48*i/files.length));
                 try { const res=await fetch(files[i], {cache:'reload', signal:AbortSignal.timeout(4000)}); if(!res.ok) throw Error(); await res.blob(); } catch (_) { failed++; }
                 await wait(100);
             }
+            if (!guard()) return;
             update(failed ? 'Some resources unavailable. Continuing recovery...' : 'Finalizing installation...', 95); await wait(1500);
-            update('Restarting AetherOS...', 100); await wait(900); try { localStorage.removeItem('ae-reset-active'); sessionStorage.removeItem('ae-reset-active'); } catch (_) {} location.reload();
+            update('Restarting AetherOS...', 100); await wait(900); if (!guard()) return; document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', interrupt); try { localStorage.removeItem('ae-reset-active'); sessionStorage.removeItem('ae-reset-active'); } catch (_) {} location.reload();
         }
         function resetAllData() {
             try { localStorage.clear(); } catch (_) {}
@@ -2108,6 +2133,7 @@ Shortcuts:
             lockVisible = false; signInOpen = false;
             renderDesktopIcons();
             renderStartGrid();
+            if (window.aeChristmasWelcome) window.aeChristmasWelcome();
             const label = guestSession ? 'Guest User (Temporary Session)' : activeUser().name;
             sysLog('SYSTEM', `Signed in as ${label}`);
             showToast('Welcome!', `Signed in as ${label}`, guestSession ? '🧳' : '👋');
@@ -3392,6 +3418,31 @@ Shortcuts:
             { city: 'London', tz: 'Europe/London', c: 8, icon: '🌦️', cond: 'Light Showers' },
             { city: 'New York', tz: 'America/New_York', c: 5, icon: '❄️', cond: 'Crisp Breeze' }
         ];
+        let weatherCurrent = null;
+        async function refreshLiveWeather() {
+            const temp = document.getElementById('w-weather-temp');
+            const condition = document.getElementById('ae-weather-condition');
+            const codeInfo = code => code === 0 ? ['☀️','Clear'] : code <= 3 ? ['🌤️','Partly Cloudy'] : code <= 48 ? ['🌫️','Fog'] : code <= 67 ? ['🌧️','Rain'] : code <= 77 ? ['❄️','Snow'] : code <= 82 ? ['🌦️','Rain Showers'] : code <= 86 ? ['❄️','Snow Showers'] : ['⛈️','Thunderstorm'];
+            try {
+                const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.9667&longitude=110.4167&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FJakarta', {cache:'no-store'});
+                if (!response.ok) throw new Error('Weather unavailable');
+                const data = (await response.json()).current;
+                if (!data || !Number.isFinite(data.temperature_2m) || !Number.isFinite(data.weather_code)) throw new Error('Invalid weather');
+                const [icon, cond] = codeInfo(data.weather_code);
+                weatherCurrent = {c:Math.round(data.temperature_2m), icon, cond};
+                worldCities[0].c = weatherCurrent.c; worldCities[0].icon = icon; worldCities[0].cond = cond;
+                if (temp) temp.textContent = `${icon} ${fmtTempVal(weatherCurrent.c)}`;
+                if (condition) condition.textContent = `${cond} • Humidity ${data.relative_humidity_2m}% • Live estimate`;
+                renderWorldClock();
+            } catch (_) {
+                weatherCurrent = null;
+                if (temp) temp.textContent = '—';
+                if (condition) condition.textContent = 'Weather unavailable • Check connection';
+            }
+        }
+        // Weather is a city-level estimate, not the device's precise location.
+        window.addEventListener('load', refreshLiveWeather);
+        setInterval(refreshLiveWeather, 15 * 60 * 1000);
         function fmtTempVal(c) {
             return useFahrenheit ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`;
         }
@@ -3399,7 +3450,7 @@ Shortcuts:
             useFahrenheit = !useFahrenheit;
             renderWorldClock();
             const wTemp = document.getElementById('w-weather-temp');
-            if (wTemp) wTemp.textContent = `🌤️ ${fmtTempVal(27)}`;
+            if (wTemp) wTemp.textContent = weatherCurrent ? `${weatherCurrent.icon} ${fmtTempVal(weatherCurrent.c)}` : '—';
             playClick();
         }
         function renderWorldClock() {
@@ -3695,7 +3746,7 @@ const personal=[["profile", "Creator Profile", "\ud83d\udc64"], ["aboutme", "Abo
 personal.forEach(([id,name,icon])=>{apps[id]={name,icon,core:true,cat:'personal'};});
 // Keep the original artwork as the default Photos library.
 const originalArts=arts.slice(); arts.splice(0,arts.length,...[{"name": "Blue Roblox GFX", "label": "Blue Roblox GFX", "src": "assets/arts/art-1.png", "c1": "#172554", "c2": "#38bdf8"}, {"name": "Block Tales", "label": "Block Tales", "src": "assets/arts/art-2.png", "c1": "#172554", "c2": "#38bdf8"}, {"name": "Birthday GFX", "label": "Birthday GFX", "src": "assets/arts/art-3.png", "c1": "#172554", "c2": "#38bdf8"}, {"name": "Birthday Collaboration", "label": "Birthday Collaboration", "src": "assets/arts/art-4.png", "c1": "#172554", "c2": "#38bdf8"}]);
-arts.push(...[{'name': 'Eyxoo Profile', 'label': 'Eyxoo Profile', 'src': 'assets/arts/eyxoo-profile.png', 'c1': '#172554', 'c2': '#38bdf8'}, {'name': 'Eyxoo Banner', 'label': 'Eyxoo Banner', 'src': 'assets/arts/eyxoo-banner.png', 'c1': '#172554', 'c2': '#38bdf8'}, {'name': 'Eyxoo Gray', 'label': 'Eyxoo Gray', 'src': 'assets/arts/eyxoo-gray.png', 'c1': '#172554', 'c2': '#38bdf8'}]);
+arts.push(...[{'name': 'Eyxoo Profile', 'label': 'Eyxoo Profile', 'src': 'assets/arts/eyxoo-profile.png', 'c1': '#172554', 'c2': '#38bdf8'}, {'name': 'Eyxoo Banner', 'label': 'Eyxoo Banner', 'src': 'assets/arts/eyxoo-banner.png', 'c1': '#172554', 'c2': '#38bdf8'}, {'name': 'Gruy P Banner', 'label': 'Gruy P Banner', 'src': 'assets/arts/Gruy P Banner.png', 'c1': '#172554', 'c2': '#38bdf8'}]);
 vfs['C:\\Pictures\\Arts']=arts.map((a,i)=>({name:a.name,type:'image',idx:i}));
 const form=document.getElementById('secret-form');form.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('secret-password');if(p.value==='eyxooryn'){document.getElementById('secret-error').hidden=true;p.value='';openApp('archive');}else{document.getElementById('secret-error').hidden=false;p.value='';p.focus();}});
 const key='eyxoo-local-guestbook-v1';const gf=document.getElementById('guest-form');function guests(){let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}if(!Array.isArray(a))a=[];const box=document.getElementById('guest-entries');box.replaceChildren();a.slice(-30).reverse().forEach(v=>{let p=document.createElement('p');p.textContent=v.name+': '+v.msg;box.appendChild(p)});return a;}guests();gf.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('guest-name').value.trim(),msg=document.getElementById('guest-msg').value.trim();if(!name||!msg)return;let a=guests();a.push({name,msg});try{localStorage.setItem(key,JSON.stringify(a.slice(-30)));gf.reset();guests()}catch(e){document.getElementById('guest-entries').textContent='Browser storage unavailable.'}});
@@ -3998,6 +4049,21 @@ function launchVirtualExe(name) {
   let flags={};try{flags=JSON.parse(localStorage.getItem('ae_optional')||'{}')||{};}catch(_){}
   if(['calculator','notepad','terminal','taskmgr'].includes(id)&&flags[id]===false){showToast('Optional features','This feature is disabled. Enable it in Settings > System > Optional features.','⚠️');return;}
   return original.call(this,id,...args);
+ };
+})();
+</script>
+<script>
+(function(){
+ const root=document.documentElement;
+ const snow=document.createElement('div');snow.id='ae-snow';snow.setAttribute('aria-hidden','true');
+ for(let i=0;i<55;i++){const f=document.createElement('i');const z=2+(i%4);f.style.cssText='left:'+((i*37)%100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(0.35+(i%5)*0.12)+';animation-duration:'+(7+i%9)+'s;animation-delay:-'+(i%13)+'s';snow.appendChild(f);}document.body.appendChild(snow);
+ let shown=false;
+ window.aeChristmasWelcome=function(){
+ if(shown)return;let seen=false;try{seen=localStorage.getItem('ae-christmas-welcome-seen')==='1';}catch(_){}if(seen)return;
+ shown=true;try{localStorage.setItem('ae-christmas-welcome-seen','1');}catch(_){}
+ const modal=document.createElement('div');modal.id='ae-xmas-modal';modal.innerHTML=`<section class="xmas-card" role="dialog" aria-modal="true" aria-labelledby="ae-xmas-title"><h2 id="ae-xmas-title">Celebrating Christmas!!</h2><video controls playsinline preload="metadata"></video><p><strong>Merry Christmas from AetherOS!</strong></p><p>The most wonderful time of the year has arrived, and AetherOS is joining the celebration! Experience the magic of Christmas with our special seasonal theme, featuring a beautiful snowy atmosphere, warm festive lights, and a cozy holiday-inspired desktop.</p><p>To make this celebration even more special, we've prepared a little Christmas surprise for you. Take a moment to enjoy the festive atmosphere and celebrate this joyful season with AetherOS.</p><p>You can also personalize your desktop with the exclusive Christmas Night theme, available in Settings &gt; Personalization.</p><p>Thank you for being part of the AetherOS experience. May this holiday season bring you happiness, warmth, and wonderful memories.</p><p><strong>Merry Christmas and Happy Holidays!</strong> 🎅🏻❄️</p><button type="button">Continue to desktop</button></section>`;
+ const video=modal.querySelector('video');video.poster='./assets/christmas-thumbnail.jpg';video.src='./assets/1000481192.mp4';video.preload='none';
+ document.body.appendChild(modal);const btn=modal.querySelector('button');const close=()=>{video.pause();modal.remove();document.removeEventListener('keydown',esc);};const esc=e=>{if(e.key==='Escape')close();};btn.onclick=close;document.addEventListener('keydown',esc);btn.focus();
  };
 })();
 </script>
