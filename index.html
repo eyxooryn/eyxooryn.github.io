@@ -425,6 +425,12 @@
 @font-face{font-family:'Aether UI';src:url('assets/fonts/Inter-Medium.otf') format('opentype');font-weight:500;font-display:swap}
 @font-face{font-family:'Aether UI';src:url('assets/fonts/Inter-Bold.otf') format('opentype');font-weight:600 900;font-display:swap}
 .aether-app-icon{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.23em;flex-shrink:0;overflow:visible}
+
+[data-theme="bloom"] .ae-badge-bloom{display:inline!important}
+[data-theme="midnight"] .ae-badge-midnight{display:inline!important}
+[data-theme="sunset"] .ae-badge-sunset{display:inline!important}
+[data-theme="forest"] .ae-badge-forest{display:inline!important}
+[data-theme="christmas"] .ae-badge-christmas{display:inline!important}
 </style>
 <script>
 
@@ -473,7 +479,7 @@ function shellGlyph(e) {
  return key?'<svg class="aether-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p[key]+'</svg>':null;
 }
 
-function aetherIcon(e){
+function aetherIconBase(e){
 const shapes={
 '🧮':'<rect x="4" y="2" width="16" height="20" rx="3" fill="#537ca8"/><rect x="6" y="4" width="12" height="5" rx="1" fill="#d5efff"/><path d="M7 12h3v3H7zm5 0h3v3h-3zm-5 5h3v3H7zm5 0h3v3h-3z" fill="#eef7ff"/><rect x="16" y="12" width="2" height="8" rx="1" fill="#65d4f4"/>',
 '📁':'<path fill="#f7c65b" d="M2 6h8l2 2h10v12H2z"/><path fill="#ffe29a" d="M2 10h20l-2 10H2z"/>',
@@ -526,6 +532,31 @@ if (!shapes[e] && typeof e === 'string') {
   if (match) e = match;
 }
 return shapes[e]?'<svg class="aether-app-icon" viewBox="0 0 24 24" aria-hidden="true">'+shapes[e]+'</svg>':(typeof e==='string' ? shellGlyph(e)||e : e);
+}
+// Full themed icon artwork. Each theme recolors the entire app glyph, not a badge.
+function aetherIcon(e){
+ const base=aetherIconBase(e);
+ if(typeof base!=='string'||!base.startsWith('<svg')||!base.endsWith('</svg>'))return base;
+ const inner=base.slice(base.indexOf('>')+1,-6);
+ const themes={
+ bloom:{dark:'#15518b',mid:'#419de0',light:'#a9e4ff',shine:'#e9faff',accent:'#64c6ff',edge:'#246aa9',decor:'<circle cx="19" cy="4" r="1.3" fill="#e7fbff"/>'},
+ midnight:{dark:'#302553',mid:'#7965bf',light:'#c3b4ff',shine:'#f1eaff',accent:'#9b83f2',edge:'#55468a',decor:'<path d="M19 2a3 3 0 1 0 3 4 3 3 0 0 1-3-4" fill="#f0e5ff"/>'},
+ sunset:{dark:'#913d46',mid:'#e87558',light:'#ffc38b',shine:'#fff0cf',accent:'#f5a451',edge:'#b95749',decor:'<path d="M17 5a3 3 0 0 1 6 0" fill="#ffe39a"/>'},
+ forest:{dark:'#18583f',mid:'#3a9c70',light:'#a4e5b4',shine:'#e8ffe9',accent:'#6bc992',edge:'#277a55',decor:'<path d="M17 6q0-5 6-5-1 6-6 5" fill="#d4ffbf"/>'},
+ christmas:{dark:'#741d30',mid:'#c13e4c',light:'#efc773',shine:'#fff3d6',accent:'#3baf75',edge:'#1e6748',decor:'<path d="M2 3h4m-2-2v4m15 15h4m-2-2v4" stroke="#fff1c5" stroke-width=".8"/><circle cx="19.5" cy="3.5" r="1.2" fill="#f9d77e"/>'}
+ };
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+ function recolor(t){return inner.replace(/(fill|stroke)="(#[0-9a-fA-F]{6})"/g,(all,attr,hex)=>{
+  const [r,g,b]=rgb(hex), l=(.2126*r+.7152*g+.0722*b)/255;
+  const warm=r>g*1.13&&g>b*1.12, green=g>r*1.12&&g>b*1.03;
+  let c=l<.48?mix(t.dark,t.mid,l/.48):l<.82?mix(t.mid,t.light,(l-.48)/.34):mix(t.light,t.shine,(l-.82)/.18);
+  if(green&&l<.8)c=mix(t.edge,t.accent,Math.min(1,l+.15));
+  if(warm&&l<.85)c=mix(t.mid,t.light,Math.min(1,l+.15));
+  return attr+'="'+c+'"';
+ });}
+ const groups=Object.entries(themes).map(([name,t])=>'<g class="ae-badge-'+name+'" style="display:none"><rect x=".5" y=".5" width="23" height="23" rx="5" fill="'+t.dark+'" opacity=".22"/>'+recolor(t)+t.decor+'</g>').join('');
+ return base.slice(0,base.indexOf('>')+1)+groups+'</svg>';
 }
 </script>
 <style>
@@ -3839,7 +3870,6 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
 @media(prefers-reduced-motion:reduce){.os-window.open{animation:none}}
 </style>
 <div id="ae-power" role="dialog" aria-label="Power"><div style="text-align:center"><div style="font-size:42px">⏻</div><p id="ae-power-label">AetherOS</p><button id="ae-power-start" style="display:none">Start AetherOS</button></div></div>
-<div id="ae-setup" role="dialog" aria-label="First setup"><div class="panel"><h2 style="font-size:23px;font-weight:700;margin-bottom:8px">Welcome to AetherOS 11</h2><p id="ae-setup-text" style="margin-bottom:16px">Choose your desktop preferences.</p><label>Language<br><select id="ae-setup-lang"><option value="en">English</option><option value="id">Indonesia</option><option value="es">Español</option></select></label><p style="margin-top:14px">Motion<br><select id="ae-setup-motion"><option value="on">Animations on</option><option value="off">Reduced motion</option></select></p><button id="ae-setup-done" style="margin-top:18px">Finish setup</button></div></div>
 <div id="ae-preview"></div>
 <script>
 (function(){
@@ -3848,11 +3878,6 @@ const get=(k,d)=>{try{return localStorage.getItem('ae11-'+k)||d}catch(e){return 
 const put=(k,v)=>{try{localStorage.setItem('ae11-'+k,v)}catch(e){}};
 const motion=()=>{let off=get('motion','on')==='off';document.documentElement.classList.toggle('ae-reduced',off)};
 const style=document.createElement('style');style.textContent='.ae-reduced .os-window.open{animation:none!important;transition:none!important}';document.head.appendChild(style);motion();
-if(typeof signIn==='function'){
- const original=signIn;
- signIn=function(guest){original(guest);if(!guest&&!get('setup','')){const l=$('aether-language');if(l)$('ae-setup-lang').value=l.value;$('ae-setup').classList.add('on');}};
-}
-$('ae-setup-done').onclick=()=>{let l=$('aether-language');if(l){l.value=$('ae-setup-lang').value;l.dispatchEvent(new Event('change',{bubbles:true}));}put('motion',$('ae-setup-motion').value);motion();put('setup','1');$('ae-setup').classList.remove('on');};
 window.aePowerOff=function(){
  if(typeof closeFlyouts==='function')closeFlyouts();
  $('ae-power').classList.add('on');$('ae-power-label').textContent='Shutting down...';$('ae-power-start').style.display='none';
