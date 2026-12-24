@@ -1494,6 +1494,8 @@ Shortcuts:
                     <span class="opacity-75">Global Time &amp; Weather</span>
                     <button type="button" id="wc-unit-btn" class="ui-btn px-2.5 py-1 font-semibold" onclick="toggleTempUnit()">°C / °F</button>
                 </div>
+                <form id="wc-search" class="flex gap-2" autocomplete="off"><input id="wc-query" aria-label="Search city" placeholder="Search city worldwide…" maxlength="100" class="min-w-0 flex-1 rounded-lg px-2 py-1 text-black" required><button class="ui-btn px-2" type="submit">Search</button></form>
+                <div id="wc-results" aria-live="polite"></div>
                 <div id="wc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
         </div>
@@ -1984,6 +1986,7 @@ Shortcuts:
             ['set-vol-slider', 'ac-vol-slider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = v; });
             document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
             if (masterGain) masterGain.gain.value = muted ? 0 : volume;
+            if (window.aqRefresh) window.aqRefresh();
         }
         function setBrightness(v) {
             ['set-br-lbl', 'ac-br-lbl'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v + '%'; });
@@ -1995,6 +1998,7 @@ Shortcuts:
             document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
             document.getElementById('ac-mute').textContent = muted ? '🔇 Muted' : '🔊 Sound';
             if (masterGain) masterGain.gain.value = muted ? 0 : volume;
+            if (window.aqRefresh) window.aqRefresh();
             playClick();
         }
         function sfxOn() { const c = document.getElementById('chk-sfx'); return !c || c.checked; }
@@ -2752,7 +2756,9 @@ Shortcuts:
             playClick();
         }
         document.addEventListener('click', e => {
-            if (e.target.closest('.flyout-panel') || e.target.closest('#taskbar') || e.target.closest('#context-menu') || e.target.closest('#snap-menu') || e.target.closest('.win-controls')) return;
+            // The animated icons can replace the clicked SVG during the click handler.
+            // Use the original event path so an inside click is never treated as outside.
+            if (e.composedPath().some(node => node instanceof Element && node.matches('.flyout-panel, #taskbar, #context-menu, #snap-menu, .win-controls'))) return;
             closeFlyouts();
         });
         function toggleQuick(which) {
@@ -2780,6 +2786,7 @@ Shortcuts:
             document.getElementById('nightlight-overlay').style.opacity = on ? '1' : '0';
             document.getElementById('ac-night').classList.toggle('!bg-amber-600', on);
             document.getElementById('ac-night').classList.toggle('text-white', on);
+            if (window.aqRefresh) window.aqRefresh();
         }
         function syncNetwork() {
             const wifi = document.getElementById('chk-wifi').checked, air = document.getElementById('chk-airplane').checked;
@@ -2788,6 +2795,7 @@ Shortcuts:
             if (air) { st.textContent = 'Airplane Mode'; document.getElementById('tray-wifi').textContent = '✈️'; if (sbNet) sbNet.textContent = '✈️ Airplane'; }
             else if (wifi) { st.textContent = 'Connected • Aether_5G'; document.getElementById('tray-wifi').textContent = '📶'; if (sbNet) sbNet.textContent = '📶 Online'; }
             else { st.textContent = 'Disconnected'; document.getElementById('tray-wifi').textContent = '📵'; if (sbNet) sbNet.textContent = '📵 Offline'; }
+            if (window.aqRefresh) window.aqRefresh();
         }
 
         /* ---------- STATUS BADGE & CLIPBOARD ---------- */
@@ -3456,36 +3464,48 @@ Shortcuts:
         /* ---------- MODULE 1: WORLD CLOCK & WEATHER (°C / °F) ---------- */
         let useFahrenheit = false;
         const worldCities = [
-            { city: 'Semarang', tz: 'Asia/Jakarta', c: 27, icon: '🌤️', cond: 'Partly Cloudy' },
-            { city: 'Tokyo', tz: 'Asia/Tokyo', c: 12, icon: '🌙', cond: 'Clear Night' },
-            { city: 'London', tz: 'Europe/London', c: 8, icon: '🌦️', cond: 'Light Showers' },
-            { city: 'New York', tz: 'America/New_York', c: 5, icon: '❄️', cond: 'Crisp Breeze' }
+            {city:'Semarang', tz:'Asia/Jakarta', lat:-6.9667, lon:110.4167},
+            {city:'Tokyo', tz:'Asia/Tokyo', lat:35.6762, lon:139.6503},
+            {city:'London', tz:'Europe/London', lat:51.5074, lon:-0.1278},
+            {city:'New York', tz:'America/New_York', lat:40.7128, lon:-74.006}
         ];
         let weatherCurrent = null;
-        async function refreshLiveWeather() {
-            const temp = document.getElementById('w-weather-temp');
-            const condition = document.getElementById('ae-weather-condition');
-            const codeInfo = code => code === 0 ? ['☀️','Clear'] : code <= 3 ? ['🌤️','Partly Cloudy'] : code <= 48 ? ['🌫️','Fog'] : code <= 67 ? ['🌧️','Rain'] : code <= 77 ? ['❄️','Snow'] : code <= 82 ? ['🌦️','Rain Showers'] : code <= 86 ? ['❄️','Snow Showers'] : ['⛈️','Thunderstorm'];
+        const codeInfo = code => code === 0 ? ['☀️','Clear'] : code <= 3 ? ['🌤️','Partly Cloudy'] : code <= 48 ? ['🌫️','Fog'] : code <= 57 ? ['🌦️','Drizzle'] : code <= 67 ? ['🌧️','Rain'] : code <= 77 ? ['❄️','Snow'] : code <= 82 ? ['🌦️','Rain Showers'] : code <= 86 ? ['❄️','Snow Showers'] : ['⛈️','Thunderstorm'];
+        const wcEsc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        async function fetchCityWeather(city) {
             try {
-                const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.9667&longitude=110.4167&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FJakarta', {cache:'no-store'});
-                if (!response.ok) throw new Error('Weather unavailable');
-                const data = (await response.json()).current;
-                if (!data || !Number.isFinite(data.temperature_2m) || !Number.isFinite(data.weather_code)) throw new Error('Invalid weather');
-                const [icon, cond] = codeInfo(data.weather_code);
-                weatherCurrent = {c:Math.round(data.temperature_2m), icon, cond};
-                worldCities[0].c = weatherCurrent.c; worldCities[0].icon = icon; worldCities[0].cond = cond;
-                if (temp) temp.textContent = `${icon} ${fmtTempVal(weatherCurrent.c)}`;
-                if (condition) condition.textContent = `${cond} • Humidity ${data.relative_humidity_2m}% • Live estimate`;
-                renderWorldClock();
-            } catch (_) {
-                weatherCurrent = null;
-                if (temp) temp.textContent = '—';
-                if (condition) condition.textContent = 'Weather unavailable • Check connection';
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(city.lat)+'&longitude='+encodeURIComponent(city.lon)+'&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto';
+                const r = await fetch(url,{cache:'no-store'}); if (!r.ok) throw Error();
+                const d = (await r.json()).current; if (!d || !Number.isFinite(d.temperature_2m) || !Number.isFinite(d.weather_code)) throw Error();
+                const [icon,cond] = codeInfo(d.weather_code);
+                city.c=Math.round(d.temperature_2m); city.icon=icon; city.cond=cond; city.humidity=d.relative_humidity_2m;
+            } catch (_) { city.c=null; city.icon='🌐'; city.cond='Weather unavailable'; }
+            if (city === worldCities[0]) {
+                weatherCurrent = city.c === null ? null : city;
+                const temp=document.getElementById('w-weather-temp'), condition=document.getElementById('ae-weather-condition');
+                if(temp) temp.textContent=weatherCurrent ? `${city.icon} ${fmtTempVal(city.c)}` : '—';
+                if(condition) condition.textContent=weatherCurrent ? `${city.cond} • Humidity ${city.humidity}% • Live estimate` : 'Weather unavailable • Check connection';
             }
+            renderWorldClock();
         }
-        // Weather is a city-level estimate, not the device's precise location.
+        function refreshLiveWeather() { worldCities.forEach(fetchCityWeather); }
         window.addEventListener('load', refreshLiveWeather);
-        setInterval(refreshLiveWeather, 15 * 60 * 1000);
+        setInterval(refreshLiveWeather, 15*60*1000);
+        let wcMatches=[], wcSearchSeq=0;
+        document.getElementById('wc-search').addEventListener('submit',async e=>{
+            e.preventDefault(); const q=document.getElementById('wc-query').value.trim(); if(!q) return;
+            const out=document.getElementById('wc-results'), seq=++wcSearchSeq; out.textContent='Searching…'; wcMatches=[];
+            try {
+                const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=10&language=en&format=json'); if(!r.ok) throw Error();
+                const data=await r.json(); if(seq!==wcSearchSeq) return; wcMatches=data.results||[];
+                out.replaceChildren(); if(!wcMatches.length) {out.textContent='No cities found.'; return;}
+                wcMatches.forEach((c,i)=>{const b=document.createElement('button'); b.type='button'; b.className='ui-btn block w-full text-left px-2 py-1'; b.textContent=[c.name,c.admin1,c.country].filter(Boolean).join(', '); b.onclick=()=>{
+                    if(!worldCities.some(x=>x.lat===c.latitude && x.lon===c.longitude)) {const city={city:c.name,tz:c.timezone||'UTC',lat:c.latitude,lon:c.longitude}; worldCities.push(city); try {localStorage.setItem('ae-weather-cities',JSON.stringify(worldCities.slice(4).map(x=>({city:x.city,tz:x.tz,lat:x.lat,lon:x.lon}))));} catch(_){} fetchCityWeather(city);}
+                    out.replaceChildren(); document.getElementById('wc-query').value=''; renderWorldClock();
+                }; out.appendChild(b);});
+            } catch(_) {if(seq===wcSearchSeq) out.textContent='Search unavailable • Check connection';}
+        });
+        try {const saved=JSON.parse(localStorage.getItem('ae-weather-cities')||'[]'); if(Array.isArray(saved)) saved.forEach(c=>{if(typeof c.city==='string' && typeof c.tz==='string' && Number.isFinite(c.lat) && Number.isFinite(c.lon)) worldCities.push(c);});} catch(_){}
         function fmtTempVal(c) {
             return useFahrenheit ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`;
         }
@@ -3501,7 +3521,7 @@ Shortcuts:
             g.innerHTML = worldCities.map(item => {
                 let timeStr = '--:--';
                 try { timeStr = new Intl.DateTimeFormat('en-US', { timeZone: item.tz, hour: '2-digit', minute: '2-digit', hour12: !use24 }).format(new Date()); } catch (_) {}
-                return `<div class="p-2.5 rounded-xl bg-black/5 flex items-center justify-between"><div><div class="font-semibold">${aetherIcon(item.icon)} ${item.city}</div><div class="text-[11px] opacity-70">${item.cond}</div></div><div class="text-right"><div class="font-mono-code font-bold">${timeStr}</div><div class="text-[11px] opacity-80">${fmtTempVal(item.c)}</div></div></div>`;
+                return `<div class="p-2.5 rounded-xl bg-black/5 flex items-center justify-between"><div><div class="font-semibold">${aetherIcon(item.icon)} ${wcEsc(item.city)}</div><div class="text-[11px] opacity-70">${wcEsc(item.cond || "Loading…")}</div></div><div class="text-right"><div class="font-mono-code font-bold">${timeStr}</div><div class="text-[11px] opacity-80">${Number.isFinite(item.c) ? fmtTempVal(item.c) : "—"}</div></div></div>`;
             }).join('');
         }
         setInterval(renderWorldClock, 1000);
@@ -4131,5 +4151,35 @@ function launchVirtualExe(name) {
   },true);
 })();
 </script>
+
+<!-- Animated Quick Settings icons -->
+<style>
+.aq-icon{display:inline-flex;vertical-align:middle;width:1.3em;height:1.3em;align-items:center;justify-content:center;margin-right:.3em;transform-origin:center;pointer-events:none}
+.aq-icon svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aq-icon .aq-slash{opacity:0;transition:opacity .18s ease}
+.aq-icon[data-off="true"] .aq-slash{opacity:1}
+.aq-icon[data-off="true"] .aq-signal{opacity:.38}
+.aq-icon.aq-on{animation:aqOn .38s ease-out}
+.aq-icon.aq-off{animation:aqOff .32s ease-out}
+.aq-icon.aq-on .aq-signal{animation:aqSignal .38s ease-out}
+@keyframes aqOn{0%{transform:scale(.8)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes aqOff{0%{transform:scale(1)}40%{transform:scale(.8)}100%{transform:scale(1)}}
+@keyframes aqSignal{0%{opacity:.15}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.aq-icon,.aq-icon *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+const paths={wifi:'<g class="aq-signal"><path d="M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></g>',air:'<g class="aq-signal"><path d="M22 3 13 13l-1 8-2-1-1-6-6 1-1-2 7-3 9-8c2-2 4-1 4 1Z"/></g>',night:'<g class="aq-signal"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/><path d="m17 3 .6 1.8L19.5 5l-1.9.6L17 7.5l-.6-1.9-1.9-.6 1.9-.2Z"/></g>',sound:'<g class="aq-signal"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g>'};
+const ids={wifi:'ac-wifi',air:'ac-air',night:'ac-night',sound:'ac-mute'};
+const labels={wifi:'Wi-Fi',air:'Airplane',night:'Night Light',sound:'Sound'};
+const prev={};
+function icon(kind,off){return '<span class="aq-icon" aria-hidden="true" data-off="'+off+'"><svg viewBox="0 0 24 24">'+paths[kind]+'<path class="aq-slash" d="M3 3 21 21"/></svg></span>';}
+function render(kind,on,animate){const el=document.getElementById(ids[kind]);if(!el)return;const old=prev[kind];const changed=old!==undefined&&old!==on;prev[kind]=on;el.innerHTML=icon(kind,!on)+'<span>'+ (kind==='sound'&&!on?'Muted':labels[kind])+'</span>';el.setAttribute('aria-pressed',String(on));if(animate&&changed){const i=el.querySelector('.aq-icon');i.classList.add(on?'aq-on':'aq-off');}}
+function state(id){const e=document.getElementById(id);return !!(e&&e.checked);}
+window.aqRefresh=function(animate=true){render('wifi',state('chk-wifi')&&!state('chk-airplane'),animate);render('air',state('chk-airplane'),animate);render('night',state('chk-night-sys'),animate);render('sound',document.getElementById('tray-vol')?.textContent!=='🔇',animate);};
+window.aqRefresh(false);
+})();
+</script>
+
 </body>
 </html>
