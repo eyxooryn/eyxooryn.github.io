@@ -2,3 +2,28 @@
 .os-window .win-header { touch-action:none; }
 .os-window.ae-dragging { transition:none!important; animation:none!important; will-change:transform; }
 input[type="range"] { touch-action:none; }
+
+/* Mobile performance: avoid live backdrop sampling while windows move. */
+@media (pointer: coarse) {
+  .os-window, .glass, #start-menu, #action-center, #notif-center,
+  #widget-board, #clipboard-panel, #taskbar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .os-window { background: var(--win-bg); box-shadow: 0 5px 14px rgba(0,0,0,.22); }
+  .os-window.open, .os-window.ae-dragging { transition: none !important; }
+  input[type="range"] { transition: none !important; }
+  #brightness-overlay, #nightlight-overlay { transition: none !important; }
+}
+
+/* Low-power desktop and mobile: avoid live backdrop sampling on all devices. */
+.os-window, .glass, #start-menu, #action-center, #notif-center, #widget-board, #clipboard-panel, #taskbar, .modal-backdrop {
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+}
+.os-window { box-shadow:0 4px 12px #0004; }
+.os-window.open { animation:none!important; transition:none!important; }
+.os-window.ae-dragging { transition:none!important; animation:none!important; }
+.os-window.ae-dragging * { transition:none!important; }
+input[type=range], #brightness-overlay, #nightlight-overlay { transition:none!important; }
+/* Keep the overlay color constant; only its opacity changes. */
+#nightlight-overlay { background:rgb(255,160,60); }
