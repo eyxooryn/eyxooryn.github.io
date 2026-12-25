@@ -199,17 +199,42 @@
                 if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             } catch (_) {}
         }
+        // Coalesce slider work to at most one update per animation frame.
+        const sliderPending = Object.create(null);
+        function queueSlider(key, value, apply) {
+            if (sliderPending[key]) { sliderPending[key].value = value; return; }
+            const item = sliderPending[key] = {value};
+            requestAnimationFrame(() => { delete sliderPending[key]; apply(item.value); });
+        }
         function setVolume(v) {
-            volume = Number(v) / 100; muted = volume === 0;
-            ['set-vol-lbl', 'ac-vol-lbl'].forEach(id => { const el = document.getElementById(id); if (el && el.textContent !== v + '%') el.textContent = v + '%'; });
-            ['set-vol-slider', 'ac-vol-slider'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; });
-            if (document.getElementById('tray-vol').textContent !== (muted ? '🔇' : '🔊')) document.getElementById('tray-vol').textContent = muted ? '🔇' : '🔊';
-            if (masterGain) masterGain.gain.value = muted ? 0 : volume;
+            queueSlider('volume', v, value => {
+                volume = Number(value) / 100; muted = volume === 0;
+                for (const id of ['set-vol-lbl','ac-vol-lbl']) {
+                    const el = document.getElementById(id);
+                    if (el && el.textContent !== value + '%') el.textContent = value + '%';
+                }
+                for (const id of ['set-vol-slider','ac-vol-slider']) {
+                    const el = document.getElementById(id);
+                    if (el && el.value !== String(value)) el.value = value;
+                }
+                const tray = document.getElementById('tray-vol'), icon = muted ? '🔇' : '🔊';
+                if (tray && tray.textContent !== icon) tray.textContent = icon;
+                if (masterGain) masterGain.gain.value = muted ? 0 : volume;
+            });
         }
         function setBrightness(v) {
-            ['set-br-lbl', 'ac-br-lbl'].forEach(id => { const el = document.getElementById(id); if (el && el.textContent !== v + '%') el.textContent = v + '%'; });
-            ['set-br-slider', 'ac-br-slider'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; });
-            document.getElementById('brightness-overlay').style.opacity = ((100 - v) / 100) * 0.6;
+            queueSlider('brightness', v, value => {
+                for (const id of ['set-br-lbl','ac-br-lbl']) {
+                    const el = document.getElementById(id);
+                    if (el && el.textContent !== value + '%') el.textContent = value + '%';
+                }
+                for (const id of ['set-br-slider','ac-br-slider']) {
+                    const el = document.getElementById(id);
+                    if (el && el.value !== String(value)) el.value = value;
+                }
+                const overlay = document.getElementById('brightness-overlay');
+                if (overlay) overlay.style.opacity = ((100 - Number(value)) / 100) * 0.6;
+            });
         }
         function toggleMute() {
             muted = !muted;
@@ -1002,12 +1027,17 @@
             playClick();
         }
         function setNightWarmth(v) {
-            document.getElementById('set-warm-lbl').textContent = v + '%';
-            document.getElementById('nightlight-overlay').style.background = `rgba(255, 160, 60, ${Number(v)/100})`;
+            queueSlider('warmth', v, value => {
+                const label=document.getElementById('set-warm-lbl');
+                if(label && label.textContent!==value+'%') label.textContent=value+'%';
+                const overlay=document.getElementById('nightlight-overlay');
+                if(overlay && document.getElementById('chk-night-sys').checked) overlay.style.opacity=String(Number(value)/100);
+            });
         }
         function setNightLight(on) {
             const chk = document.getElementById('chk-night-sys'); if (chk) chk.checked = on;
-            document.getElementById('nightlight-overlay').style.opacity = on ? '1' : '0';
+            const overlay=document.getElementById('nightlight-overlay');
+            if(overlay) overlay.style.opacity = on ? String(Number(document.getElementById('set-warm-slider').value)/100) : '0';
             document.getElementById('ac-night').classList.toggle('!bg-amber-600', on);
             document.getElementById('ac-night').classList.toggle('text-white', on);
         }
@@ -1803,7 +1833,7 @@
             });
         }
         window.addEventListener('load',()=>{initWeatherSearch();renderWorldClock(true);refreshLiveWeather();});
-        setInterval(()=>renderWorldClock(),1000);
+        setInterval(()=>{ const w=document.getElementById('win-worldclock'); if(w && w.classList.contains('open') && !w.classList.contains('minimized')) renderWorldClock(); },1000);
         setInterval(refreshLiveWeather,15*60*1000);
 
         /* ---------- MODULE 2: CLOCK, TIMER & STOPWATCH ---------- */
