@@ -10,7 +10,7 @@
  }
  if(typeof openApp==='function'){
   const original=openApp;
-  openApp=function(id){original(id);const w=document.getElementById('win-'+id);if(w){fit(w);requestAnimationFrame(()=>fit(w));}};
+  openApp=function(id){original(id);const w=document.getElementById('win-'+id);if(w){fit(w);}};
  }
  window.addEventListener('resize',()=>document.querySelectorAll('.os-window.open').forEach(fit));
 })();

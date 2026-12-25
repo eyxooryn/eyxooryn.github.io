@@ -11,7 +11,7 @@ const sfx=$('aether-sfx'),start=$('aether-startup'),vol=$('aether-volume');
 function sync(){sfx.checked=$('chk-sfx').checked;start.checked=$('chk-startup').checked;vol.value=$('set-vol-slider').value}
 try{const saved=JSON.parse(read('aether-sound-prefs','{}'));if(typeof saved.sfx==='boolean')$('chk-sfx').checked=saved.sfx;if(typeof saved.start==='boolean')$('chk-startup').checked=saved.start;if(saved.vol!=null)setVolume(saved.vol);}catch(e){}
 function persist(){save('aether-sound-prefs',JSON.stringify({sfx:$('chk-sfx').checked,start:$('chk-startup').checked,vol:$('set-vol-slider').value}));}
-['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>{$(id).addEventListener('change',persist);$(id).addEventListener('input',persist)});
-sync();sfx.onchange=()=>{$('chk-sfx').checked=sfx.checked;$('chk-sfx').dispatchEvent(new Event('change'))};start.onchange=()=>{$('chk-startup').checked=start.checked;$('chk-startup').dispatchEvent(new Event('change'))};vol.oninput=()=>setVolume(vol.value);
+['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>{$(id).addEventListener('change',persist)});
+sync();sfx.onchange=()=>{$('chk-sfx').checked=sfx.checked;$('chk-sfx').dispatchEvent(new Event('change'))};start.onchange=()=>{$('chk-startup').checked=start.checked;$('chk-startup').dispatchEvent(new Event('change'))};vol.oninput=()=>setVolume(vol.value);vol.onchange=persist;
 ['chk-sfx','chk-startup','set-vol-slider'].forEach(id=>$(id).addEventListener('change',sync));
 })();

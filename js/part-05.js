@@ -199,21 +199,22 @@
                 if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             } catch (_) {}
         }
-        // Coalesce slider work to at most one update per animation frame.
+        // Native range controls move the thumb; coalesce only dependent UI work.
         const sliderPending = Object.create(null);
         function queueSlider(key, value, apply) {
             if (sliderPending[key]) { sliderPending[key].value = value; return; }
             const item = sliderPending[key] = {value};
             requestAnimationFrame(() => { delete sliderPending[key]; apply(item.value); });
         }
+        function sliderLabel(id, value) {
+            const el = document.getElementById(id), text = value + '%';
+            if (el && el.textContent !== text) el.textContent = text;
+        }
         function setVolume(v) {
             queueSlider('volume', v, value => {
                 volume = Number(value) / 100; muted = volume === 0;
-                for (const id of ['set-vol-lbl','ac-vol-lbl']) {
-                    const el = document.getElementById(id);
-                    if (el && el.textContent !== value + '%') el.textContent = value + '%';
-                }
-                for (const id of ['set-vol-slider','ac-vol-slider']) {
+                sliderLabel('set-vol-lbl', value); sliderLabel('ac-vol-lbl', value);
+                for (const id of ['set-vol-slider','ac-vol-slider','aether-volume']) {
                     const el = document.getElementById(id);
                     if (el && el.value !== String(value)) el.value = value;
                 }
@@ -224,10 +225,7 @@
         }
         function setBrightness(v) {
             queueSlider('brightness', v, value => {
-                for (const id of ['set-br-lbl','ac-br-lbl']) {
-                    const el = document.getElementById(id);
-                    if (el && el.textContent !== value + '%') el.textContent = value + '%';
-                }
+                sliderLabel('set-br-lbl', value); sliderLabel('ac-br-lbl', value);
                 for (const id of ['set-br-slider','ac-br-slider']) {
                     const el = document.getElementById(id);
                     if (el && el.value !== String(value)) el.value = value;
@@ -933,7 +931,7 @@
             });
         }
 
-        /* Window dragging: one pointer stream, one transform per frame. */
+        /* Drag: one captured pointer, latest coordinates, one transform per frame. */
         let dragWin=null, dragStart=null, dragRaf=null, dragMoved=false;
         let dragPointer=null, dragX=0, dragY=0, baseLeft=0, baseTop=0, nextLeft=0, nextTop=0;
         function startDrag(e,winId) {
@@ -945,7 +943,8 @@
             baseLeft=r.left; baseTop=r.top; nextLeft=baseLeft; nextTop=baseTop;
             dragX=e.clientX-r.left; dragY=e.clientY-r.top;
             focusApp(winId.replace('win-',''));
-            e.currentTarget.setPointerCapture(e.pointerId);
+            e.preventDefault();
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch(_) {}
             document.addEventListener('pointermove',onDrag,{passive:true});
             document.addEventListener('pointerup',endDrag);
             document.addEventListener('pointercancel',endDrag);
@@ -965,8 +964,8 @@
                     baseLeft=Math.max(0,Math.min(innerWidth-80,e.clientX-dragX));
                     baseTop=Math.max(0,Math.min(innerHeight-100,e.clientY-dragY));
                 }
-                dragWin.style.left=baseLeft+'px'; dragWin.style.top=baseTop+'px';
-                dragWin.classList.add('ae-dragging'); dragMoved=true;
+                dragWin.classList.add('ae-dragging');
+                dragWin.style.left=baseLeft+'px'; dragWin.style.top=baseTop+'px'; dragMoved=true;
             }
             nextLeft=Math.max(0,Math.min(innerWidth-80,e.clientX-dragX));
             nextTop=Math.max(0,Math.min(innerHeight-100,e.clientY-dragY));
@@ -976,6 +975,10 @@
             if(!dragWin || (e && e.pointerId!==undefined && e.pointerId!==dragPointer)) return;
             if(dragRaf!==null){cancelAnimationFrame(dragRaf);dragRaf=null;}
             if(dragMoved) {
+                if(e && e.type==='pointerup') {
+                    nextLeft=Math.max(0,Math.min(innerWidth-80,e.clientX-dragX));
+                    nextTop=Math.max(0,Math.min(innerHeight-100,e.clientY-dragY));
+                }
                 dragWin.style.left=nextLeft+'px'; dragWin.style.top=nextTop+'px'; dragWin.style.transform='';
                 if(e && e.type==='pointerup') {
                     if(e.clientY<12) dragWin.classList.add('maximized');
@@ -1044,10 +1047,10 @@
         function syncNetwork() {
             const wifi = document.getElementById('chk-wifi').checked, air = document.getElementById('chk-airplane').checked;
             const st = document.getElementById('net-status');
-            const sbNet = document.getElementById('sb-net');
-            if (air) { st.textContent = 'Airplane Mode'; document.getElementById('tray-wifi').textContent = '✈️'; if (sbNet) sbNet.textContent = '✈️ Airplane'; }
-            else if (wifi) { st.textContent = 'Connected • Aether_5G'; document.getElementById('tray-wifi').textContent = '📶'; if (sbNet) sbNet.textContent = '📶 Online'; }
-            else { st.textContent = 'Disconnected'; document.getElementById('tray-wifi').textContent = '📵'; if (sbNet) sbNet.textContent = '📵 Offline'; }
+            
+            if (air) { st.textContent = 'Airplane Mode'; document.getElementById('tray-wifi').textContent = '✈️'; }
+            else if (wifi) { st.textContent = 'Connected • Aether_5G'; document.getElementById('tray-wifi').textContent = '📶'; }
+            else { st.textContent = 'Disconnected'; document.getElementById('tray-wifi').textContent = '📵'; }
         }
 
         /* ---------- STATUS BADGE & CLIPBOARD ---------- */
