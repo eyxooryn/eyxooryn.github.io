@@ -1,0 +1,16 @@
+
+// Eyxoo personal apps, integrated with the AetherOS app registry.
+(function(){
+const personal=[["profile", "Creator Profile", "\ud83d\udc64"], ["aboutme", "About Me", "\ud83d\udcd6"], ["creative", "Creative Stats", "\u2728"], ["gallery", "Artwork Gallery", "\ud83d\uddbc\ufe0f"], ["projects", "Projects", "\ud83d\udcc1"], ["toolbox", "My Toolbox", "\ud83d\udee0\ufe0f"], ["status", "Current Status", "\ud83d\udcca"], ["guestbook", "Guestbook", "\ud83d\udcd8"], ["facts", "Fun Facts", "\ud83d\udca1"], ["socials", "Social Links", "\ud83c\udf10"], ["secret", "Secret Room", "\ud83d\udd12"], ["archive", "Behind the Scenes", "\ud83d\udd13"]];
+personal.forEach(([id,name,icon])=>{apps[id]={name,icon,core:true,cat:'personal'};});
+// Keep the original artwork as the default Photos library.
+const originalArts=arts.slice(); arts.splice(0,arts.length,...[{"name": "Blue Roblox GFX", "label": "Blue Roblox GFX", "src": "assets/arts/art-1.png", "c1": "#172554", "c2": "#38bdf8"}, {"name": "Block Tales", "label": "Block Tales", "src": "assets/arts/art-2.png", "c1": "#172554", "c2": "#38bdf8"}, {"name": "Birthday GFX", "label": "Birthday GFX", "src": "assets/arts/art-3.png", "c1": "#172554", "c2": "#38bdf8"}, {"name": "Birthday Collaboration", "label": "Birthday Collaboration", "src": "assets/arts/art-4.png", "c1": "#172554", "c2": "#38bdf8"}]);
+arts.push(...[{'name': 'Eyxoo Profile', 'label': 'Eyxoo Profile', 'src': 'assets/arts/eyxoo-profile.png', 'c1': '#172554', 'c2': '#38bdf8'}, {'name': 'Eyxoo Banner', 'label': 'Eyxoo Banner', 'src': 'assets/arts/eyxoo-banner.png', 'c1': '#172554', 'c2': '#38bdf8'}, {'name': 'Gruy P Banner', 'label': 'Gruy P Banner', 'src': 'assets/arts/Gruy P Banner.png', 'c1': '#172554', 'c2': '#38bdf8'}]);
+vfs['C:\\Pictures\\Arts']=arts.map((a,i)=>({name:a.name,type:'image',idx:i}));
+const form=document.getElementById('secret-form');form.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('secret-password');if(p.value==='eyxooryn'){document.getElementById('secret-error').hidden=true;p.value='';openApp('archive');}else{document.getElementById('secret-error').hidden=false;p.value='';p.focus();}});
+const key='eyxoo-local-guestbook-v1';const gf=document.getElementById('guest-form');function guests(){let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}if(!Array.isArray(a))a=[];const box=document.getElementById('guest-entries');box.replaceChildren();a.slice(-30).reverse().forEach(v=>{let p=document.createElement('p');p.textContent=v.name+': '+v.msg;box.appendChild(p)});return a;}guests();gf.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('guest-name').value.trim(),msg=document.getElementById('guest-msg').value.trim();if(!name||!msg)return;let a=guests();a.push({name,msg});try{localStorage.setItem(key,JSON.stringify(a.slice(-30)));gf.reset();guests()}catch(e){document.getElementById('guest-entries').textContent='Browser storage unavailable.'}});
+window.eyxView=function(img){const i=arts.findIndex(a=>a.src===img.getAttribute('src'));if(i>=0){photoIdx=i;photoScale=1;renderPhoto();openApp('photos');}};
+
+const oldClose=closeApp;window.closeApp=function(id){if(id==='archive')document.querySelectorAll('#win-archive video').forEach(v=>v.pause());return oldClose(id)};
+renderDesktopIcons();renderStartGrid();
+})();
