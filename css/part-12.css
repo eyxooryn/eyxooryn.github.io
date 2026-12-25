@@ -1,0 +1,14 @@
+
+#taskbar-tabs button{position:relative}
+#taskbar-tabs button::after{content:"";position:absolute;bottom:1px;left:30%;width:40%;height:3px;border-radius:4px;background:currentColor;opacity:.48}
+#taskbar-tabs button.ae-active::after{background:var(--accent-color,#60a5fa);opacity:1;width:60%;left:20%}
+#taskbar-tabs button.ae-unread{animation:ae-attention .8s ease-in-out 3}
+@keyframes ae-attention{50%{background:#eab30855}}
+#ae-snap-ghost{position:fixed;pointer-events:none;z-index:9990;border:2px solid #ffffffaa;background:#91baff44;border-radius:12px;display:none;box-sizing:border-box}
+#ae-snap-ghost.on{display:block}
+#ae-snap-ghost.left{inset:6px 50% 78px 6px} #ae-snap-ghost.right{inset:6px 6px 78px 50%} #ae-snap-ghost.full{inset:6px 6px 78px}
+.ae-notif-group{border-radius:10px;background:rgba(128,128,128,.12);padding:8px;margin:5px 0}
+.ae-notif-group summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.ae-notif-entry{padding:7px 3px;border-top:1px solid #8884;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#taskbar-tabs button.ae-unread{animation:none}}
+.ae-reduced #taskbar-tabs button.ae-unread{animation:none}

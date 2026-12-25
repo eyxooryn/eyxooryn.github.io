@@ -1,0 +1,28 @@
+
+/* Keep the window frame above the floating taskbar, including mobile browser chrome. */
+:root { --ae-view-h: 100vh; --ae-work-bottom: 72px; }
+@supports (height: 100dvh) { :root { --ae-view-h: 100dvh; } }
+body { height: var(--ae-view-h); }
+.os-window { max-height: calc(var(--ae-view-h) - 80px); min-height: 0; }
+.os-window.maximized, .os-window.snap-left, .os-window.snap-right {
+ top: 6px !important; height: calc(var(--ae-view-h) - 78px) !important;
+ max-height: none !important; overflow: auto !important;
+}
+.os-window.maximized { left: 6px !important; width: calc(100vw - 12px) !important; }
+.os-window .win-header { flex-shrink: 0; }
+.os-window.maximized > .win-header, .os-window.snap-left > .win-header, .os-window.snap-right > .win-header { position: sticky; top: 0; z-index: 5; }
+.os-window.maximized > *, .os-window.snap-left > *, .os-window.snap-right > * { flex-shrink: 0; }
+.os-window.maximized > .eyx-content { max-height: none; overflow: auto; flex: 1 1 auto; min-height: 0; }
+#win-terminal.maximized > .win-header + div, #win-terminal.snap-left > .win-header + div, #win-terminal.snap-right > .win-header + div { height: auto; flex: 1 1 0; min-height: 0; }
+#term-out { min-height: 0; }
+#win-settings.maximized > .win-header + div, #win-settings.snap-left > .win-header + div, #win-settings.snap-right > .win-header + div,
+#win-explorer.maximized > .win-header ~ div:last-child, #win-explorer.snap-left > .win-header ~ div:last-child, #win-explorer.snap-right > .win-header ~ div:last-child { height: auto; flex: 1 1 0; min-height: 0; }
+#win-settings .set-tab { min-width: 0; }
+#win-settings.maximized .set-tab, #win-settings.snap-left .set-tab, #win-settings.snap-right .set-tab { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+ #win-settings.maximized > .win-header + div, #win-settings.snap-left > .win-header + div, #win-settings.snap-right > .win-header + div { overflow: auto; }
+ #win-settings.maximized aside, #win-settings.snap-left aside, #win-settings.snap-right aside { max-height: 42%; overflow: auto; }
+ #win-settings.maximized > .win-header ~ div > .overflow-y-auto, #win-settings.snap-left > .win-header ~ div > .overflow-y-auto, #win-settings.snap-right > .win-header ~ div > .overflow-y-auto { min-height: 100px; }
+ .os-window .win-header { touch-action: none; }
+ .os-window .win-controls { flex-shrink: 0; }
+}

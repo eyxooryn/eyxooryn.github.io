@@ -1,0 +1,4 @@
+
+.os-window .win-header { touch-action:none; }
+.os-window.ae-dragging { transition:none!important; animation:none!important; will-change:transform; }
+input[type="range"] { touch-action:none; }

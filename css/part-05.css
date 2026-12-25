@@ -1,0 +1,6 @@
+
+/* Hide the pointer only during boot and recovery; BIOS and lock remain usable. */
+html:has(#boot-screen:not(.hidden-boot)):not(:has(#bios-screen.open)) *,
+html:has(#boot-screen:not(.hidden-boot)):not(:has(#bios-screen.open)),
+html:has(#ae-factory-reset) *, html:has(#ae-factory-reset),
+html:has(#ae-emergency) *, html:has(#ae-emergency) { cursor: none !important; }

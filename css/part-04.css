@@ -1,0 +1,15 @@
+
+[data-theme="christmas"]{--bg-base:linear-gradient(145deg,#071e1b 0%,#10452e 40%,#721c2a 100%);--bloom-1:radial-gradient(circle at 18% 22%,#d7a74b66,transparent 42%);--bloom-2:radial-gradient(circle at 85% 70%,#e8494b66,transparent 48%);--glass-bg:rgba(20,48,37,.90);--glass-border:rgba(255,220,145,.42);--text-main:#fff8e8;--text-sub:#e5d3b1;--accent:#e4ac48;--win-bg:rgba(20,43,35,.97);--win-bar:rgba(93,26,35,.96);--icon-text:#fff8e8;--icon-shadow:0 2px 7px #0009;}
+[data-theme="christmas"] .os-window,[data-theme="christmas"] .glass{border-color:#d9ad60!important;}
+[data-theme="christmas"] .win-header{background:linear-gradient(100deg,#761f2c,#174b35)!important;color:#fff8e8!important;}
+[data-theme="christmas"] .ui-btn{border-color:#d9ad6080;}
+[data-theme="christmas"] #ae-snow{display:block;}
+#ae-snow{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8;}
+#ae-snow i{position:absolute;top:-15px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff8;animation:ae-snowfall linear infinite;}
+@keyframes ae-snowfall{to{transform:translate(35px,110vh)}}
+@media(prefers-reduced-motion:reduce){#ae-snow i{animation:none!important;display:none}}
+#ae-xmas-modal{position:fixed;inset:0;z-index:2147483600;background:#061b16bb;display:grid;place-items:center;padding:16px;font:16px/1.5 system-ui;color:#fff8e8;}
+#ae-xmas-modal .xmas-card{width:min(520px,100%);max-height:90vh;overflow:auto;border:1px solid #d9ad60;border-radius:18px;background:linear-gradient(145deg,#123b2b,#571b26);box-shadow:0 22px 75px #0008;padding:20px;text-align:center;}
+#ae-xmas-modal h2{font-size:clamp(24px,5vw,36px);margin:0 0 12px;color:#ffe1a0;}
+#ae-xmas-modal video{width:100%;max-height:45vh;background:#000;border-radius:10px;display:block;}
+#ae-xmas-modal button{border:1px solid #e4ac48;border-radius:9px;padding:9px 24px;background:#a52332;color:white;font:inherit;cursor:pointer;}

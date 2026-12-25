@@ -1,0 +1,388 @@
+
+        /* Design tokens and Windows 11-inspired glassmorphism themes */
+        :root {
+            --bg-base: linear-gradient(135deg, #0b192c 0%, #16325b 48%, #227b94 100%);
+            --bloom-1: radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.55), transparent 46%);
+            --bloom-2: radial-gradient(circle at 80% 75%, rgba(99, 102, 241, 0.5), transparent 48%);
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.55);
+            --glass-blur: 18px;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --accent: #0284c7;
+            --win-bg: rgba(248, 250, 252, 0.94);
+            --win-bar: rgba(241, 245, 249, 0.92);
+            --icon-text: #ffffff;
+            --icon-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        [data-theme="midnight"] {
+            --bg-base: linear-gradient(135deg, #050816 0%, #0f172a 55%, #1e1b4b 100%);
+            --bloom-1: radial-gradient(circle at 25% 20%, rgba(129, 140, 248, 0.42), transparent 48%);
+            --bloom-2: radial-gradient(circle at 75% 80%, rgba(14, 165, 233, 0.36), transparent 45%);
+            --glass-bg: rgba(15, 23, 42, 0.84);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --win-bg: rgba(15, 23, 42, 0.94);
+            --win-bar: rgba(30, 41, 59, 0.92);
+            --icon-text: #f8fafc;
+        }
+
+        [data-theme="sunset"] {
+            --bg-base: linear-gradient(135deg, #2b1055 0%, #7b2cbf 50%, #ff6ec7 100%);
+            --bloom-1: radial-gradient(circle at 20% 80%, rgba(251, 146, 60, 0.55), transparent 48%);
+            --bloom-2: radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.5), transparent 45%);
+            --glass-bg: rgba(255, 247, 252, 0.84);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #2b1055;
+            --text-sub: #6b21a8;
+            --accent: #db2777;
+            --win-bg: rgba(253, 244, 255, 0.94);
+            --win-bar: rgba(250, 232, 255, 0.92);
+            --icon-text: #ffffff;
+        }
+
+        [data-theme="forest"] {
+            --bg-base: linear-gradient(135deg, #06281e 0%, #0f4c3a 52%, #1d7a5e 100%);
+            --bloom-1: radial-gradient(circle at 18% 30%, rgba(52, 211, 153, 0.42), transparent 46%);
+            --bloom-2: radial-gradient(circle at 82% 72%, rgba(250, 204, 21, 0.28), transparent 46%);
+            --glass-bg: rgba(240, 253, 244, 0.84);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-main: #064e3b;
+            --text-sub: #047857;
+            --accent: #059669;
+            --win-bg: rgba(240, 253, 244, 0.94);
+            --win-bar: rgba(220, 252, 231, 0.92);
+            --icon-text: #ecfdf5;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Aether UI', 'Segoe UI', Arial, sans-serif;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--bg-base);
+            color: var(--text-main);
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background 0.4s ease;
+        }
+
+        body.no-glass .glass,
+        body.no-glass .os-window {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        body.high-contrast { filter: contrast(1.18); }
+
+        #wallpaper-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: var(--bloom-1), var(--bloom-2);
+            transition: filter 0.25s ease;
+        }
+
+        #wallpaper-layer.wp-grid {
+            background-image:
+                var(--bloom-1), var(--bloom-2),
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        #wallpaper-layer.wp-dots {
+            background-image:
+                var(--bloom-1), var(--bloom-2),
+                radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 26px 26px;
+        }
+
+        #live-wp-bars {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 58px;
+            height: 110px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 6px;
+            padding: 0 24px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        #live-wp-bars.active { opacity: 0.35; }
+        .live-wp-bar {
+            flex: 1;
+            max-width: 28px;
+            min-height: 6px;
+            border-radius: 6px 6px 0 0;
+            background: linear-gradient(to top, var(--accent), rgba(168, 85, 247, 0.85));
+            transition: height 0.14s ease;
+        }
+
+        #brightness-overlay {
+            position: fixed; inset: 0; z-index: 9500; pointer-events: none;
+            background: #000000; opacity: 0; transition: none;
+        }
+        #nightlight-overlay {
+            position: fixed; inset: 0; z-index: 9499; pointer-events: none;
+            background: rgba(255, 160, 60, 0.2); opacity: 0; transition: none;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+        }
+
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+        /* Boot Screen */
+        #boot-screen {
+            position: fixed; inset: 0; z-index: 9999; background: #040914;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #ffffff; transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #boot-screen.hidden-boot { opacity: 0; visibility: hidden; pointer-events: none; }
+        .aether-spinner {
+            width: 34px; height: 34px;
+            border: 3px solid rgba(56, 189, 248, 0.22);
+            border-top-color: #38bdf8;
+            border-radius: 9999px;
+            animation: spinRing 0.85s linear infinite;
+        }
+        @keyframes spinRing { to { transform: rotate(360deg); } }
+
+        /* BIOS / Developer Mode */
+        #bios-screen {
+            position: fixed; inset: 0; z-index: 10050; background: #061224; color: #cbd5e1;
+            font-family: 'JetBrains Mono', monospace; display: none; flex-direction: column;
+            padding: 20px; overflow-y: auto;
+        }
+        #bios-screen.open { display: flex; }
+
+        /* Sleep Screen */
+        #sleep-screen {
+            position: fixed; inset: 0; z-index: 9900; background: rgba(2, 6, 23, 0.96);
+            color: #e2e8f0; display: none; flex-direction: column; align-items: center;
+            justify-content: center; cursor: pointer;
+        }
+        #sleep-screen.open { display: flex; }
+
+        /* Screensaver */
+        #screensaver {
+            position: fixed; inset: 0; z-index: 9850; background: #020617;
+            display: none; align-items: center; justify-content: center; cursor: pointer;
+        }
+        #screensaver.open { display: flex; }
+
+        /* Lock Screen */
+        #lock-screen {
+            position: fixed; inset: 0; z-index: 9700; background: var(--bg-base);
+            color: #ffffff; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #lock-screen.visible { opacity: 1; visibility: visible; pointer-events: auto; }
+        #lock-screen::before {
+            content: ''; position: absolute; inset: -24px;
+            background: var(--bloom-1), var(--bloom-2); filter: blur(26px); pointer-events: none;
+        }
+        #lock-screen.signin-mode::before { filter: blur(42px) brightness(0.65); }
+        #lock-clock-view, #lock-signin-view {
+            position: relative; z-index: 2; transition: transform 0.35s ease, opacity 0.3s ease;
+        }
+        #lock-screen.signin-mode #lock-clock-view { opacity: 0; transform: translateY(-48px); pointer-events: none; position: absolute; }
+        #lock-signin-view { opacity: 0; transform: translateY(36px); pointer-events: none; position: absolute; }
+        #lock-screen.signin-mode #lock-signin-view { opacity: 1; transform: translateY(0); pointer-events: auto; position: relative; }
+
+        /* OS Windows */
+        .os-window {
+            position: fixed; background: var(--win-bg); color: var(--text-main);
+            border: 1px solid var(--glass-border); border-radius: 14px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+            backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+            display: flex; flex-direction: column; overflow: hidden;
+            opacity: 0; transform: scale(0.92) translateY(14px);
+            pointer-events: none; visibility: hidden;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 96vw; max-height: calc(100vh - 78px);
+        }
+        .os-window.open { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; visibility: visible; }
+        .os-window.minimized { opacity: 0; transform: scale(0.65) translateY(120px); pointer-events: none; visibility: hidden; }
+        .os-window.maximized {
+            top: 8px !important; left: 8px !important;
+            width: calc(100vw - 16px) !important; height: calc(100vh - 76px) !important;
+            max-width: none !important; max-height: none !important;
+        }
+        .os-window.snap-left {
+            top: 8px !important; left: 8px !important;
+            width: calc(50vw - 12px) !important; height: calc(100vh - 76px) !important;
+        }
+        .os-window.snap-right {
+            top: 8px !important; left: calc(50vw + 4px) !important;
+            width: calc(50vw - 12px) !important; height: calc(100vh - 76px) !important;
+        }
+        .os-window.desk-hidden { opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; }
+
+        .win-header {
+            background: var(--win-bar); padding: 8px 12px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            cursor: grab; border-bottom: 1px solid rgba(128, 128, 128, 0.16); flex-shrink: 0;
+        }
+        .win-header:active { cursor: grabbing; }
+        .win-controls { display: flex; align-items: center; gap: 6px; position: relative; z-index: 30; }
+        .win-ctrl-btn {
+            width: 28px; height: 24px; border-radius: 7px;
+            border: 1px solid rgba(128, 128, 128, 0.2);
+            background: rgba(128, 128, 128, 0.12);
+            color: var(--text-main); font-size: 13px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; z-index: 31;
+        }
+        .win-ctrl-btn:hover { background: rgba(128, 128, 128, 0.26); }
+        .win-ctrl-btn.close-btn:hover { background: #ef4444; color: #ffffff; border-color: #ef4444; }
+
+        .ui-btn {
+            border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.24);
+            background: rgba(128, 128, 128, 0.12); color: var(--text-main);
+            cursor: pointer; transition: background 0.14s ease, transform 0.08s ease;
+        }
+        .ui-btn:hover { background: rgba(128, 128, 128, 0.24); }
+        .ui-btn:active { transform: scale(0.97); }
+
+        .accent-btn {
+            border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25);
+            background: var(--accent); color: #ffffff; font-weight: 600;
+            cursor: pointer; transition: filter 0.15s ease, transform 0.08s ease;
+        }
+        .accent-btn:hover { filter: brightness(1.08); }
+        .accent-btn:active { transform: scale(0.97); }
+
+        /* Auto-arrange CSS Grid (no dragging) */
+        #desktop-icons {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: repeat(auto-fill, 88px);
+            grid-auto-columns: 86px;
+            align-content: start;
+            justify-content: start;
+            gap: 8px;
+            height: calc(100vh - 82px);
+            width: 100%;
+            overflow: hidden;
+        }
+        .desktop-icon {
+            width: 82px; height: 84px; padding: 8px 4px; border-radius: 10px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            color: var(--icon-text); text-shadow: var(--icon-shadow);
+            cursor: pointer; transition: background 0.14s ease, transform 0.12s ease;
+        }
+        .desktop-icon:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+        .desktop-icon:active { transform: scale(0.96); }
+
+        #mini-status-badge {
+            position: fixed; top: 12px; right: 12px; z-index: 90;
+            border-radius: 9999px; padding: 6px 12px;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 11px; font-weight: 500;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        #mini-status-badge.hidden-badge { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+
+        #taskbar {
+            position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+            height: 50px; max-width: calc(100vw - 14px);
+            border-radius: 16px; padding: 0 10px;
+            display: flex; align-items: center; gap: 6px; z-index: 8000;
+            transition: left 0.25s ease, transform 0.25s ease;
+        }
+        #taskbar.align-left { left: 10px; transform: none; }
+
+        .flyout-panel {
+            position: fixed; bottom: 68px; border-radius: 16px; z-index: 8500;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transform: translateY(14px) scale(0.96); transition: all 0.2s ease;
+        }
+        .flyout-panel.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+
+        #start-menu { left: 50%; transform: translateX(-50%) translateY(14px) scale(0.96); width: min(94vw, 420px); }
+        #start-menu.open { transform: translateX(-50%) translateY(0) scale(1); }
+        #widget-board { left: 12px; width: min(92vw, 320px); max-height: calc(100vh - 88px); overflow-y: auto; }
+        #action-center { right: 12px; width: min(92vw, 300px); }
+        #notif-center { right: 12px; width: min(92vw, 310px); max-height: calc(100vh - 88px); overflow-y: auto; }
+        #clipboard-panel { right: 12px; width: min(92vw, 300px); max-height: calc(100vh - 88px); overflow-y: auto; }
+        #context-menu {
+            position: fixed; z-index: 9100; min-width: 196px;
+            border-radius: 12px; padding: 6px; display: none; flex-direction: column; gap: 2px;
+        }
+        #context-menu.open { display: flex; }
+
+        #snap-menu {
+            position: fixed; z-index: 9150; border-radius: 12px; padding: 8px;
+            display: none; gap: 6px;
+        }
+        #snap-menu.open { display: grid; grid-template-columns: repeat(2, 1fr); }
+
+        .modal-backdrop {
+            position: fixed; inset: 0; z-index: 9300; background: rgba(2, 6, 23, 0.45);
+            backdrop-filter: blur(4px); display: none; align-items: flex-start;
+            justify-content: center; padding-top: 14vh;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        #toast-container {
+            position: fixed; bottom: 72px; right: 12px; z-index: 9200;
+            display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: min(92vw, 300px);
+        }
+        .toast-item {
+            pointer-events: auto; border-radius: 12px; padding: 10px 12px;
+            display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem;
+            opacity: 0; transform: translateX(30px); transition: all 0.25s ease;
+        }
+        .toast-item.show { opacity: 1; transform: translateX(0); }
+
+        .sticky-note {
+            position: fixed; width: 196px; min-height: 150px; border-radius: 12px;
+            background: rgba(254, 240, 138, 0.92); color: #1e293b;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); z-index: 60;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+
+        .g2048-grid {
+            display: grid; grid-template-columns: repeat(4, 58px); gap: 6px;
+            padding: 8px; border-radius: 12px; background: rgba(15, 23, 42, 0.85);
+        }
+        .g2048-tile {
+            width: 58px; height: 58px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.08); color: #f8fafc;
+        }
+
+        textarea, input[type="text"], input[type="search"], input[type="number"], .selectable {
+            user-select: text; -webkit-user-select: text;
+        }
+        .term-cursor {
+            display: inline-block; width: 7px; height: 14px; background: #38bdf8;
+            vertical-align: middle; animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.38); border-radius: 99px; }
+    

@@ -1,0 +1,28 @@
+
+  .aether-bsod {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8% 10%;
+    background: #0078d7;
+    color: #ffffff;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    user-select: none;
+  }
+  .aether-bsod.active { display: flex; }
+  .aether-panic #desktop,
+  .aether-panic #taskbar,
+  .aether-panic .os-window {
+    animation: aetherJitter 0.14s infinite;
+    filter: hue-rotate(30deg) contrast(1.2);
+  }
+  @keyframes aetherJitter {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 1px); }
+    50% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, -2px); }
+    100% { transform: translate(1px, 2px); }
+  }

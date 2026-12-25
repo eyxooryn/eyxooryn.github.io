@@ -1,0 +1,11 @@
+
+@font-face{font-family:'Aether UI';src:url('../assets/fonts/Inter-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Aether UI';src:url('../assets/fonts/Inter-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Aether UI';src:url('../assets/fonts/Inter-Bold.otf') format('opentype');font-weight:600 900;font-display:swap}
+.aether-app-icon{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.23em;flex-shrink:0;overflow:visible}
+
+[data-theme="bloom"] .ae-badge-bloom{display:inline!important}
+[data-theme="midnight"] .ae-badge-midnight{display:inline!important}
+[data-theme="sunset"] .ae-badge-sunset{display:inline!important}
+[data-theme="forest"] .ae-badge-forest{display:inline!important}
+[data-theme="christmas"] .ae-badge-christmas{display:inline!important}
