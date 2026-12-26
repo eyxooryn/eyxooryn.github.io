@@ -7,3 +7,6 @@
 #taskbar .dock-pin .aether-app-icon{filter:none!important}
 #taskbar .dock-pin.running .dock-indicator{background:#364052}
 @media(max-width:480px){#mac-menubar{gap:4px!important;padding:0 5px!important}#mac-menubar .mac-extra{display:none!important}#mac-menubar .mac-right{gap:2px!important}#tahoe-menu-clock{font-size:10px}}
+/* Applications menu opens from the menu bar, not the Dock. */
+#start-menu{top:38px!important;bottom:auto!important;left:8px!important;transform:translateY(-6px)!important;max-height:calc(100vh - 50px);overflow-y:auto;}
+#start-menu.open{transform:translateY(0)!important;}
