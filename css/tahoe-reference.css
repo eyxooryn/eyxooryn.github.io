@@ -1,0 +1,9 @@
+/* Reference-inspired shell finishing. Opaque fallback avoids live blur on low-end devices. */
+#mac-menubar{height:30px!important;background:rgba(24,38,58,.80)!important;color:#fff!important;gap:12px!important}
+#tahoe-menu-clock{font-size:12px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+#taskbar{background:#dbe5f0!important;border:1px solid #ffffffb8!important;box-shadow:0 5px 18px #10254145!important;border-radius:22px!important;scrollbar-width:none}
+#taskbar .shell-pin{display:none!important}
+#taskbar .dock-pin{border-radius:11px!important}
+#taskbar .dock-pin .aether-app-icon{filter:none!important}
+#taskbar .dock-pin.running .dock-indicator{background:#364052}
+@media(max-width:480px){#mac-menubar{gap:4px!important;padding:0 5px!important}#mac-menubar .mac-extra{display:none!important}#mac-menubar .mac-right{gap:2px!important}#tahoe-menu-clock{font-size:10px}}
