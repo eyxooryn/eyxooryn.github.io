@@ -1,0 +1,20 @@
+/* Desktop shell v2: opaque surfaces keep the shell usable on low-end GPUs. */
+#wallpaper-layer{background:radial-gradient(ellipse at 80% 8%,#ffbf9b 0%,transparent 42%),radial-gradient(ellipse at 22% 75%,#6d68d8 0%,transparent 52%),linear-gradient(145deg,#344f9e 5%,#9866b8 48%,#f4a789 100%)!important;background-size:cover!important;transition:none!important}
+#mac-menubar{height:30px!important;background:#29253a!important;color:#fff!important;padding:0 12px!important;gap:10px!important;font:500 13px system-ui,sans-serif!important;box-shadow:none!important}
+#mac-menubar .mac-extra{display:none!important}#mac-menubar button{border:0!important;background:transparent!important;color:inherit!important}#mac-menubar button:hover{background:#ffffff25!important}
+#taskbar{height:64px!important;max-width:calc(100vw - 20px)!important;bottom:12px!important;border-radius:22px!important;background:#e6dfee!important;border:1px solid #fff9!important;box-shadow:0 4px 16px #24173b55!important;gap:5px!important;padding:6px 9px!important}
+#taskbar>button:not(#btn-start):not(.shell-pin),#taskbar>.text-right,#taskbar>.w-px{display:none!important}
+#taskbar .shell-pin,#taskbar #btn-start{display:flex!important;align-items:center;justify-content:center;width:42px!important;height:42px!important;padding:2px!important;flex-shrink:0;border:0!important;background:transparent!important}
+#taskbar .shell-pin .aether-app-icon{width:38px!important;height:38px!important}#taskbar-tabs{max-width:25vw!important}#taskbar-tabs button{padding:2px!important;background:transparent!important;border:0!important}
+#action-center{width:min(330px,calc(100vw - 20px))!important;padding:16px!important;border-radius:24px!important;background:#e9e6f0!important;color:#272432!important;border:1px solid #fff9!important;box-shadow:0 8px 24px #21182c44!important;display:block!important;visibility:hidden;opacity:0;pointer-events:none}
+#action-center.open{visibility:visible;opacity:1;pointer-events:auto}
+#action-center .cc-heading{font:600 16px system-ui;margin:0 0 12px}
+#action-center .cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#action-center .cc-grid button{display:flex;align-items:center;gap:8px;min-height:58px;border-radius:17px!important;padding:10px!important;background:#d3cfdb!important;color:#292633!important;border:0!important;box-shadow:none!important;text-align:left;font:600 12px system-ui}
+#action-center .cc-grid .accent-btn{background:#087af5!important;color:white!important}
+.cc-symbol{font-size:19px}.cc-slider{margin-top:12px;padding:12px;background:#d6d2df;border-radius:17px}.cc-slider label{display:flex;justify-content:space-between;font:600 13px system-ui}.cc-slider input{width:100%;margin:8px 0 0;accent-color:#087af5}.cc-settings{margin-top:12px;border:0;background:transparent;color:#343040;font:500 13px system-ui}
+.os-window{border-radius:13px!important;box-shadow:0 6px 22px #201b303d!important;border:1px solid #aaa8b3!important;background:#f4f2f6!important;color:#272630!important}
+.os-window .win-header{background:#e6e3eb!important;color:#282631!important;border-bottom:1px solid #bcb8c5!important;min-height:40px!important}
+#win-explorer aside,#win-settings aside{background:#e5e1ec!important}#win-explorer aside button,#win-settings .set-nav-btn{border-radius:8px!important}
+#start-menu{border-radius:22px!important;background:#e9e6f0!important;color:#272432!important}
+@media(max-width:600px){#taskbar{height:52px!important;gap:3px!important;bottom:8px!important}#taskbar .shell-pin,#taskbar #btn-start{width:32px!important;height:34px!important}#taskbar .shell-pin .aether-app-icon{width:30px!important;height:30px!important}#mac-menubar{font-size:11px!important}}

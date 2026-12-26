@@ -1,0 +1,26 @@
+/* Tahoe interface pass: window chrome, Finder, settings and system surfaces */
+:root{--t-paper:#f3f2f6;--t-side:#e5e3ec;--t-ink:#242331;--t-line:#c9c6d2;--t-blue:#087af5}
+.os-window{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;background:var(--t-paper)!important;color:var(--t-ink)!important;border-radius:14px!important;border:1px solid #b8b4c4!important;overflow:hidden}
+.os-window .win-header{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:44px!important;background:#e8e6ed!important;border-bottom:1px solid var(--t-line)!important;color:var(--t-ink)!important;cursor:grab}
+.os-window .win-header>.win-controls{position:absolute!important;left:12px!important;right:auto!important;top:50%!important;transform:translateY(-50%);display:flex!important;gap:7px!important;align-items:center!important}
+.os-window .win-header>.win-controls button{font-size:0!important;width:13px!important;height:13px!important;min-width:13px!important;min-height:13px!important;padding:0!important;border-radius:50%!important;border:1px solid #0002!important;box-shadow:none!important;line-height:1!important}
+.os-window .win-controls [data-act=close]{order:0;background:#ff6059!important}.os-window .win-controls [data-act=min]{order:1;background:#ffbd2e!important}.os-window .win-controls [data-act=max]{order:2;background:#28c840!important}
+.os-window .win-controls button:focus-visible{outline:2px solid #087af5!important;outline-offset:2px}
+#win-explorer aside,#win-settings aside{background:var(--t-side)!important;border-color:var(--t-line)!important}
+#win-explorer aside button,#win-settings .set-nav-btn{font-family:inherit!important;font-size:13px!important;color:var(--t-ink)!important;display:flex!important;align-items:center!important;gap:8px!important;min-height:30px!important;border-radius:8px!important}
+#win-settings .set-nav-btn[class*='bg-sky'],#win-explorer aside button:hover,#win-settings .set-nav-btn:hover{background:#d1cde0!important}
+#win-explorer #exp-breadcrumbs{background:#fff!important;border-radius:18px!important;font-family:inherit!important}
+#win-explorer #exp-grid{gap:14px!important;align-content:start!important}
+#win-settings .set-tab h3{font-size:21px!important;font-weight:650!important;letter-spacing:-.025em}
+#win-settings .set-tab>div{border-radius:14px!important;background:#e5e3ec!important}
+#win-settings input[type=range],#action-center input[type=range]{accent-color:var(--t-blue)!important}
+#action-center{background:#e8e6ef!important;border-radius:28px!important;max-height:calc(100vh - 48px);overflow:auto}
+#action-center .cc-grid button{border-radius:20px!important;min-height:64px!important;background:#d6d3df!important}
+#action-center .cc-grid button.accent-btn{background:var(--t-blue)!important}
+#action-center .cc-slider{background:#d6d3df!important;border-radius:22px!important}
+#boot-screen{background:#101014!important}#boot-screen .aether-spinner{height:5px!important;width:160px!important;background:#52525a!important;border-radius:8px!important}
+#lock-screen{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important}
+#start-menu{border-radius:25px!important;background:#e9e6ef!important}
+#taskbar{background:#e3ddeb!important;border-radius:24px!important}
+.tahoe-nav-icon{display:inline-flex;width:19px;height:19px;flex:none;align-items:center;justify-content:center}.tahoe-nav-icon svg{width:100%;height:100%}
+@media(max-width:600px){.os-window .win-header{height:38px!important;min-height:38px!important}.os-window .win-header>.win-controls{left:8px!important;gap:5px!important}.os-window .win-header>.win-controls button{width:12px!important;height:12px!important;min-width:12px!important;min-height:12px!important}#win-settings aside button,#win-explorer aside button{font-size:12px!important}}
