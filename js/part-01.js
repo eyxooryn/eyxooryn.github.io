@@ -3,6 +3,7 @@
 (function(){
  const key='ae-reset-active';
  const assets=["css/part-01.css","css/part-02.css","css/part-03.css","css/part-04.css","css/part-05.css","css/part-06.css","css/part-07.css","css/part-08.css","css/part-09.css","css/part-10.css","css/part-11.css","css/part-12.css","css/part-13.css","js/part-01.js","js/part-02.js","js/part-03.js","js/part-04.js","js/part-05.js","js/part-06.js","js/part-07.js","js/part-08.js","js/part-09.js","js/part-10.js","js/part-11.js","js/part-12.js","js/part-13.js","js/part-14.js","js/part-15.js","js/part-16.js","js/part-17.js","js/part-18.js","js/part-19.js","assets/angel-bite.mp3", "assets/arts/art-1.png", "assets/arts/art-2.png", "assets/arts/art-3.png", "assets/arts/art-4.png", "assets/arts/eyxoo-banner.png", "assets/arts/Gruy P Banner.png", "assets/arts/eyxoo-profile.png", "assets/avatar.png", "assets/bts-1.mp4", "assets/bts-2.mp4", "assets/bts-poster-1.jpg", "assets/bts-poster-2.jpg", "assets/fonts/Inter-Bold.otf", "assets/fonts/Inter-Medium.otf", "assets/fonts/Inter-Regular.otf", "assets/logo.png", "assets/looks-can-kill.mp3", "assets/rude.mp3", "assets/secret-bts-3.mp4", "assets/secret-bts-4.mp4", "assets/style.mp3"];
+ assets.push("css/dock-shell.css","js/dock-shell.js");
  window.aetherRecoveryAssets=assets;
  let interrupted=false; try { interrupted=localStorage.getItem(key)==='1' || sessionStorage.getItem(key)==='1'; } catch(_) {}
  // Local previews (including Android content://) cannot restore hosted assets.
