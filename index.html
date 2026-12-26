@@ -1016,22 +1016,18 @@ Shortcuts:
         </div>
     </div>
 
-    <!-- Action Center -->
-    <div id="action-center" class="flyout-panel glass p-3.5 space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="ac-wifi" class="accent-btn p-2.5 text-xs" onclick="toggleQuick('wifi')">📶 Wi-Fi</button>
-            <button type="button" id="ac-air" class="ui-btn p-2.5 font-semibold" onclick="toggleQuick('air')">✈️ Airplane</button>
-            <button type="button" id="ac-night" class="ui-btn p-2.5 font-semibold" onclick="toggleQuick('night')">🌙 Night Light</button>
-            <button type="button" id="ac-mute" class="ui-btn p-2.5 font-semibold" onclick="toggleMute()">🔊 Sound</button>
-        </div>
-        <div class="space-y-1">
-            <div class="flex justify-between"><span>Brightness</span><span id="ac-br-lbl">100%</span></div>
-            <input id="ac-br-slider" type="range" min="40" max="100" value="100" class="w-full" oninput="setBrightness(this.value)">
-        </div>
-        <div class="space-y-1">
-            <div class="flex justify-between"><span>Volume</span><span id="ac-vol-lbl">70%</span></div>
-            <input id="ac-vol-slider" type="range" min="0" max="100" value="70" class="w-full" oninput="setVolume(this.value)">
-        </div>
+    <!-- Control Center -->
+    <div id="action-center" class="flyout-panel">
+      <div class="cc-heading">Control Center</div>
+      <div class="cc-grid">
+        <button id="ac-wifi" class="accent-btn" onclick="toggleQuick('wifi')"><span class="cc-symbol">◉</span><span>Wi-Fi</span></button>
+        <button id="ac-air" class="ui-btn" onclick="toggleQuick('air')"><span class="cc-symbol">✈</span><span>Airplane Mode</span></button>
+        <button id="ac-night" class="ui-btn" onclick="toggleQuick('night')"><span class="cc-symbol">☾</span><span>Night Light</span></button>
+        <button id="ac-mute" class="ui-btn" onclick="toggleMute()"><span class="cc-symbol">◖))</span><span>Sound</span></button>
+      </div>
+      <div class="cc-slider"><label for="ac-br-slider">☀ &nbsp; Display <span id="ac-br-lbl">100%</span></label><input id="ac-br-slider" type="range" min="40" max="100" value="100" oninput="setBrightness(this.value)"></div>
+      <div class="cc-slider"><label for="ac-vol-slider">◖)) &nbsp; Sound <span id="ac-vol-lbl">70%</span></label><input id="ac-vol-slider" type="range" min="0" max="100" value="70" oninput="setVolume(this.value)"></div>
+      <button class="cc-settings" onclick="closeFlyouts();openApp('settings')">System Settings…</button>
     </div>
 
     <!-- Notification Center + Mini Calendar -->
@@ -1163,5 +1159,11 @@ Shortcuts:
 <script src="js/tahoe-desktop.js"></script>
 <link rel="stylesheet" href="css/tahoe-core.css">
 <script src="js/tahoe-core.js"></script>
+<link rel="stylesheet" href="css/shell-v2.css">
+<script src="js/shell-v2.js"></script>
+<link rel="stylesheet" href="css/tahoe-interface.css">
+<script src="js/tahoe-interface.js"></script>
+<link rel="stylesheet" href="css/tahoe-next.css">
+<script src="js/tahoe-next.js"></script>
 </body>
 </html>
