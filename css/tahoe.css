@@ -1,0 +1,18 @@
+/* AetherOS Tahoe-inspired shell. Static glass highlights, no live backdrop blur. */
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--accent:#087cf0;--win-bg:rgba(246,246,249,.98);--win-bar:#ececf0;--glass-bg:rgba(239,240,246,.94);--glass-border:rgba(255,255,255,.65);--text-main:#22232a;--text-sub:#555762}
+[data-theme="midnight"], [data-theme="christmas"]{--win-bg:#24252c;--win-bar:#303139;--glass-bg:rgba(38,39,47,.96);--text-main:#f4f4f7;--text-sub:#c4c5ce}
+.glass,.os-window{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.os-window{border-radius:18px!important;overflow:hidden;box-shadow:0 12px 32px #0004;border:1px solid var(--glass-border)}
+.win-header{min-height:44px;justify-content:flex-start!important;gap:12px!important;background:var(--win-bar)!important}
+.win-controls{order:-1;gap:7px!important}
+.win-ctrl-btn{width:13px!important;height:13px!important;border:0!important;border-radius:50%!important;font-size:0!important;color:transparent!important;padding:0!important}
+.win-ctrl-btn.close-btn{background:#ff6058!important;order:-3}.win-ctrl-btn[data-act=min]{background:#febc2e!important;order:-2}.win-ctrl-btn[data-act=max]{background:#28c840!important;order:-1}
+.win-controls:hover .win-ctrl-btn{font-size:10px!important;color:#353535!important}
+#taskbar{border-radius:23px!important;height:62px!important;bottom:8px!important;padding:5px 10px!important;background:var(--glass-bg)!important;border:1px solid var(--glass-border);box-shadow:0 4px 18px #0003}
+#taskbar .aether-app-icon,.desktop-icon .aether-app-icon,#start-grid .aether-app-icon{filter:drop-shadow(0 2px 2px #0003)}
+.flyout-panel{bottom:80px!important;border-radius:22px!important;background:var(--glass-bg)!important;border:1px solid var(--glass-border);box-shadow:0 10px 28px #0003}
+#mini-status-badge{top:0!important;right:0!important;border-radius:0 0 0 14px!important;background:var(--glass-bg)!important}
+#boot-screen{background:#101014!important}#boot-screen .aether-spinner{border-radius:20px!important}
+#lock-screen{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}#lock-clock-view{font-weight:300;letter-spacing:-.035em}
+.ui-btn,.accent-btn{border-radius:12px!important}input[type=range]{accent-color:#087cf0}
+@media(max-width:600px){#taskbar{height:54px!important;max-width:calc(100vw - 8px)!important;gap:3px!important}.flyout-panel{bottom:68px!important}.win-header{min-height:40px}}
