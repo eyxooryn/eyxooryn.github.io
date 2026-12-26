@@ -1,0 +1,8 @@
+(function(){
+const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const glyph={wifi:'<path d="M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0"/><circle cx="12" cy="20" r="1"/>',air:'<path d="m2 12 8-2 5-8 2 1-2 8 7 3-1 2-8-1-4 6-2-1 2-6-7-1z"/>',night:'<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z"/>',sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q6 4 0 8m3-11q10 7 0 14"/>',display:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',control:'<rect x="2" y="4" width="20" height="7" rx="3.5"/><circle cx="16" cy="7.5" r="2"/><rect x="2" y="13" width="20" height="7" rx="3.5"/><circle cx="8" cy="16.5" r="2"/>'};
+for(const [id,k] of Object.entries({'ac-wifi':'wifi','ac-air':'air','ac-night':'night','ac-mute':'sound'})){const b=document.getElementById(id);if(b){const s=b.querySelector('.cc-symbol');if(s)s.innerHTML=svg(glyph[k]);}}
+for(const [id,k] of [['ac-br-slider','display'],['ac-vol-slider','sound']]){const el=document.getElementById(id);if(el){const label=el.previousElementSibling;if(label){const span=label.querySelector('span');const value=span?span.outerHTML:'';label.innerHTML='<i>'+svg(glyph[k])+'</i><span class="cc-label-value">'+value+'</span>';}}}
+const bar=document.getElementById('mac-menubar');if(bar){const control=bar.querySelector('#mac-control');if(control){control.innerHTML=svg(glyph.control);control.setAttribute('aria-label','Control Center');}}
+const dock=document.getElementById('taskbar');if(dock){const start=document.getElementById('btn-start');if(start)start.title='Launchpad';}
+})();
