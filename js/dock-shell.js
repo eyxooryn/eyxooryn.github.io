@@ -2,7 +2,7 @@
 (function(){
  const dock=document.getElementById('taskbar'), tabs=document.getElementById('taskbar-tabs');
  if(!dock||!tabs)return;
- const pins=[['explorer','Finder','📁'],['photos','Photos','🖼️'],['media','Media Player','🎵'],['settings','Settings','⚙️'],['terminal','Terminal','💻']];
+ const pins=['explorer','photos','media','settings','terminal'].filter(id=>apps[id]).map(id=>[id,apps[id].name,apps[id].icon]);
  const group=document.createElement('div');group.id='dock-pins';group.setAttribute('aria-label','Pinned applications');
  const buttons=new Map();
  for(const [id,name,icon] of pins){
