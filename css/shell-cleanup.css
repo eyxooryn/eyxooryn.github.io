@@ -1,0 +1,5 @@
+#settings-nav-list .set-nav-btn{display:flex!important;align-items:center!important;gap:8px!important}
+#settings-nav-list .set-nav-btn.hidden{display:none!important}
+#settings-nav-list .tahoe-nav-icon,#settings-nav-list .tahoe-side-icon{flex:0 0 19px!important;width:19px!important;height:19px!important}
+#mac-control{touch-action:manipulation;cursor:pointer}
+#action-center .cc-symbol svg{width:22px;height:22px;display:block}

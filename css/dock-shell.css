@@ -1,0 +1,13 @@
+/* Dock layout: persistent launchers, separate from transient utilities. */
+#taskbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:max-content!important;max-width:calc(100vw - 16px)!important;height:66px!important;padding:6px 10px!important;border-radius:22px!important;overflow-x:auto!important;overflow-y:hidden!important;background:#e8e5ed!important;border:1px solid #fff9!important;box-shadow:0 5px 22px #18152d55!important;backdrop-filter:none!important}
+#dock-pins{display:flex;align-items:center;gap:5px;flex:none}
+#dock-pins .dock-pin{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:50px;padding:2px;border:0;border-radius:10px;background:transparent;cursor:pointer}
+#dock-pins .dock-pin:hover,#dock-pins .dock-pin:focus-visible{background:#fff7;outline:1px solid #8886}
+#dock-pins .aether-app-icon{width:38px;height:38px;display:block}
+#dock-pins .dock-indicator{display:none;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#555}
+#dock-pins .running .dock-indicator{display:block}
+#taskbar-tabs:empty{display:none!important}#taskbar-tabs button[hidden]{display:none!important}
+#taskbar-tabs{flex:none;max-width:30vw!important}#taskbar-tabs .aether-app-icon{width:32px!important;height:32px!important}
+#taskbar #btn-start{order:-2}#taskbar #dock-pins{order:-1}
+#taskbar .ui-btn{flex-shrink:0}
+@media(max-width:600px){#taskbar{height:54px!important;padding:4px 6px!important;gap:3px!important;border-radius:18px!important}#dock-pins{gap:2px}#dock-pins .dock-pin{width:32px;height:40px}#dock-pins .aether-app-icon{width:27px;height:27px}#taskbar-tabs{max-width:22vw!important}}

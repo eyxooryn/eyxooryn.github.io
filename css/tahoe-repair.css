@@ -1,0 +1,11 @@
+/* Keep the control panel anchored below the menu bar. */
+#mac-menubar{z-index:9000!important;background:rgba(35,34,49,.88)!important}
+#mac-menubar button{cursor:pointer;min-height:26px}
+#action-center{position:fixed!important;top:34px!important;right:8px!important;bottom:auto!important;left:auto!important;z-index:9100!important;width:min(350px,calc(100vw - 16px))!important;box-sizing:border-box!important}
+#action-center .cc-grid{gap:8px!important}
+#action-center .cc-grid button{border:0!important;box-shadow:none!important}
+#action-center .cc-grid button.accent-btn{background:#087aff!important;color:white!important}
+#action-center .cc-symbol svg{width:22px;height:22px}
+#settings-nav-list .set-nav-btn{gap:8px!important}
+#settings-nav-list .tahoe-nav-icon,#settings-nav-list .tahoe-side-icon{display:inline-flex;flex:0 0 19px;width:19px;height:19px}
+#settings-nav-list .tahoe-nav-icon svg,#settings-nav-list .tahoe-side-icon svg{width:100%;height:100%}
