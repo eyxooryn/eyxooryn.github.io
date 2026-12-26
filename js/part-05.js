@@ -484,7 +484,6 @@
             syslog: { name: 'System Log', icon: '📜', core: true, cat: 'system' },
             help: { name: 'Help & Guide', icon: '❓', core: true, cat: 'system' },
             recyclebin: { name: 'Recycle Bin', icon: '🗑️', core: true, cat: 'system' },
-            about: { name: 'About', icon: 'ℹ️', core: true, cat: 'system' }
         };
 
         let iconSortMode = 'default';
@@ -1140,7 +1139,7 @@
             if (a === 'sticky') createSticky('New note...');
             if (a === 'personalize') { openApp('settings'); switchTab('personalization'); }
             if (a === 'terminal') openApp('terminal');
-            if (a === 'about') openApp('about');
+            if (a === 'about') { openApp('settings'); switchTab('system'); document.getElementById('ae-about-open').click(); }
         }
 
         let stickies = [];
