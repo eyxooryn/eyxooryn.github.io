@@ -465,7 +465,7 @@
         /* ---------- APP REGISTRY, STORE & VIRTUAL DESKTOPS ---------- */
         const apps = {
             calculator: { name: 'Calculator', icon: '🧮', core: true, cat: 'utility' },
-            explorer: { name: 'File Explorer', icon: '📁', core: true, cat: 'system' },
+            explorer: { name: 'Finder', icon: '📁', core: true, cat: 'system' },
             photos: { name: 'Photos', icon: '🖼️', core: true, cat: 'media' },
             media: { name: 'Media Player', icon: '🎵', core: true, cat: 'media' },
             terminal: { name: 'Terminal', icon: '💻', core: true, cat: 'system' },

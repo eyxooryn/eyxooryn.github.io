@@ -121,6 +121,8 @@ function aetherIcon(e){
   if(warm&&l<.85)c=mix(t.mid,t.light,Math.min(1,l+.15));
   return attr+'="'+c+'"';
  });}
- const groups=Object.entries(themes).map(([name,t])=>'<g class="ae-badge-'+name+'" style="display:none"><rect x=".5" y=".5" width="23" height="23" rx="5" fill="'+t.dark+'" opacity=".22"/>'+recolor(t)+t.decor+'</g>').join('');
- return base.slice(0,base.indexOf('>')+1)+groups+'</svg>';
+ // Keep app-specific colors instead of tinting every icon the same color.
+ // A subtle rounded tile gives the dock and launcher a consistent silhouette.
+ const tile='<rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="#dce7f4" opacity=".22"/>';
+ return base.slice(0,base.indexOf('>')+1)+tile+inner+'</svg>';
 }
