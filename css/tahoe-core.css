@@ -1,0 +1,26 @@
+/* Tahoe: shell surfaces, utility panels and recovery environment */
+:root{--win-bg:#f5f5f7;--win-bar:#e9e9ed;--glass-bg:#e9eaf0;--glass-border:#ffffffaa;--text-main:#24242a;--text-sub:#60616a}
+#mac-menubar{background:#242733b8!important;color:#fff!important;height:30px!important;box-shadow:none!important}
+#mac-menubar button{color:inherit!important}#mac-menubar .mac-brand{font-size:0!important;width:24px;height:24px;background:center/19px no-repeat!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='white' d='M16 2 2 29h6l8-17 8 17h6zM11 22h10l-3-5h-4z'/%3E%3C/svg%3E")!important}
+#taskbar{border-radius:20px!important;height:64px!important;background:#dce3edeb!important;border:1px solid #ffffffa0!important;padding:5px 9px!important;gap:4px!important}
+#taskbar .aether-app-icon{width:38px!important;height:38px!important}#taskbar .ui-btn{position:relative!important}#taskbar .ui-btn:hover{background:#ffffff60!important}
+.tahoe-side-icon{display:inline-flex;vertical-align:middle;margin-right:7px}.tahoe-side-icon .aether-app-icon{width:20px;height:20px}
+#win-settings aside,#win-explorer aside{background:#e4e6ed!important;border-color:#c9cbd3!important}
+#win-settings .set-nav-btn,#win-explorer aside button{border:0!important;background:transparent!important;color:#30333d!important;border-radius:7px!important}
+#win-settings .set-nav-btn:hover,#win-explorer aside button:hover{background:#cbd8e9!important}
+#win-settings .win-header,#win-explorer .win-header{background:#e8e9ee!important}
+#win-settings .win-header>span,#win-explorer .win-header>span{color:#34343c!important}
+#win-explorer .win-header,#win-settings .win-header{border-bottom:0!important}
+#start-menu{border-radius:22px!important;background:#e9eaf0!important;box-shadow:0 12px 40px #0004!important}
+#action-center,#notif-center,#clipboard-panel{border-radius:22px!important;background:#e8eaf0!important;color:#252630!important;box-shadow:0 12px 36px #0004!important}
+#action-center .ui-btn,#action-center .accent-btn{border-radius:18px!important}
+#boot-screen{background:#101114!important;color:white!important}
+#boot-screen h1{font-size:16px!important;font-weight:500!important;letter-spacing:.02em!important}
+#boot-screen .aether-spinner{width:140px!important;height:4px!important;border-radius:6px!important}
+#bios-screen{background:#202126!important;color:#f5f5f7!important}
+#bios-screen>div{background:#303139!important;border:1px solid #ffffff30!important;border-radius:18px!important}
+#ae-emergency{background:#202126!important;color:#f5f5f7!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important}
+#ae-emergency h1{font-weight:500!important}#ae-emergency #ae-rescue-progress{background:#51525b!important}#ae-emergency #ae-rescue-bar{background:#f5f5f7!important}
+#lock-screen{background:var(--bg-base,#293b62)!important}#lock-time{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;font-weight:300!important;letter-spacing:-.06em!important}
+#lock-signin-view .accent-btn{border-radius:20px!important}
+@media(max-width:600px){#taskbar{height:54px!important;padding:4px 6px!important}#taskbar .aether-app-icon{width:28px!important;height:28px!important}#mac-menubar{height:26px!important}.tahoe-side-icon .aether-app-icon{width:16px;height:16px}}

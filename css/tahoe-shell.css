@@ -1,0 +1,35 @@
+/* AetherOS desktop shell, macOS Tahoe-inspired. */
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--accent:#087cf0;--glass-bg:rgba(235,239,248,.94);--glass-border:rgba(255,255,255,.65);--win-bg:#f5f5f7;--win-bar:#ededf0;--text-main:#24242a;--text-sub:#565660}
+[data-theme=midnight],[data-theme=christmas]{--glass-bg:#303039;--win-bg:#25252c;--win-bar:#303038;--text-main:#f4f4f7;--text-sub:#c4c5ce}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important}
+.glass,.os-window{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#boot-screen{background:#08080b!important;color:white!important}
+#boot-screen h1{font-size:18px;letter-spacing:.02em;font-weight:500}
+#boot-screen .aether-spinner{width:150px;height:4px;border:0;border-radius:8px;background:linear-gradient(90deg,#fff 45%,#555 45%);animation:none}
+#lock-screen{background:var(--bg-base)!important;color:white!important}
+#lock-time{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;font-weight:300!important;letter-spacing:-.06em}
+#lock-date{font-weight:500}
+.os-window{border-radius:14px!important;border:1px solid var(--glass-border)!important;box-shadow:0 12px 36px #0005!important;background:var(--win-bg)!important;color:var(--text-main)!important;overflow:hidden}
+.win-header{background:var(--win-bar)!important;min-height:42px;justify-content:flex-start!important;gap:12px!important;border-bottom:1px solid #8883!important}
+.win-controls{order:-1!important;gap:7px!important}
+.win-ctrl-btn{width:13px!important;height:13px!important;border:0!important;border-radius:50%!important;font-size:0!important;color:transparent!important;padding:0!important}
+.win-ctrl-btn.close-btn{background:#ff6058!important;order:-3}.win-ctrl-btn[data-act=min]{background:#febc2e!important;order:-2}.win-ctrl-btn[data-act=max]{background:#28c840!important;order:-1}
+.win-header>span{font-weight:600!important}
+#taskbar{border-radius:22px!important;height:62px!important;bottom:8px!important;padding:5px 9px!important;background:var(--glass-bg)!important;border:1px solid var(--glass-border);box-shadow:0 4px 18px #0003;gap:5px!important}
+#taskbar .ui-btn{background:transparent;border:0;border-radius:12px!important}
+#taskbar .aether-app-icon,#start-grid .aether-app-icon,.desktop-icon .aether-app-icon{filter:drop-shadow(0 2px 2px #0003)}
+#mini-status-badge{top:0!important;right:0!important;border-radius:0 0 0 12px!important;background:var(--glass-bg)!important}
+.flyout-panel{bottom:80px!important;border-radius:20px!important;background:var(--glass-bg)!important;border:1px solid var(--glass-border);box-shadow:0 10px 28px #0003;transition:opacity .15s ease,visibility .15s ease,transform .15s ease!important}
+#action-center .ui-btn,#action-center .accent-btn{border-radius:18px!important;min-height:46px;text-align:left;padding:10px 14px!important}
+#action-center .accent-btn{background:#087cf0!important}
+#action-center input[type=range],.os-window input[type=range]{accent-color:#087cf0;touch-action:pan-y}
+#win-settings #settings-nav-list{gap:4px!important}
+#settings-nav-list button{border-radius:9px!important}
+#win-explorer .ui-btn,.os-window .ui-btn,.accent-btn{border-radius:9px!important}
+#exp-breadcrumbs,#exp-search,#settings-search{border-radius:9px!important}
+#bios-screen{background:#17171b!important;color:#e8e8ef!important}
+#bios-screen button,#bios-screen select{border-radius:10px!important}
+@media(max-width:600px){#taskbar{height:54px!important;max-width:calc(100vw - 8px)!important;gap:2px!important}.flyout-panel{bottom:68px!important}.win-header{min-height:40px}}
+#boot-screen .aether-spinner{background:#555;overflow:hidden;position:relative}
+#boot-screen .aether-spinner::after{content:"";position:absolute;inset:0;background:white;transform-origin:left;animation:aeBootProgress 8s linear forwards}
+@keyframes aeBootProgress{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
