@@ -1,35 +1,1183 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XyooS • Aurora</title><style>
-*{box-sizing:border-box}body{margin:0;font:14px 'Segoe UI',Arial,sans-serif;color:#182e42;overflow:hidden;background:#174d8d}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible{outline:2px solid #1598df}#desktop{position:fixed;inset:0 0 48px;background:radial-gradient(ellipse at 75% 80%,#a4dbff 0%,transparent 37%),radial-gradient(ellipse at 18% 80%,#36b5b9 0%,transparent 42%),linear-gradient(145deg,#173d81,#237fc4 55%,#79bce4);overflow:hidden}#icons{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;max-height:100%;flex-wrap:wrap;position:absolute;inset:0;pointer-events:none}.shortcut{pointer-events:auto;width:78px;border:1px solid transparent;background:transparent;color:white;text-shadow:0 1px 3px #153557;text-align:center;padding:5px;border-radius:5px}.shortcut:hover{background:#ffffff30;border-color:#ffffff70}.ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:linear-gradient(#fff,#a8d6fa 52%,#4088cb 53%,#d0ecff);border:1px solid #467eac;box-shadow:inset 0 1px 2px white,0 1px 3px #2348;font-size:20px;color:#174e81;flex:none}.shortcut .ico{width:42px;height:42px;font-size:25px;margin-bottom:3px}.win{position:absolute;display:flex;flex-direction:column;min-width:220px;max-width:100%;max-height:100%;background:#e7f2fa;border:1px solid #37658c;border-radius:9px 9px 5px 5px;box-shadow:0 5px 18px #08284780,inset 0 0 0 2px #c9eaff;overflow:hidden;padding:5px}.title{height:34px;display:flex;align-items:center;gap:7px;padding:0 4px 4px;touch-action:none;user-select:none;background:linear-gradient(#d5f0ff,#76b6e5);border-radius:5px 5px 0 0}.title .ico{width:21px;height:21px;font-size:13px}.title strong{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.controls{display:flex;align-items:center}.controls button{width:31px;height:23px;border:1px solid #5586a8;background:linear-gradient(#f6fcff,#94c6e9);font-weight:bold}.controls .close{background:linear-gradient(#ffdfd4,#df694c 55%,#b83320);color:white;border-color:#a33;border-radius:0 4px 4px 0}.body{flex:1;overflow:auto;background:#fff;border:1px solid #6b9abb;min-height:0;padding:12px}.win.active .title{background:linear-gradient(#e3f6ff,#8dc5ed)}.win.max{inset:0!important;width:100%!important;height:100%!important;border-radius:0}.win[hidden],#start[hidden],#traypanel[hidden]{display:none!important}#bar{position:fixed;bottom:0;left:0;right:0;height:48px;background:linear-gradient(#8ec5e9 0%,#386e9b 12%,#164a79 50%,#10365d 52%,#3979aa 100%);border-top:1px solid #c4e5fa;display:flex;align-items:center;gap:5px;padding:3px 6px;z-index:10000;color:white}#orb{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 20%,#e1faff,#4fb8f5 38%,#0862b3 68%,#063b74);border:1px solid #d5f3ff;color:white;font-weight:800;font-size:24px;box-shadow:0 1px 4px #123;text-shadow:0 1px 2px #034}#tabs{display:flex;flex:1;min-width:0;gap:4px;overflow:auto;scrollbar-width:none}.tab{display:flex;align-items:center;gap:5px;color:white;background:linear-gradient(#82b8dd,#316a9b);border:1px solid #96c8e8;border-radius:5px;padding:4px 8px;min-width:36px;max-width:155px;height:36px;white-space:nowrap}.tab .ico{width:23px;height:23px;font-size:14px}.tab.sel{background:linear-gradient(#b6dff8,#538eb9)}#clock{border:0;background:transparent;color:white;white-space:nowrap;font-size:12px;text-align:center}#start,#traypanel{position:fixed;bottom:48px;z-index:10001;border:1px solid #49769b;border-radius:9px 9px 0 0;background:linear-gradient(135deg,#d6edff,#8abce1);box-shadow:0 3px 15px #15365488;padding:9px}#start{left:4px;width:min(350px,96vw);max-height:75vh;overflow:auto}#traypanel{right:4px}#start h3{margin:4px 6px 8px}#start button,.item,.action{border:1px solid #a0bed5;border-radius:4px;background:linear-gradient(#fff,#d9ebf7);padding:7px;display:flex;align-items:center;gap:8px;text-align:left}#start button{width:100%;margin:3px 0}#start input{width:100%;padding:7px;border:1px solid #729bb9;border-radius:4px}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.item{margin:5px 0;width:100%}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.gallery img{width:100%;height:90px;object-fit:contain;background:#e7f1fa}.body img,.body video{max-width:100%}.body textarea{width:100%;height:85%;min-height:130px;resize:none}.muted{color:#567086;font-size:12px}#boot{position:fixed;inset:0;background:radial-gradient(ellipse,#17497a,#071a35);z-index:20000;display:grid;place-items:center;color:white;text-align:center}#boot[hidden]{display:none}#boot b{font-size:48px} @media(max-width:600px){.tab span.name{display:none}.win{min-width:0}.body{padding:8px}.controls button{width:27px}.title{height:31px}}
-</style></head><body><div id="desktop"><div id="icons"></div></div><div id="start" hidden><h3>✦ XyooS</h3><input id="search" placeholder="Search programs…"><div id="programs"></div></div><div id="traypanel" hidden><b>System tray</b><p id="fulltime"></p><button class="action" id="settingsTray">Settings</button></div><footer id="bar"><button id="orb" aria-label="Start menu">X</button><div id="tabs"></div><button id="clock"></button></footer><div id="boot" hidden><div><b>✕</b><h2>XyooS 1.0 Aurora</h2><button class="action" id="enter">Enter desktop</button></div></div>
-<script>
-const $=s=>document.querySelector(s), desktop=$('#desktop');
-const art=['art-1.png','art-2.png','art-3.png','art-4.png','eyxoo-banner.png','eyxoo-gray.png','eyxoo-profile.png'].map(x=>'assets/arts/'+x);
-const music=['angel-bite','looks-can-kill','rude','style'].map(x=>({name:x.replaceAll('-',' '),url:'assets/'+x+'.mp3'}));
-const videos=['1000481192.mp4','bts-1.mp4','bts-2.mp4','secret-bts-3.mp4','secret-bts-4.mp4'].map(x=>({name:x,url:'assets/'+x}));
-const apps={explorer:['File Explorer','▰'],photos:['Photos','▧'],music:['Music Player','♫'],video:['Videos','▶'],settings:['Settings','⚙'],notes:['Notepad','▤'],calc:['Calculator','▦'],about:['About XyooS','ⓘ']};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon=id=>`<span class="ico">${apps[id][1]}</span>`;
-let wins={},z=10,active='',count=0,player=null;
-function menu(show){$('#start').hidden=!show;$('#traypanel').hidden=true;if(show){$('#search').value='';renderMenu();}}
-function renderMenu(){let q=$('#search').value.toLowerCase();$('#programs').innerHTML=Object.keys(apps).filter(id=>apps[id][0].toLowerCase().includes(q)).map(id=>`<button data-open="${id}">${icon(id)}${apps[id][0]}</button>`).join('');}
-$('#search').oninput=renderMenu;$('#orb').onclick=()=>menu($('#start').hidden);
-function focus(id){if(!wins[id])return;active=id;wins[id].el.style.zIndex=++z;Object.values(wins).forEach(w=>w.el.classList.remove('active'));wins[id].el.classList.add('active');tabs();}
-function tabs(){$('#tabs').innerHTML=Object.keys(wins).map(id=>`<button class="tab ${active===id&&!wins[id].el.hidden?'sel':''}" data-tab="${id}" title="${apps[id][0]}">${icon(id)}<span class="name">${apps[id][0]}</span></button>`).join('');}
-function open(id){menu(false);if(wins[id]){wins[id].el.hidden=false;focus(id);return;}let el=document.createElement('section');el.className='win';let width=Math.min(600,desktop.clientWidth-8),height=Math.min(390,desktop.clientHeight-8);el.style.cssText=`width:${width}px;height:${height}px;left:${Math.min(16+(count%5)*20,Math.max(0,desktop.clientWidth-width))}px;top:${Math.min(12+(count++%5)*20,Math.max(0,desktop.clientHeight-height))}px`;el.innerHTML=`<header class="title">${icon(id)}<strong>${apps[id][0]}</strong><div class="controls"><button data-act="min" aria-label="Minimize">−</button><button data-act="max" aria-label="Maximize">□</button><button class="close" data-act="close" aria-label="Close">×</button></div></header><div class="body"></div>`;desktop.append(el);wins[id]={el};el.onpointerdown=()=>focus(id);el.querySelector('.controls').onclick=e=>{let a=e.target.dataset.act;if(a==='min'){el.hidden=true;active='';tabs()}if(a==='max')el.classList.toggle('max');if(a==='close'){if(id==='music'&&player){player.pause();player=null}el.remove();delete wins[id];active='';tabs()}};let head=el.querySelector('.title');head.ondblclick=e=>{if(!e.target.closest('button'))el.classList.toggle('max')};head.onpointerdown=e=>{if(e.target.closest('button')||el.classList.contains('max'))return;let x=e.clientX,y=e.clientY,l=el.offsetLeft,t=el.offsetTop,dx=0,dy=0,frame=0;head.setPointerCapture(e.pointerId);const move=v=>{dx=Math.max(-l,Math.min(desktop.clientWidth-60-l,v.clientX-x));dy=Math.max(-t,Math.min(desktop.clientHeight-32-t,v.clientY-y));if(!frame)frame=requestAnimationFrame(()=>{el.style.transform=`translate(${dx}px,${dy}px)`;frame=0})};const end=()=>{if(frame)cancelAnimationFrame(frame);el.style.left=l+dx+'px';el.style.top=t+dy+'px';el.style.transform='';head.onpointermove=null;head.onpointerup=null;head.onpointercancel=null};head.onpointermove=move;head.onpointerup=end;head.onpointercancel=end;};render(id);focus(id);}
-function render(id){let b=wins[id].el.querySelector('.body');if(id==='explorer'){b.innerHTML='<div class="toolbar"><button class="action" data-folder="home">Home</button><button class="action" data-folder="music">Music</button><button class="action" data-folder="photos">Pictures</button><button class="action" data-folder="video">Videos</button></div><div id="files"></div>';folder('home');}if(id==='photos'){b.innerHTML='<div class="gallery">'+art.map((u,i)=>`<button class="item" data-art="${i}"><img src="${u}" alt="Artwork ${i+1}"></button>`).join('')+'</div>';}
-if(id==='music'){b.innerHTML='<h3>Music library</h3><audio controls style="width:100%"></audio>'+music.map((m,i)=>`<button class="item" data-song="${i}">♫ ${esc(m.name)}</button>`).join('');player=b.querySelector('audio');player.src=music[0].url;}
-if(id==='video')b.innerHTML='<h3>Video library</h3><div id="vid"></div>'+videos.map((m,i)=>`<button class="item" data-video="${i}">▶ ${esc(m.name)}</button>`).join('');
-if(id==='settings')b.innerHTML='<h3>Personalization</h3><p>Desktop background</p><div class="toolbar"><button class="action" data-theme="blue">Aurora</button><button class="action" data-theme="dark">Night</button><button class="action" data-theme="green">Meadow</button></div><button class="item" data-open="about">About XyooS</button>';
-if(id==='about')b.innerHTML='<h2>XyooS 1.0</h2><p>Aurora · Retro desktop preview</p><p class="muted">A browser-based desktop interface.</p>';
-if(id==='notes'){b.innerHTML='<div class="toolbar"><button class="action" id="saveNote">Save</button></div><textarea placeholder="Write a note…"></textarea>';let n=b.querySelector('textarea');try{n.value=localStorage.getItem('xyoo-note')||''}catch{};b.querySelector('button').onclick=()=>{try{localStorage.setItem('xyoo-note',n.value)}catch{}};}
-if(id==='calc'){b.innerHTML='<input id="calcval" readonly value="0" style="width:100%;padding:8px"><div class="gallery" style="grid-template-columns:repeat(4,1fr)">'+['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'].map(k=>`<button class="action" data-key="${k}">${k}</button>`).join('')+'</div>';}
-}
-function folder(f){let b=wins.explorer.el.querySelector('#files');if(f==='home'){b.innerHTML=Object.keys(apps).filter(x=>x!=='explorer').map(x=>`<button class="item" data-open="${x}">${icon(x)}${apps[x][0]}</button>`).join('');return;}let arr=f==='music'?music:f==='photos'?art.map((url,i)=>({name:'Artwork '+(i+1),url})):videos;b.innerHTML=arr.map((m,i)=>`<button class="item" data-${f==='music'?'song':f==='photos'?'art':'video'}="${i}">${esc(m.name)}</button>`).join('');}
-function artOpen(i){open('photos');let b=wins.photos.el.querySelector('.body');b.innerHTML=`<button class="action" data-back="photos">← Gallery</button><img src="${art[i]}" alt="Artwork" style="display:block;margin:auto;max-height:85%;object-fit:contain">`;}
-function videoOpen(i){open('video');let b=wins.video.el.querySelector('.body');b.innerHTML=`<button class="action" data-back="video">← Library</button><video controls autoplay playsinline src="${videos[i].url}"></video>`;}
-function song(i){open('music');player.src=music[i].url;player.play().catch(()=>{});}
-let expr='';document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return;let d=t.dataset;if(d.open)open(d.open);if(d.tab){let w=wins[d.tab];if(active===d.tab&&!w.el.hidden){w.el.hidden=true;active='';tabs()}else{w.el.hidden=false;focus(d.tab)}}if(d.folder)folder(d.folder);if(d.art!==undefined)artOpen(+d.art);if(d.video!==undefined)videoOpen(+d.video);if(d.song!==undefined)song(+d.song);if(d.back)render(d.back);if(d.theme){let colors={blue:'',dark:'radial-gradient(ellipse at 65% 75%,#244b8c,#07152e)',green:'radial-gradient(ellipse at 70% 80%,#b8e4b3,#287a6d 50%,#184d64)'};desktop.style.background=colors[d.theme];try{localStorage.setItem('xyoo-theme',d.theme)}catch{}}if(d.key){let out=$('#calcval');if(d.key==='C')expr='';else if(d.key==='='){try{let tokens=expr.match(/\d*\.?\d+|[+*/-]/g)||[];if(tokens.join('')!==expr)throw 0;let n=Number(tokens[0]);for(let j=1;j<tokens.length;j+=2){let v=Number(tokens[j+1]);n=tokens[j]==='+'?n+v:tokens[j]==='-'?n-v:tokens[j]==='*'?n*v:n/v;}expr=String(n)}catch{expr=''}}else expr+=d.key;out.value=expr||'0';}});
-$('#icons').innerHTML=['explorer','photos','music','video','settings','notes'].map(id=>`<button class="shortcut" data-open="${id}">${icon(id)}<br>${apps[id][0]}</button>`).join('');
-$('#clock').onclick=()=>{$('#traypanel').hidden=!$('#traypanel').hidden;$('#start').hidden=true};$('#settingsTray').onclick=()=>{$('#traypanel').hidden=true;open('settings')};function tick(){let d=new Date();$('#clock').innerHTML=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'<br>'+d.toLocaleDateString('id-ID');$('#fulltime').textContent=d.toLocaleString('id-ID')}tick();setInterval(tick,1000);
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#orb,#traypanel,#clock')){$('#start').hidden=true;$('#traypanel').hidden=true}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);$('#traypanel').hidden=true}});try{let t=localStorage.getItem('xyoo-theme');if(t==='dark')desktop.style.background='radial-gradient(ellipse at 65% 75%,#244b8c,#07152e)';if(t==='green')desktop.style.background='radial-gradient(ellipse at 70% 80%,#b8e4b3,#287a6d 50%,#184d64)'}catch{}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="bloom">
+<head>
+<script src="js/part-01.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AetherOS 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/part-01.css">
+<link rel="stylesheet" href="css/part-02.css"><link rel="stylesheet" href="css/part-03.css">
+<script src="js/part-02.js"></script>
+<link rel="stylesheet" href="css/part-04.css">
+<link rel="stylesheet" href="css/part-05.css" id="ae-immersive-cursor">
+<link rel="stylesheet" href="css/part-06.css">
+<link rel="stylesheet" href="css/part-07.css">
+</head>
+<body>
+    <div id="wallpaper-layer" class="wp-grid"></div>
+    <div id="live-wp-bars"></div>
+    <div id="brightness-overlay"></div>
+    <div id="nightlight-overlay"></div>
+
+    <!-- Minimal Boot Screen -->
+    <div id="boot-screen">
+        <div class="mb-5">
+            <svg width="92" height="92" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_26px_rgba(56,189,248,0.6)]">
+                <defs>
+                    <linearGradient id="aetherGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#38bdf8"/>
+                        <stop offset="0.55" stop-color="#6366f1"/>
+                        <stop offset="1" stop-color="#a855f7"/>
+                    </linearGradient>
+                </defs>
+                <path d="M50 8L14 88H30L50 41L70 88H86L50 8Z" fill="url(#aetherGrad)"/>
+                <path d="M35 64H65L59 52H41L35 64Z" fill="#e0f2fe" fill-opacity="0.92"/>
+            </svg>
+        </div>
+        <h1 class="text-2xl font-semibold tracking-wider mb-7 text-white">Aether<span class="text-sky-400">OS</span> 11</h1>
+        <div class="aether-spinner"></div>
+        <div id="ae-post" style="display:none;position:absolute;inset:0;z-index:2;background:#05080e;color:#dbeafe;padding:clamp(18px,5vw,64px);font:14px/1.7 monospace;overflow:auto;text-align:left;white-space:pre-wrap" role="status" aria-live="polite"></div>
+        <div class="mt-8 text-[11px] tracking-widest uppercase text-slate-400">Press F2 or Del for BIOS Setup</div>
+        <button id="skip-boot-btn" type="button" onclick="window.__finishBoot && window.__finishBoot()" class="mt-5 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-medium tracking-wide text-slate-200 backdrop-blur-md transition cursor-pointer">Skip Boot →</button>
+    </div>
+
+    <script src="js/part-03.js"></script>
+    <!-- Isolated Boot Timer & BIOS Trigger -->
+    <script src="js/part-04.js"></script>
+
+    <!-- BIOS / Developer Mode -->
+    <div id="bios-screen">
+        <div class="max-w-2xl w-full mx-auto border border-sky-500/40 rounded-xl p-5 bg-slate-950/90 space-y-4">
+            <div class="flex items-center justify-between border-b border-sky-500/30 pb-3">
+                <div>
+                    <div class="text-sky-400 font-bold text-lg">AetherOS UEFI / BIOS Setup</div>
+                    <div class="text-xs text-slate-400">Developer Utility v11.0.26</div>
+                </div>
+                <button type="button" onclick="exitBios()" class="px-3 py-1 rounded bg-sky-600 text-white text-xs font-semibold cursor-pointer">Save &amp; Boot</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                <label class="space-y-1">
+                    <div class="text-slate-300">Boot Delay (ms)</div>
+                    <select id="bios-speed" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-white">
+                        <option value="800">Fast (800ms)</option>
+                        <option value="8000" selected>Normal (8000ms)</option>
+                        <option value="12000">Diagnostic (12000ms)</option>
+                    </select>
+                </label>
+                <label class="space-y-1">
+                    <div class="text-slate-300">Default Theme</div>
+                    <select id="bios-theme" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-white">
+                        <option value="bloom">Bloom Blue</option>
+                        <option value="midnight">Midnight Dark</option>
+                        <option value="sunset">Sunset Glow</option>
+                        <option value="forest">Forest Mint</option>
+                    </select>
+                </label>
+            </div>
+            <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2 text-xs">
+                <button type="button" onclick="resetAllData()" class="px-3 py-1.5 rounded bg-rose-600/80 hover:bg-rose-600 text-white cursor-pointer">Factory Reset localStorage</button>
+                <button type="button" onclick="exitBios()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">Exit Without Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sleep Screen -->
+    <div id="sleep-screen" onclick="wakeFromSleep()">
+        <div class="text-4xl mb-3">🌙</div>
+        <div class="text-lg font-semibold">AetherOS is sleeping</div>
+        <div class="text-xs text-slate-400 mt-1">Click or press any key to wake</div>
+    </div>
+
+    <!-- Screensaver -->
+    <div id="screensaver" onclick="stopScreensaver()">
+        <canvas id="ss-canvas" class="w-full h-full"></canvas>
+        <div class="fixed bottom-6 text-xs tracking-widest uppercase text-sky-300/70 pointer-events-none">AetherOS Screensaver • Click or press any key to return</div>
+    </div>
+
+    <!-- Lock & Sign-In Screen (Multi-account + Guest Mode) -->
+    <div id="lock-screen" onclick="revealSignIn()">
+        <div id="lock-clock-view" class="flex flex-col items-center text-center px-6 cursor-pointer">
+            <div id="lock-time" class="text-6xl sm:text-8xl font-semibold font-mono-code drop-shadow-lg">00:00</div>
+            <div id="lock-date" class="text-base sm:text-xl opacity-90 mt-2 drop-shadow">Wednesday, December 23</div>
+            <div class="mt-9 text-xs tracking-widest uppercase opacity-75 animate-pulse">Click or press any key to unlock</div>
+        </div>
+        <div id="lock-signin-view" class="flex flex-col items-center gap-3.5 px-6 w-full max-w-sm" onclick="event.stopPropagation()">
+            <div id="lock-avatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-white text-3xl font-bold flex items-center justify-center shadow-2xl border-2 border-white/40 overflow-hidden">AU</div>
+            <div id="lock-username" class="text-2xl font-semibold drop-shadow">Aether User</div>
+            <div id="lock-user-pills" class="flex flex-wrap justify-center gap-1.5"></div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="signIn(false)" class="accent-btn px-8 py-2.5 text-sm shadow-lg">Sign In</button>
+                <button type="button" onclick="signIn(true)" class="px-4 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/25 cursor-pointer">Guest Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Right-Click Context Menu -->
+    <div id="context-menu" class="glass">
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('refresh')">🔄 Refresh</button>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('sortname')">🔤 Sort by: Name</button>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('sorttype')">🗂️ Sort by: Type</button>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('togglebadge')">📊 Toggle Status Badge</button>
+        <div class="h-px bg-current opacity-15 my-1"></div>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('newfolder')">📁 New Folder</button>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('sticky')">🗒️ New Sticky Note</button>
+        <div class="h-px bg-current opacity-15 my-1"></div>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('personalize')">🎨 Personalize</button>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('terminal')">💻 Open Terminal</button>
+        <button type="button" class="ui-btn !border-0 !bg-transparent hover:!bg-sky-500/20 text-left px-3 py-1.5 text-xs" onclick="ctxAction('about')">ℹ️ About AetherOS</button>
+    </div>
+
+    <!-- Snap Layout Menu -->
+    <div id="snap-menu" class="glass">
+        <button type="button" class="ui-btn px-2.5 py-1.5 text-[11px]" onclick="applySnap('left')">◧ Left Half</button>
+        <button type="button" class="ui-btn px-2.5 py-1.5 text-[11px]" onclick="applySnap('right')">◨ Right Half</button>
+        <button type="button" class="ui-btn px-2.5 py-1.5 text-[11px]" onclick="applySnap('full')">⬜ Full Screen</button>
+        <button type="button" class="ui-btn px-2.5 py-1.5 text-[11px]" onclick="applySnap('center')">▣ Center</button>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div id="cmd-palette" class="modal-backdrop" onclick="if(event.target===this)togglePalette(false)">
+        <div class="glass w-[92vw] max-w-md rounded-2xl p-3 space-y-2">
+            <input id="palette-input" type="search" placeholder="Search apps or calculate (e.g. 25*4)..." class="w-full px-3 py-2 rounded-xl bg-white/90 text-slate-900 text-sm outline-none border border-black/10" oninput="renderPalette()">
+            <div id="palette-results" class="max-h-60 overflow-y-auto space-y-1 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- Run Dialog (Win+R / Ctrl+R) -->
+    <div id="run-dialog" class="modal-backdrop" onclick="if(event.target===this)toggleRun(false)">
+        <form class="glass w-[92vw] max-w-sm rounded-2xl p-4 space-y-3 text-xs" onsubmit="execRun(event)">
+            <div class="font-bold text-sm">Run</div>
+            <div class="opacity-80">Type the name of an app (calc, cmd, notepad, explorer, code, store, settings, clock, color, game2048, worldclock, syslog, help).</div>
+            <input id="run-input" type="text" placeholder="cmd" class="w-full px-3 py-2 rounded-lg bg-white/90 text-slate-900 border border-black/15 outline-none">
+            <div class="flex justify-end gap-2">
+                <button type="button" class="ui-btn px-3 py-1.5" onclick="toggleRun(false)">Cancel</button>
+                <button type="submit" class="accent-btn px-3 py-1.5">OK</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Alt+Tab Switcher -->
+    <div id="alt-tab-modal" class="modal-backdrop" onclick="if(event.target===this)toggleAltTab(false)">
+        <div class="glass w-[92vw] max-w-lg rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-semibold opacity-75">Open Windows</div>
+            <div id="alt-tab-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+    </div>
+
+    <!-- MAIN DESKTOP -->
+    <main id="desktop" class="relative z-10 w-full h-screen p-3 pb-20">
+        <!-- Live Mini Status Badge -->
+        <div id="mini-status-badge" class="glass font-mono-code">
+            <span>⏱️ <span id="sb-uptime">00:00</span></span>
+            <span class="opacity-40">|</span>
+            <span>🪟 <span id="sb-wins">0</span></span>
+            <span class="opacity-40">|</span>
+            <span id="sb-fps">FPS: --</span>
+        </div>
+
+        <!-- Auto-Arrange Desktop Icons -->
+        <div id="desktop-icons"></div>
+
+        <!-- Sticky Notes Layer -->
+        <div id="sticky-layer"></div>
+
+        <!-- 1. File Explorer -->
+        <div id="win-explorer" class="os-window w-[95vw] sm:w-[700px]" style="top: 40px; left: 48px;" onmousedown="focusApp('explorer')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-explorer')">
+                <span class="text-sm font-semibold">Finder</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="explorer">−</button>
+                    <button type="button" class="win-ctrl-btn" data-act="max" data-app="explorer" oncontextmenu="openSnapMenu(event,'explorer')">□</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="explorer">×</button>
+                </div>
+            </div>
+            <div class="p-2 flex flex-wrap items-center gap-1.5 border-b border-black/10 text-xs">
+                <button type="button" class="ui-btn px-2 py-1" onclick="expUp()">↑ Up</button>
+                <div id="exp-breadcrumbs" class="flex-1 min-w-[120px] px-2 py-1 rounded-lg bg-white/75 text-slate-900 font-mono-code text-[11px] flex items-center gap-1 overflow-x-auto border border-black/10"></div>
+                <input id="exp-search" type="search" placeholder="Search files..." class="w-32 px-2 py-1 rounded-lg bg-white/85 text-slate-900 text-[11px] border border-black/10 outline-none" oninput="renderExplorer()">
+                <button type="button" class="ui-btn px-2 py-1 font-semibold" onclick="expNewFile()">+ File</button>
+                <button type="button" class="ui-btn px-2 py-1 font-semibold" onclick="expNewFolder()">+ Folder</button>
+                <button type="button" class="ui-btn px-2 py-1" onclick="expRenameSelected()">Rename</button>
+                <button type="button" class="ui-btn px-2 py-1 text-rose-600" onclick="expDeleteSelected()">Delete</button>
+                <label id="explorer-upload" class="ui-btn px-2 py-1 cursor-pointer">Upload<input type="file" class="hidden" multiple onchange="uploadLocalFile(event)"></label>
+            </div>
+            <div class="flex flex-col sm:flex-row h-[360px]">
+                <aside class="w-full sm:w-44 p-2 border-b sm:border-b-0 sm:border-r border-black/10 flex sm:flex-col gap-1 overflow-x-auto text-xs shrink-0">
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\')">💻 Local Disk (C:)</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Music')">Music</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\System32')">⚙️ System32</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Website')">🌐 Website</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Pictures\\Arts')">🖼️ Arts</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Pictures\\Screenshots')">📸 Screenshots</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Drivers')">🧩 Drivers</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Logs')">📜 Logs</button>
+                    <button type="button" class="ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="goPath('C:\\Registry')">🔑 Registry</button>
+                </aside>
+                <div class="flex-1 p-3 overflow-y-auto flex flex-col gap-2">
+                    <div id="exp-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                    <div id="exp-art-bar" class="hidden mt-auto pt-2 border-t border-black/10 flex flex-wrap gap-2 text-[11px]">
+                        
+                        <span class="opacity-70 self-center">Double-click any artwork to open in Photos Viewer.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Photos Viewer -->
+        <div id="win-photos" class="os-window w-[95vw] sm:w-[580px]" style="top: 48px; left: 74px;" onmousedown="focusApp('photos')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-photos')">
+                <span id="photos-title" class="text-sm font-semibold truncate">🖼️ Photos Viewer</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="photos">−</button>
+                    <button type="button" class="win-ctrl-btn" data-act="max" data-app="photos" oncontextmenu="openSnapMenu(event,'photos')">□</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="photos">×</button>
+                </div>
+            </div>
+            <div class="p-2 flex flex-wrap items-center justify-between gap-2 border-b border-black/10 text-xs">
+                <div class="flex items-center gap-1">
+                    <button type="button" class="ui-btn px-2.5 py-1" onclick="photoNav(-1)">◀ Prev</button>
+                    <span id="photo-count" class="px-2 font-mono-code">1 / 6</span>
+                    <button type="button" class="ui-btn px-2.5 py-1" onclick="photoNav(1)">Next ▶</button>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" class="ui-btn px-2 py-1" onclick="photoZoom(-0.2)">−</button>
+                    <span id="photo-zoom-lbl" class="w-11 text-center font-mono-code">100%</span>
+                    <button type="button" class="ui-btn px-2 py-1" onclick="photoZoom(0.2)">+</button>
+                    
+                </div>
+            </div>
+            <div class="bg-slate-950 flex-1 min-h-[290px] flex items-center justify-center overflow-hidden p-3">
+                <div id="photo-stage" class="transition-transform duration-150"></div>
+            </div>
+            <div id="photo-caption" class="px-3 py-1.5 text-[11px] opacity-80 border-t border-black/10 truncate">Artwork</div>
+        </div>
+
+        <!-- 3. Media Player (8 Synthesized Web Audio Tracks + Live Wallpaper Visualizer) -->
+        <div id="win-media" class="os-window w-[95vw] sm:w-[460px]" style="top: 60px; left: 90px;" onmousedown="focusApp('media')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-media')">
+                <span class="text-sm font-semibold">🎵 Music Player</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="media">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="media">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-3">
+                <div class="rounded-xl bg-slate-950 p-3 text-white space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-sky-400">Now Playing</div>
+                            <div id="mp-track-title" class="font-semibold text-sm">Midnight Lo-Fi</div>
+                        </div>
+                        <div class="text-xl">🎧</div>
+                    </div>
+                    <div id="mp-viz" class="h-14 flex items-end justify-between gap-1 px-1"></div>
+                    <div class="flex items-center justify-center gap-2 pt-1">
+                        <button type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer" onclick="mpPrev()">⏮</button>
+                        <button type="button" id="mp-play-btn" class="accent-btn px-5 py-1.5 text-xs" onclick="mpToggle()">▶ Play</button>
+                        <button type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer" onclick="mpStop()">⏹</button>
+                        <button type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer" onclick="mpNext()">⏭</button>
+                    </div>
+                </div>
+                <div id="mp-playlist" class="max-h-44 overflow-y-auto flex flex-col gap-1 pr-1"></div>
+            </div>
+        </div>
+
+        <!-- 4. Terminal -->
+        <div id="win-terminal" class="os-window w-[95vw] sm:w-[560px]" style="top: 66px; left: 66px;" onmousedown="focusApp('terminal')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-terminal')">
+                <span class="text-sm font-semibold">💻 Terminal</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="terminal">−</button>
+                    <button type="button" class="win-ctrl-btn" data-act="max" data-app="terminal" oncontextmenu="openSnapMenu(event,'terminal')">□</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="terminal">×</button>
+                </div>
+            </div>
+            <div class="bg-slate-950 text-sky-300 font-mono-code text-xs p-3 h-[300px] flex flex-col">
+                <div id="term-out" class="flex-1 overflow-y-auto space-y-1 selectable">
+                    <div class="text-slate-400">AetherOS 11 Terminal [Version 11.0.26]</div>
+                    <div class="text-slate-400">Type <span class="text-sky-400">help</span> to see available commands.</div>
+                </div>
+                <form class="flex items-center gap-1.5 pt-2 border-t border-white/10" onsubmit="handleTerm(event)">
+                    <span class="text-emerald-400 shrink-0">C:\&gt;</span>
+                    <input id="term-input" type="text" autocomplete="off" class="flex-1 bg-transparent text-white outline-none font-mono-code text-xs">
+                    <span class="term-cursor"></span>
+                </form>
+            </div>
+        </div>
+
+        <!-- 5. Settings (10 Categories + Custom Accent & Theme Builder + System Restore Snapshots) -->
+        <div id="win-settings" class="os-window w-[95vw] sm:w-[780px]" style="top: 32px; left: 42px;" onmousedown="focusApp('settings')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-settings')">
+                <span class="text-sm font-semibold">⚙️ Settings</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="settings">−</button>
+                    <button type="button" class="win-ctrl-btn" data-act="max" data-app="settings" oncontextmenu="openSnapMenu(event,'settings')">□</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="settings">×</button>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row h-[465px]">
+                <aside class="w-full sm:w-52 p-2.5 flex flex-col gap-1.5 border-b sm:border-b-0 sm:border-r border-black/10 shrink-0 text-xs">
+                    <div class="flex items-center gap-2.5 p-2 rounded-xl bg-black/5 mb-1">
+                        <div id="set-sidebar-avatar" class="w-9 h-9 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center overflow-hidden shrink-0">AU</div>
+                        <div class="min-w-0">
+                            <div id="set-sidebar-name" class="font-semibold truncate">Aether User</div>
+                            <div class="text-[10px] opacity-70 truncate">Local Administrator</div>
+                        </div>
+                    </div>
+                    <input id="settings-search" type="search" placeholder="Find a setting..." class="w-full px-2.5 py-1.5 rounded-lg bg-white/85 text-slate-900 border border-black/10 outline-none text-[11px] mb-1" oninput="filterSettingsSidebar()">
+                    <div id="settings-nav-list" class="flex sm:flex-col gap-1 overflow-x-auto sm:overflow-y-auto flex-1 pr-0.5">
+<button type="button" data-tab="language" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('language')">🌐 Language</button>
+<button type="button" data-tab="sounds" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('sounds')">🔊 Sounds</button>
+                        <button type="button" data-tab="system" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0 font-semibold !bg-sky-500/20" onclick="switchTab('system')">🖥️ System</button>
+                        <button type="button" data-tab="bluetooth" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('bluetooth')">🎧 Bluetooth &amp; devices</button>
+                        <button type="button" data-tab="network" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('network')">📶 Network &amp; internet</button>
+                        <button type="button" data-tab="personalization" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('personalization')">🎨 Personalization</button>
+                        <button type="button" data-tab="apps" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('apps')">📦 Apps</button>
+                        <button type="button" data-tab="accounts" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('accounts')">👤 Accounts</button>
+                        <button type="button" data-tab="time" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('time')">🕒 Time</button>
+                        <button type="button" data-tab="accessibility" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('accessibility')">♿ Accessibility</button>
+                        <button type="button" data-tab="privacy" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('privacy')">🛡️ Privacy &amp; security</button>
+                        <button type="button" data-tab="update" class="set-nav-btn ui-btn text-left px-2.5 py-1.5 shrink-0" onclick="switchTab('update')">🔄 AetherOS Update</button>
+                    </div>
+                </aside>
+                <div class="flex-1 p-4 overflow-y-auto text-xs space-y-3">
+                    <div id="tab-language" class="set-tab hidden space-y-3"><h3 class="text-base font-bold">Language</h3><div class="p-3 rounded-xl bg-black/5 space-y-2"><label for="aether-language">Display language</label><select id="aether-language" class="ui-btn p-2 w-full"><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option></select><p>Changes system settings labels. Personal content stays in its original language.</p></div></div>
+<div id="tab-sounds" class="set-tab hidden space-y-3"><h3 class="text-base font-bold">Sounds</h3><div class="p-3 rounded-xl bg-black/5 space-y-2"><label>Sound effects <input id="aether-sfx" type="checkbox"></label><label>Startup Chime <input id="aether-startup" type="checkbox"></label><label>Master Volume <input id="aether-volume" type="range" min="0" max="100"></label></div><div id="aether-sound-list" class="space-y-2"></div></div>
+<!-- 1. System + Restore Snapshots -->
+                    <div id="tab-system" class="set-tab space-y-3">
+                        <div class="flex items-center justify-between"><h3 class="text-base font-bold">System</h3><span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 font-semibold text-[10px]">AetherOS 11 Pro</span></div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2.5">
+                            <div class="font-semibold text-[13px]">Display</div>
+                            <div class="flex justify-between"><span>Brightness</span><span id="set-br-lbl" class="font-mono-code">100%</span></div>
+                            <input id="set-br-slider" type="range" min="40" max="100" value="100" class="w-full" oninput="setBrightness(this.value)">
+                            <label class="flex items-center justify-between pt-1"><span>Night Light (Warm Tint)</span><input id="chk-night-sys" type="checkbox" onchange="setNightLight(this.checked)"></label>
+                            <div class="flex justify-between"><span>Night Light Warmth</span><span id="set-warm-lbl" class="font-mono-code">20%</span></div>
+                            <input id="set-warm-slider" type="range" min="5" max="55" value="20" class="w-full" oninput="setNightWarmth(this.value)">
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2" id="ae-optional-features">
+                            <div class="font-semibold">Optional features</div>
+                            <p class="opacity-75">Manage optional AetherOS components.</p>
+                            <div id="ae-feature-list" class="space-y-2"></div>
+                        </div>
+                        <button type="button" class="ui-btn p-3 w-full text-left" id="ae-about-open">About AetherOS · Device information ›</button>
+                        <div id="ae-system-about" class="p-3 rounded-xl bg-black/5 space-y-2 hidden">
+                            <div class="font-bold text-base">About AetherOS</div><div id="ae-about-info" class="space-y-1"></div>
+                            <button type="button" class="ui-btn p-2" id="ae-about-back">Back to System</button>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <div class="font-semibold text-[13px]">Sound</div>
+                            <div class="flex justify-between"><span>Master Volume</span><span id="set-vol-lbl" class="font-mono-code">70%</span></div>
+                            <input id="set-vol-slider" type="range" min="0" max="100" value="70" class="w-full" oninput="setVolume(this.value)">
+                            <label class="flex items-center justify-between"><span>Startup Chime</span><input id="chk-startup" type="checkbox" checked></label>
+                            <label class="flex items-center justify-between"><span>System Sound Effects (SFX)</span><input id="chk-sfx" type="checkbox" checked></label>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <div class="flex items-center justify-between"><span class="font-semibold text-[13px]">System Restore Snapshots</span><button type="button" class="accent-btn px-2.5 py-1 text-[11px]" onclick="createRestorePoint()">+ Create Snapshot</button></div>
+                            <div id="restore-list" class="space-y-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Bluetooth & devices -->
+                    <div id="tab-bluetooth" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Bluetooth &amp; devices</h3>
+                        <div class="p-3 rounded-xl bg-black/5 flex items-center justify-between">
+                            <div><div class="font-semibold">Bluetooth</div><div id="bt-status" class="text-[11px] opacity-75">Discoverable as "AetherOS-PC"</div></div>
+                            <input id="chk-bt" type="checkbox" checked onchange="toggleBluetooth(this.checked)">
+                        </div>
+                        <div class="space-y-2" id="bt-devices-list"></div>
+                    </div>
+
+                    <!-- 3. Network & internet -->
+                    <div id="tab-network" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Network &amp; internet</h3>
+                        <div class="p-3 rounded-xl bg-black/5 flex items-center justify-between">
+                            <div><div class="font-semibold text-[13px]">AetherNet-5G</div><div id="net-status" class="font-semibold text-emerald-600 text-[11px]">Connected • Secured</div></div>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 font-semibold text-[10px]">Online</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <label class="flex items-center justify-between"><span>Wi-Fi</span><input id="chk-wifi" type="checkbox" checked onchange="syncNetwork()"></label>
+                            <label class="flex items-center justify-between"><span>Airplane Mode</span><input id="chk-airplane" type="checkbox" onchange="syncNetwork()"></label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Personalization + Custom Accent & Theme Builder -->
+                    <div id="tab-personalization" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Personalization &amp; Theme Builder</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('bloom')"><span class="w-4 h-4 rounded-full bg-sky-500"></span>Bloom Blue</button>
+                            <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('midnight')"><span class="w-4 h-4 rounded-full bg-indigo-900"></span>Midnight Dark</button>
+                            <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('sunset')"><span class="w-4 h-4 rounded-full bg-pink-500"></span>Sunset Glow</button>
+                            <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('forest')"><span class="w-4 h-4 rounded-full bg-emerald-600"></span>Forest Mint</button>
+                            <button type="button" class="ui-btn p-2.5 font-semibold flex items-center gap-2" onclick="setTheme('christmas')"><span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#b91c1c 50%,#15803d 50%)"></span>Christmas Night</button>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <div class="font-semibold text-[13px]">Custom Accent &amp; Blur Builder</div>
+                            <div class="flex items-center justify-between">
+                                <span>Custom Accent Color</span>
+                                <input id="builder-accent" type="color" value="#0284c7" class="w-8 h-7 rounded cursor-pointer border-0" oninput="setCustomAccent(this.value)">
+                            </div>
+                            <div class="flex justify-between"><span>Glass Blur Radius</span><span id="builder-blur-lbl" class="font-mono-code">18px</span></div>
+                            <input id="builder-blur" type="range" min="4" max="32" value="18" class="w-full" oninput="setCustomBlur(this.value)">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" class="ui-btn p-2" onclick="setWp('grid')">Grid</button>
+                            <button type="button" class="ui-btn p-2" onclick="setWp('dots')">Dots</button>
+                            <button type="button" class="ui-btn p-2" onclick="setWp('clean')">Clean</button>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <label class="flex items-center justify-between"><span>Live Audio Visualizer Wallpaper</span><input id="chk-live-wp" type="checkbox" checked></label>
+                            <label class="flex items-center justify-between"><span>Glass Transparency Effects</span><input type="checkbox" checked onchange="document.body.classList.toggle('no-glass', !this.checked)"></label>
+                            <label class="flex items-center justify-between"><span>Desktop Live Mini Status Badge</span><input id="chk-status-badge" type="checkbox" checked onchange="setStatusBadge(this.checked)"></label>
+                            <div class="flex items-center justify-between">
+                                <span>Taskbar Alignment</span>
+                                <div class="flex gap-1.5">
+                                    <button type="button" class="ui-btn px-2.5 py-1" onclick="setTaskbarAlign('center')">Center</button>
+                                    <button type="button" class="ui-btn px-2.5 py-1" onclick="setTaskbarAlign('left')">Left</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Apps -->
+                    <div id="tab-apps" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Apps &amp; Default Apps</h3>
+                        <div id="set-apps-list" class="space-y-1.5"></div>
+                    </div>
+
+                    <!-- 6. Accounts -->
+                    <div id="tab-accounts" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Accounts</h3>
+                        <div class="p-3 rounded-xl bg-black/5 flex items-center gap-3">
+                            <div id="set-acc-avatar" class="w-12 h-12 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center overflow-hidden">AU</div>
+                            <div><div id="set-acc-name" class="font-semibold text-sm">Aether User</div><div class="opacity-70">Local Administrator</div></div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <div class="flex gap-2">
+                                <input id="acc-name-input" type="text" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white/85 text-slate-900 border border-black/15 outline-none">
+                                <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="saveUsername()">Save</button>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <button type="button" class="ui-btn px-2 py-1" onclick="setAvatarEmoji('😎')">😎</button>
+                                <button type="button" class="ui-btn px-2 py-1" onclick="setAvatarEmoji('🚀')">🚀</button>
+                                <button type="button" class="ui-btn px-2 py-1" onclick="setAvatarEmoji('🐱')">🐱</button>
+                                <button type="button" class="ui-btn px-2 py-1" onclick="setAvatarEmoji('🎮')">🎮</button>
+                                <label class="ui-btn px-2.5 py-1 cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)"></label>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <div class="flex gap-2">
+                                <input id="acc-new-input" type="text" placeholder="New user name" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white/85 text-slate-900 border border-black/15 outline-none">
+                                <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="addAccount()">+ Add</button>
+                            </div>
+                            <div id="acc-list" class="space-y-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Time -->
+                    <div id="tab-time" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Time &amp; language</h3>
+                        <div class="p-3 rounded-xl bg-black/5 flex items-center justify-between">
+                            <div id="set-clock-preview" class="text-2xl font-mono-code font-bold">00:00</div>
+                            <div class="flex gap-1.5">
+                                <button type="button" class="ui-btn px-3 py-1.5" onclick="setClock24(true)">24-Hour</button>
+                                <button type="button" class="ui-btn px-3 py-1.5" onclick="setClock24(false)">12-Hour</button>
+                            </div>
+                        </div>
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-black/5"><span>Show seconds in taskbar clock</span><input id="chk-secs" type="checkbox" onchange="updateClock()"></label>
+                    </div>
+
+                    <!-- 8. Accessibility -->
+                    <div id="tab-accessibility" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Accessibility</h3>
+                        <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                            <label class="flex items-center justify-between"><span>High Contrast Mode</span><input type="checkbox" onchange="document.body.classList.toggle('high-contrast', this.checked)"></label>
+                            <label class="flex items-center justify-between"><span>Text Size</span>
+                                <select class="px-2 py-1 rounded bg-white/85 text-slate-900 border border-black/15" onchange="document.body.style.fontSize=this.value">
+                                    <option value="14px">Default (100%)</option>
+                                    <option value="16px">Medium (115%)</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 9. Privacy & security -->
+                    <div id="tab-privacy" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">Privacy &amp; security</h3>
+                        <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center gap-3">
+                            <span class="text-2xl">🛡️</span>
+                            <div><div class="font-bold text-emerald-700">Aether Defender — Protected</div><div class="text-[11px] opacity-80">Real-time protection is active.</div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="clearNotifs();showToast('Privacy','Notifications cleared.','🧹')">Clear Notifications</button>
+                            <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="clearClipboard();showToast('Privacy','Clipboard history cleared.','📋')">Clear Clipboard History</button>
+                        </div>
+                    </div>
+
+                    <!-- 10. AetherOS Update -->
+                    <div id="tab-update" class="set-tab hidden space-y-3">
+                        <h3 class="text-base font-bold">AetherOS Update</h3>
+                        <div class="p-3 rounded-xl bg-black/5 flex items-center justify-between gap-3">
+                            <div>
+                                <div id="upd-title" class="font-bold text-emerald-600 text-[13px]">You're up to date</div>
+                                <div class="opacity-75 text-[11px]">AetherOS 11 v2.8.0 • Build 26200-12</div>
+                            </div>
+                            <button type="button" id="upd-btn" class="accent-btn px-3 py-1.5 text-xs" onclick="checkUpdates()">Check for updates</button>
+                        </div>
+                        <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="openBios()">⚙️ Open BIOS / Developer Mode</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Recycle Bin -->
+        <div id="win-recyclebin" class="os-window w-[94vw] sm:w-[490px]" style="top: 76px; left: 86px;" onmousedown="focusApp('recyclebin')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-recyclebin')">
+                <span class="text-sm font-semibold">🗑️ Recycle Bin</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="recyclebin">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="recyclebin">×</button>
+                </div>
+            </div>
+            <div class="p-2 flex flex-wrap gap-1.5 border-b border-black/10 text-xs">
+                <button type="button" class="ui-btn px-2.5 py-1" onclick="rbRestoreSel()">Restore Selected</button>
+                <button type="button" class="ui-btn px-2.5 py-1" onclick="rbRestoreAll()">Restore All</button>
+                <button type="button" class="ui-btn px-2.5 py-1" onclick="rbDeleteSel()">Delete Permanently</button>
+                <button type="button" class="ui-btn px-2.5 py-1 text-rose-600 font-semibold" onclick="rbEmpty()">Empty Recycle Bin</button>
+            </div>
+            <div id="rb-list" class="p-3 h-56 overflow-y-auto space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- 7. Task Manager -->
+        <div id="win-taskmgr" class="os-window w-[94vw] sm:w-[470px]" style="top: 72px; left: 100px;" onmousedown="focusApp('taskmgr')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-taskmgr')">
+                <span class="text-sm font-semibold">📊 Task Manager</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="taskmgr">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="taskmgr">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="p-2.5 rounded-xl bg-black/5"><div class="opacity-70">CPU Cores</div><div id="tm-cores" class="text-base font-bold">—</div></div>
+                    <div class="p-2.5 rounded-xl bg-black/5"><div class="opacity-70">Device Memory</div><div id="tm-ram" class="text-base font-bold">—</div></div>
+                    <div class="p-2.5 rounded-xl bg-black/5"><div class="opacity-70">Battery</div><div id="tm-bat" class="text-base font-bold">Checking...</div></div>
+                    <div class="p-2.5 rounded-xl bg-black/5"><div class="opacity-70">JS Heap Used</div><div id="tm-heap" class="text-base font-bold">N/A</div></div>
+                </div>
+                <div class="font-semibold">Running Apps (<span id="tm-count">0</span>)</div>
+                <div id="tm-list" class="max-h-40 overflow-y-auto space-y-1.5"></div>
+            </div>
+        </div>
+
+        <!-- 8. Aether Store -->
+        <div id="win-store" class="os-window w-[94vw] sm:w-[500px]" style="top: 62px; left: 75px;" onmousedown="focusApp('store')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-store')">
+                <span class="text-sm font-semibold">🛍️ Aether Store</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="store">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="store">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-2 text-xs">
+                <div class="opacity-75">Install or uninstall mini-apps and plugins on your desktop.</div>
+                <div id="store-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+            </div>
+        </div>
+
+        <!-- 9. Aether Code -->
+        <div id="win-code" class="os-window w-[95vw] sm:w-[680px]" style="top: 50px; left: 60px;" onmousedown="focusApp('code')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-code')">
+                <span class="text-sm font-semibold">🧑‍💻 Aether Code</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="code">−</button>
+                    <button type="button" class="win-ctrl-btn" data-act="max" data-app="code" oncontextmenu="openSnapMenu(event,'code')">□</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="code">×</button>
+                </div>
+            </div>
+            <div class="p-2 flex items-center justify-between border-b border-black/10 text-xs">
+                <span class="font-mono-code opacity-75">sandbox.html</span>
+                <button type="button" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold cursor-pointer" onclick="runCodePreview()">▶ Run Preview</button>
+            </div>
+            <div class="grid sm:grid-cols-2 h-[320px]">
+                <textarea id="code-editor" class="w-full h-full p-3 bg-slate-950 text-sky-300 font-mono-code text-xs outline-none resize-none">&lt;style&gt;
+  body { font-family: sans-serif; display: grid; place-items: center; height: 90vh; background: #0f172a; color: #38bdf8; }
+&lt;/style&gt;
+&lt;h2&gt;Hello from Aether Code!&lt;/h2&gt;</textarea>
+                <iframe id="code-preview" class="w-full h-full bg-white border-l border-black/10" title="Aether Code Preview"></iframe>
+            </div>
+        </div>
+
+        <!-- 10. Snipping Tool (Real PNG Capture) -->
+        <div id="win-snip" class="os-window w-[94vw] sm:w-[480px]" style="top: 64px; left: 82px;" onmousedown="focusApp('snip')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-snip')">
+                <span class="text-sm font-semibold">✂️ Snipping Tool</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="snip">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="snip">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" class="accent-btn px-3.5 py-1.5" onclick="takeSnapshot()">📸 Capture Screenshot</button>
+                    <span id="snip-meta" class="font-mono-code text-[11px] opacity-75">Ready</span>
+                </div>
+                <div id="snip-preview" class="h-52 rounded-xl bg-slate-950 border border-white/10 flex items-center justify-center text-slate-400 p-2 overflow-hidden">
+                    Click "Capture Screenshot" to render a real PNG snapshot.
+                </div>
+                <div id="snip-actions" class="hidden flex flex-wrap gap-2">
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="openLastSnipInPhotos()">🖼️ Open in Photos</button>
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="saveLastSnip()">💾 Save to Screenshots</button>
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="downloadLastSnip()">⬇️ Download PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Calculator -->
+        <div id="win-calculator" class="os-window w-[280px]" style="top: 84px; left: 120px;" onmousedown="focusApp('calculator')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-calculator')">
+                <span class="text-sm font-semibold">🧮 Calculator</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="calculator">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="calculator">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-2">
+                <div class="rounded-xl bg-black/10 p-3 text-right">
+                    <div id="calc-expr" class="text-[11px] opacity-65 h-4 font-mono-code"></div>
+                    <div id="calc-disp" class="text-2xl font-bold font-mono-code truncate">0</div>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 text-sm font-semibold">
+                    <button type="button" class="ui-btn py-2.5 text-rose-600" onclick="calcClear()">C</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcBack()">⌫</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('%')">%</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('/')">÷</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('7')">7</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('8')">8</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('9')">9</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('*')">×</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('4')">4</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('5')">5</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('6')">6</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('-')">−</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('1')">1</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('2')">2</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('3')">3</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('+')">+</button>
+                    <button type="button" class="ui-btn py-2.5 col-span-2" onclick="calcIn('0')">0</button>
+                    <button type="button" class="ui-btn py-2.5" onclick="calcIn('.')">.</button>
+                    <button type="button" class="accent-btn py-2.5" onclick="calcEq()">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Paint -->
+        <div id="win-paint" class="os-window w-[94vw] sm:w-[460px]" style="top: 66px; left: 70px;" onmousedown="focusApp('paint')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-paint')">
+                <span class="text-sm font-semibold">🎨 Paint</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="paint">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="paint">×</button>
+                </div>
+            </div>
+            <div class="p-2 flex flex-wrap items-center gap-2 border-b border-black/10 text-xs">
+                <input id="paint-color" type="color" value="#0284c7" class="w-7 h-7 rounded cursor-pointer border-0">
+                <label class="flex items-center gap-1">Size <input id="paint-size" type="range" min="1" max="24" value="4" class="w-20"></label>
+                <button type="button" class="ui-btn px-2.5 py-1" onclick="paintErase=false;playClick()">Brush</button>
+                <button type="button" class="ui-btn px-2.5 py-1" onclick="paintErase=true;playClick()">Eraser</button>
+                <button type="button" class="ui-btn px-2.5 py-1" onclick="clearPaint()">Clear</button>
+            </div>
+            <div class="p-2 bg-white">
+                <canvas id="paint-canvas" width="420" height="250" class="w-full h-[250px] border border-slate-200 rounded cursor-crosshair touch-none"></canvas>
+            </div>
+        </div>
+
+        <!-- 13. Calendar -->
+        <div id="win-calendar" class="os-window w-[310px]" style="top: 72px; left: 100px;" onmousedown="focusApp('calendar')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-calendar')">
+                <span class="text-sm font-semibold">📅 Calendar</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="calendar">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="calendar">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-2 text-xs">
+                <div id="cal-header" class="font-semibold text-sm text-center"></div>
+                <div class="grid grid-cols-7 text-center font-semibold opacity-60"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+                <div id="cal-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+            </div>
+        </div>
+
+        <!-- 14. Minesweeper -->
+        <div id="win-minesweeper" class="os-window w-[320px]" style="top: 68px; left: 100px;" onmousedown="focusApp('minesweeper')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-minesweeper')">
+                <span class="text-sm font-semibold">💣 Minesweeper</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="minesweeper">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="minesweeper">×</button>
+                </div>
+            </div>
+            <div class="p-3 flex flex-col items-center gap-2">
+                <div class="w-full flex items-center justify-between px-2 py-1.5 rounded-lg bg-black/5 text-xs font-semibold">
+                    <span>💣 10</span>
+                    <button type="button" id="mine-face" class="ui-btn px-2.5 py-0.5 text-base" onclick="initMine()">🙂</button>
+                    <span id="mine-status">Ready</span>
+                </div>
+                <div id="mine-grid" class="grid grid-cols-8 gap-0.5"></div>
+            </div>
+        </div>
+
+        <!-- 15. Tic-Tac-Toe -->
+        <div id="win-tictactoe" class="os-window w-[300px]" style="top: 78px; left: 110px;" onmousedown="focusApp('tictactoe')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-tictactoe')">
+                <span class="text-sm font-semibold">❌ Tic-Tac-Toe</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="tictactoe">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="tictactoe">×</button>
+                </div>
+            </div>
+            <div class="p-4 flex flex-col items-center gap-3">
+                <div class="w-full flex justify-between text-xs font-semibold">
+                    <span>You (X): <span id="ttt-sx">0</span></span>
+                    <span id="ttt-status">Turn: X</span>
+                    <span>Bot (O): <span id="ttt-so">0</span></span>
+                </div>
+                <div id="ttt-grid" class="grid grid-cols-3 gap-1.5 w-52 h-52"></div>
+                <button type="button" class="ui-btn px-4 py-1.5 text-xs font-semibold" onclick="resetTTT()">Play Again</button>
+            </div>
+        </div>
+
+        <!-- 16. Notepad -->
+        <div id="win-notepad" class="os-window w-[94vw] sm:w-[440px]" style="top: 86px; left: 60px;" onmousedown="focusApp('notepad')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-notepad')">
+                <span id="notepad-title" class="text-sm font-semibold truncate">📝 Notepad</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="notepad">−</button>
+                    <button type="button" class="win-ctrl-btn" data-act="max" data-app="notepad" oncontextmenu="openSnapMenu(event,'notepad')">□</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="notepad">×</button>
+                </div>
+            </div>
+            <div class="p-2 flex flex-col gap-2">
+                <textarea id="notepad-text" class="w-full h-56 p-2.5 rounded-lg bg-white/85 text-slate-900 font-mono-code text-xs border border-black/10 outline-none resize-none">Welcome to AetherOS 11!
+Shortcuts:
+- Ctrl+K: Command Palette
+- Win+R (or Ctrl+R): Run Dialog
+- Alt+Tab: Window Switcher</textarea>
+                <div class="flex justify-end gap-2">
+                    <button type="button" class="ui-btn px-3 py-1 text-xs" onclick="document.getElementById('notepad-text').value='';playClick()">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17. About -->
+        <div id="win-about" class="os-window w-[92vw] sm:w-[400px]" style="top: 88px; left: 90px;" onmousedown="focusApp('about')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-about')">
+                <span class="text-sm font-semibold">ℹ️ About AetherOS 11</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="about">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="about">×</button>
+                </div>
+            </div>
+            <div class="p-4 text-xs space-y-3">
+                <div class="flex items-center gap-3">
+                    <svg width="44" height="44" viewBox="0 0 100 100" fill="none"><path d="M50 8L14 88H30L50 41L70 88H86L50 8Z" fill="#0284c7"/><path d="M35 64H65L59 52H41L35 64Z" fill="#bae6fd"/></svg>
+                    <div>
+                        <div class="text-base font-bold">AetherOS 11</div>
+                        <div class="opacity-70">Ultimate Edition • Build 26.12</div>
+                    </div>
+                </div>
+                <div class="space-y-3 leading-relaxed opacity-90">
+                    <p>AetherOS 11 is a web-based desktop environment that brings the experience of using a personal computer into a web browser. It combines a familiar window-based interface with built-in applications, multimedia tools, and a customizable system designed for everyday exploration.</p>
+                    <p>The system features a modern desktop, an interactive Start menu, a taskbar, and a window management interface that allows multiple applications to run within the same workspace. Users can personalize the environment through system settings, including language preferences, wallpapers, and sound effects.</p>
+                    <p>AetherOS is designed to work across desktop and mobile devices without requiring additional software or installation. Although it runs in a browser, it recreates many of the interactions found in a traditional desktop operating system.</p>
+                    <p>This release is part of an ongoing development process. System features, interface behavior, and overall stability may continue to change as new updates become available.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 opacity-80"><span>Version: 11</span><span>•</span><span>Build: 26.12</span></div>
+                <div id="about-help-panel" hidden class="rounded-lg bg-black/10 p-3 space-y-2" style="display:none">
+                    <strong>Quick Help</strong>
+                    <p>Open apps from Start or the desktop. Drag a window by its title bar, and double-click the title bar to maximize it.</p>
+                    <p>Use Settings to change the language, appearance, and sounds. For power options, open Start and select the power icon.</p>
+                </div>
+                <div class="flex flex-wrap justify-end gap-2">
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" aria-expanded="false" aria-controls="about-help-panel" onclick="var p=document.getElementById('about-help-panel');p.hidden=!p.hidden;p.style.display=p.hidden?'none':'block';this.setAttribute('aria-expanded',String(!p.hidden));">Help</button>
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="playStartupChime()">🔊 Chime</button>
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="closeApp('about')">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 18. World Clock & Weather -->
+        <div id="win-worldclock" class="os-window w-[94vw] sm:w-[460px]" style="top: 64px; left: 96px;" onmousedown="focusApp('worldclock')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-worldclock')">
+                <span class="text-sm font-semibold">🌍 World Clock &amp; Weather</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="worldclock">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="worldclock">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="opacity-75">Global Time &amp; Weather</span>
+                    <button type="button" id="wc-unit-btn" class="ui-btn px-2.5 py-1 font-semibold" onclick="toggleTempUnit()">°C / °F</button>
+                </div>
+                <div id="wc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+        </div>
+
+        <!-- 19. Clock, Timer & Stopwatch -->
+        <div id="win-clock" class="os-window w-[94vw] sm:w-[460px]" style="top: 70px; left: 108px;" onmousedown="focusApp('clock')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-clock')">
+                <span class="text-sm font-semibold">⏱️ Clock, Timer &amp; Stopwatch</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="clock">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="clock">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-black/5 text-center">
+                    <div class="opacity-65 text-[11px]">Current Time</div>
+                    <div id="app-clock-now" class="text-2xl font-bold font-mono-code">00:00:00</div>
+                </div>
+                <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold">Stopwatch</span>
+                        <span id="sw-readout" class="font-mono-code font-bold text-sm">00:00.0</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" class="accent-btn px-2.5 py-1" onclick="swStart()">Start</button>
+                        <button type="button" class="ui-btn px-2.5 py-1" onclick="swPause()">Pause</button>
+                        <button type="button" class="ui-btn px-2.5 py-1" onclick="swLap()">Lap</button>
+                        <button type="button" class="ui-btn px-2.5 py-1" onclick="swReset()">Reset</button>
+                    </div>
+                    <div id="sw-laps" class="max-h-20 overflow-y-auto font-mono-code text-[11px] space-y-0.5"></div>
+                </div>
+                <div class="p-3 rounded-xl bg-black/5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold">Countdown Timer</span>
+                        <span id="tm-readout" class="font-mono-code font-bold text-sm">00:30</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="tm-min" type="number" min="0" max="99" value="0" class="w-14 px-2 py-1 rounded bg-white/85 text-slate-900 border border-black/15" title="Minutes">
+                        <span>m</span>
+                        <input id="tm-sec" type="number" min="0" max="59" value="30" class="w-14 px-2 py-1 rounded bg-white/85 text-slate-900 border border-black/15" title="Seconds">
+                        <span>s</span>
+                        <button type="button" class="accent-btn px-2.5 py-1" onclick="tmStart()">Start</button>
+                        <button type="button" class="ui-btn px-2.5 py-1" onclick="tmStop()">Stop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20. Color Picker & Palette Generator -->
+        <div id="win-color" class="os-window w-[94vw] sm:w-[440px]" style="top: 74px; left: 116px;" onmousedown="focusApp('color')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-color')">
+                <span class="text-sm font-semibold">🎨 Color Picker &amp; Palette</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="color">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="color">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-3 text-xs">
+                <div class="flex items-center gap-2">
+                    <input id="cp-picker" type="color" value="#0284c7" class="w-10 h-9 rounded cursor-pointer border-0" oninput="cpUpdate()">
+                    <button type="button" class="ui-btn px-3 py-1.5 font-semibold" onclick="cpGenPalette()">Generate Palette</button>
+                    <button type="button" class="accent-btn px-3 py-1.5" onclick="cpApply()">Apply to OS Accent</button>
+                </div>
+                <div id="cp-formats" class="p-2.5 rounded-xl bg-black/5 font-mono-code space-y-1"></div>
+                <div id="cp-swatches" class="grid grid-cols-5 gap-2"></div>
+            </div>
+        </div>
+
+        <!-- 21. 2048 Mini Game -->
+        <div id="win-game2048" class="os-window w-[310px]" style="top: 66px; left: 126px;" onmousedown="focusApp('game2048')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-game2048')">
+                <span class="text-sm font-semibold">🔢 2048</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="game2048">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="game2048">×</button>
+                </div>
+            </div>
+            <div class="p-3 flex flex-col items-center gap-2.5 text-xs">
+                <div class="w-full flex items-center justify-between font-semibold">
+                    <span>Score: <span id="g2048-score" class="font-mono-code">0</span></span>
+                    <span>Best: <span id="g2048-best" class="font-mono-code">0</span></span>
+                    <button type="button" class="ui-btn px-2.5 py-1" onclick="g2048Reset()">New</button>
+                </div>
+                <div id="g2048-board" class="g2048-grid"></div>
+                <div class="grid grid-cols-3 gap-1 w-32 text-center">
+                    <div></div>
+                    <button type="button" class="ui-btn py-1" onclick="g2048Move('up')">▲</button>
+                    <div></div>
+                    <button type="button" class="ui-btn py-1" onclick="g2048Move('left')">◀</button>
+                    <button type="button" class="ui-btn py-1" onclick="g2048Move('down')">▼</button>
+                    <button type="button" class="ui-btn py-1" onclick="g2048Move('right')">▶</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 22. System Log / Event Viewer -->
+        <div id="win-syslog" class="os-window w-[95vw] sm:w-[540px]" style="top: 76px; left: 82px;" onmousedown="focusApp('syslog')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-syslog')">
+                <span class="text-sm font-semibold">📜 System Log &amp; Event Viewer</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="syslog">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="syslog">×</button>
+                </div>
+            </div>
+            <div class="p-3 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                    <select id="syslog-cat" class="px-2.5 py-1 rounded-lg bg-white/85 text-slate-900 border border-black/15 outline-none" onchange="renderSysLog()">
+                        <option value="ALL">All Events</option>
+                        <option value="SYSTEM">SYSTEM</option>
+                        <option value="APP">APP</option>
+                        <option value="THEME">THEME</option>
+                        <option value="CMD">CMD</option>
+                    </select>
+                    <button type="button" class="ui-btn px-2.5 py-1 text-rose-600 font-semibold" onclick="clearSysLog()">Clear Logs</button>
+                </div>
+                <div id="syslog-list" class="h-56 overflow-y-auto p-2 rounded-xl bg-black/5 font-mono-code text-[11px] space-y-1 selectable"></div>
+            </div>
+        </div>
+
+        <!-- 23. Help & Shortcut Guide -->
+        <div id="win-help" class="os-window w-[94vw] sm:w-[460px]" style="top: 82px; left: 94px;" onmousedown="focusApp('help')">
+            <div class="win-header" onpointerdown="startDrag(event,'win-help')">
+                <span class="text-sm font-semibold">❓ Help &amp; Shortcut Guide</span>
+                <div class="win-controls">
+                    <button type="button" class="win-ctrl-btn" data-act="min" data-app="help">−</button>
+                    <button type="button" class="win-ctrl-btn close-btn" data-act="close" data-app="help">×</button>
+                </div>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs overflow-y-auto max-h-80">
+                <div class="font-bold text-sm">Keyboard Shortcuts</div>
+                <div class="p-2.5 rounded-xl bg-black/5 space-y-1 font-mono-code text-[11px]">
+                    <div>Ctrl + K : Command Palette</div>
+                    <div>Win + R / Ctrl + R : Run Dialog</div>
+                    <div>Alt + Tab : Window Switcher</div>
+                    <div>Ctrl + Shift + Esc : Task Manager</div>
+                    <div>F2 / Del (at Boot) : BIOS Setup</div>
+                </div>
+                <div class="font-bold text-sm">Terminal &amp; Tips</div>
+                <div class="p-2.5 rounded-xl bg-black/5 space-y-1 text-[11px]">
+                    <div>• Try secret command <b>eyxoryn</b> in Terminal.</div>
+                    <div>• Right-click desktop to sort icons, add sticky notes, or open settings.</div>
+                    <div>• Use Guest Mode on Sign-in for a temporary session that resets on sign-out.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Widget Board -->
+    <div id="widget-board" class="flyout-panel glass p-3.5 space-y-3 text-xs">
+        <div class="flex items-center justify-between font-semibold text-sm"><span>Widgets</span><span id="w-clock" class="font-mono-code text-xs opacity-75"></span></div>
+        <div class="p-3 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 space-y-1">
+            <div class="flex justify-between items-center"><span id="w-weather-temp" class="text-2xl">—</span><span id="ae-weather-city" class="font-semibold">Semarang</span></div>
+            <div class="opacity-75 text-[11px]"><span id="ae-weather-condition">Loading weather…</span></div>
+        </div>
+        <div class="p-3 rounded-xl bg-black/5 space-y-1.5">
+            <div class="font-semibold">Quick Note</div>
+            <textarea id="widget-note" rows="3" placeholder="Jot something down..." class="w-full p-2 rounded-lg bg-white/80 text-slate-900 border border-black/10 outline-none resize-none text-xs" oninput="safeStorageSet('aether_wnote',this.value)"></textarea>
+        </div>
+        <div class="p-3 rounded-xl bg-black/5 flex justify-between">
+            <div><div class="opacity-65">CPU Cores</div><div id="w-cores" class="font-bold">—</div></div>
+            <div><div class="opacity-65">Memory</div><div id="w-ram" class="font-bold">—</div></div>
+            <div><div class="opacity-65">Desktop</div><div id="w-desk" class="font-bold">1</div></div>
+        </div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu" class="flyout-panel glass p-3 space-y-3">
+        <input id="start-search" type="search" placeholder="Search apps..." class="w-full px-3 py-1.5 rounded-xl bg-white/85 text-slate-900 text-xs outline-none border border-black/10" oninput="renderStartGrid()">
+        <div id="start-grid" class="grid grid-cols-4 gap-2 text-center text-[11px] max-h-56 overflow-y-auto"></div>
+        <div class="pt-2 border-t border-black/10 flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+                <div id="start-avatar" class="w-7 h-7 rounded-full bg-sky-500 text-white text-xs font-bold flex items-center justify-center overflow-hidden">AU</div>
+                <span id="start-username" class="text-xs font-semibold">Aether User</span>
+            </div>
+            <div class="flex gap-1">
+                <button type="button" class="ui-btn px-2 py-1 text-[11px]" onclick="closeFlyouts();signOut()" title="Sign Out">🚪</button>
+                <button type="button" class="ui-btn px-2 py-1 text-[11px]" onclick="closeFlyouts();showLock()" title="Lock">🔒</button>
+                <button type="button" class="ui-btn px-2 py-1 text-[11px]" onclick="closeFlyouts();enterSleep()" title="Sleep">🌙</button>
+                <div id="ae-power-wrap" style="position:relative">
+                  <button type="button" id="ae-start-power" class="ui-btn px-2 py-1 text-sm" title="Power" aria-label="Power" aria-expanded="false">⏻</button>
+                  <div id="ae-start-power-menu" hidden style="position:absolute;bottom:calc(100% + 8px);right:0;min-width:155px;padding:6px;background:#26364a;color:white;border:1px solid #ffffff50;border-radius:10px;box-shadow:0 5px 20px #0005;z-index:1000">
+                    <button type="button" data-power="shutdown">⏻ Shut down</button>
+                    <button type="button" data-power="restart">↻ Restart</button>
+                    <button type="button" data-power="sleep">☾ Sleep</button>
+                    <button type="button" data-power="lock">▣ Lock</button>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Control Center -->
+    <div id="action-center" class="flyout-panel">
+      <div class="cc-heading">Control Center</div>
+      <div class="cc-grid">
+        <button id="ac-wifi" class="accent-btn" onclick="toggleQuick('wifi')"><span class="cc-symbol">◉</span><span>Wi-Fi</span></button>
+        <button id="ac-air" class="ui-btn" onclick="toggleQuick('air')"><span class="cc-symbol">✈</span><span>Airplane Mode</span></button>
+        <button id="ac-night" class="ui-btn" onclick="toggleQuick('night')"><span class="cc-symbol">☾</span><span>Night Light</span></button>
+        <button id="ac-mute" class="ui-btn" onclick="toggleMute()"><span class="cc-symbol">◖))</span><span>Sound</span></button>
+      </div>
+      <div class="cc-slider"><label for="ac-br-slider">☀ &nbsp; Display <span id="ac-br-lbl">100%</span></label><input id="ac-br-slider" type="range" min="40" max="100" value="100" oninput="setBrightness(this.value)"></div>
+      <div class="cc-slider"><label for="ac-vol-slider">◖)) &nbsp; Sound <span id="ac-vol-lbl">70%</span></label><input id="ac-vol-slider" type="range" min="0" max="100" value="70" oninput="setVolume(this.value)"></div>
+      <button class="cc-settings" onclick="closeFlyouts();openApp('settings')">System Settings…</button>
+    </div>
+
+    <!-- Notification Center + Mini Calendar -->
+    <div id="notif-center" class="flyout-panel glass p-3.5 space-y-3 text-xs">
+        <div class="flex items-center justify-between font-semibold">
+            <span>Notifications</span>
+            <button type="button" class="ui-btn px-2 py-0.5 text-[11px]" onclick="clearNotifs()">Clear all</button>
+        </div>
+        <div id="notif-list" class="max-h-36 overflow-y-auto space-y-1.5">
+            <div class="opacity-60 text-center py-3">No notifications yet.</div>
+        </div>
+        <div class="pt-2 border-t border-black/10 space-y-1.5">
+            <div id="nc-cal-head" class="font-semibold text-center"></div>
+            <div id="nc-cal-grid" class="grid grid-cols-7 gap-1 text-center text-[11px]"></div>
+        </div>
+    </div>
+
+    <!-- Clipboard History Panel -->
+    <div id="clipboard-panel" class="flyout-panel glass p-3.5 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between font-semibold">
+            <span>📋 Clipboard History</span>
+            <button type="button" class="ui-btn px-2 py-0.5 text-[11px]" onclick="clearClipboard()">Clear</button>
+        </div>
+        <div id="clipboard-list" class="max-h-56 overflow-y-auto space-y-1.5">
+            <div class="opacity-60 text-center py-4">Copy any text inside AetherOS to see it here.</div>
+        </div>
+    </div>
+
+    <!-- Centered Floating Taskbar -->
+    <footer id="taskbar" class="glass">
+        <button type="button" class="ui-btn h-9 px-2 text-xs shrink-0" onclick="toggleFlyout('widget-board')" title="Widgets">🧩</button>
+        <button type="button" id="btn-start" class="ui-btn h-9 w-9 flex items-center justify-center shrink-0" onclick="toggleFlyout('start-menu')" title="Start">
+            <svg width="20" height="20" viewBox="0 0 100 100" fill="none"><path d="M50 8L14 88H30L50 41L70 88H86L50 8Z" fill="#0284c7"/><path d="M35 64H65L59 52H41L35 64Z" fill="#bae6fd"/></svg>
+        </button>
+        <button type="button" class="ui-btn h-9 px-2 text-[11px] font-semibold shrink-0" onclick="switchDesktop()" title="Virtual Desktop">
+            <span id="desk-badge">D1</span>
+        </button>
+        <button type="button" class="ui-btn h-9 px-2 text-xs shrink-0 hidden sm:flex items-center" onclick="togglePalette(true)" title="Command Palette (Ctrl+K)">🔍</button>
+        <button type="button" class="ui-btn h-9 px-2 text-xs shrink-0 hidden sm:flex items-center" onclick="toggleAltTab(true)" title="Task View (Alt+Tab)">🗂️</button>
+        <div id="taskbar-tabs" class="flex items-center gap-1 overflow-x-auto max-w-[38vw]"></div>
+        <div class="h-5 w-px bg-current opacity-20 mx-0.5 shrink-0"></div>
+        <button type="button" class="ui-btn h-8 px-2 text-xs shrink-0" onclick="toggleFlyout('clipboard-panel')" title="Clipboard History">📋</button>
+        <button type="button" class="ui-btn h-8 px-2 text-xs shrink-0 flex items-center gap-1" onclick="toggleFlyout('action-center')" title="Quick Settings">
+            <span id="tray-wifi">📶</span><span id="tray-vol">🔊</span>
+        </button>
+        <div class="text-right leading-tight shrink-0 cursor-pointer px-1" onclick="toggleFlyout('notif-center')" title="Notifications &amp; Calendar">
+            <div id="tb-time" class="text-[11px] font-mono-code font-semibold">00:00</div>
+            <div id="tb-date" class="text-[9px] opacity-75">Dec 23</div>
+        </div>
+    </footer>
+
+    <div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-profile" onmousedown="focusApp('profile')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-profile')"><span class="text-sm font-semibold">👤 Creator Profile</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="profile">−</button><button class="win-ctrl-btn" data-act="max" data-app="profile">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="profile">×</button></div></div><div class="eyx-content"><div class="inside hero"><div><img alt="eyxoo creator logo" class="logo" src="assets/logo.png"/><h1>Creator Profile</h1><p>Roblox GFX Artist / 3D Animator / Editor</p><p class="tag">MOBILE CREATOR · INDONESIA</p></div><div class="screen stage"><h3>Roblox Avatar</h3><img alt="Roblox avatar" id="avatar" src="assets/avatar.png"/><p id="eyx-avatar-status">Roblox / Reyy_ZA2</p><p><a class="btn" href="https://www.roblox.com/search/users?keyword=Reyy_ZA2" rel="noopener" target="_blank">Find Reyy_ZA2 on Roblox</a></p></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-aboutme" onmousedown="focusApp('aboutme')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-aboutme')"><span class="text-sm font-semibold">📖 About Me</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="aboutme">−</button><button class="win-ctrl-btn" data-act="max" data-app="aboutme">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="aboutme">×</button></div></div><div class="eyx-content"><div class="inside"><p>Hey! I'm eyxoo, an Indonesian Roblox creator who enjoys turning ideas into GFX, 3D animations and video edits.</p><p>I mostly create on my phone using Prisma3D and Alight Motion. I enjoy working on character poses, lighting, composition, keyframes and music sync. Roblox is not just a game to me, it's also a place to experiment with visual storytelling.</p><p>Outside of editing, I enjoy gaming, listening to music and exploring technology. I'm always learning new techniques and trying to improve my work, one project at a time.</p><p>Here you'll find a collection of my artwork and creative projects. Thanks for stopping by!</p></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-creative" onmousedown="focusApp('creative')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-creative')"><span class="text-sm font-semibold">✨ Creative Stats</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="creative">−</button><button class="win-ctrl-btn" data-act="max" data-app="creative">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="creative">×</button></div></div><div class="eyx-content"><div class="inside grid"><div class="tile"><h3>Roblox GFX</h3>Character posing, lighting and composition.</div><div class="tile"><h3>3D Animation</h3>Keyframes and character movement.</div><div class="tile"><h3>Video Editing</h3>Effects, transitions and music sync.</div><div class="tile"><h3>My Tools</h3>Prisma3D / Alight Motion</div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-gallery" onmousedown="focusApp('gallery')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-gallery')"><span class="text-sm font-semibold">🖼️ Artwork Gallery</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="gallery">−</button><button class="win-ctrl-btn" data-act="max" data-app="gallery">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="gallery">×</button></div></div><div class="eyx-content"><div class="inside"><div class="grid gallery" id="eyx-gallery"><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Profile" src="assets/arts/eyxoo-profile.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Profile</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Eyxoo Banner" src="assets/arts/eyxoo-banner.png" style="width:100%;height:auto;cursor:pointer"/><h3>Eyxoo Banner</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Gruy P Banner" src="assets/arts/Gruy P Banner.png" style="width:100%;height:auto;cursor:pointer"/><h3>Gruy P Banner</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Blue Roblox GFX"  src="assets/arts/art-1.png" style="width:100%;height:auto;cursor:pointer"/><h3>Blue Roblox GFX</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Block Tales"  src="assets/arts/art-2.png" style="width:100%;height:auto;cursor:pointer"/><h3>Block Tales</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Birthday GFX"  src="assets/arts/art-3.png" style="width:100%;height:auto;cursor:pointer"/><h3>Birthday GFX</h3></div><div class="tile"><img role="button" tabindex="0" onclick="eyxView(this)" alt="Birthday Collaboration"  src="assets/arts/art-4.png" style="width:100%;height:auto;cursor:pointer"/><h3>Birthday Collaboration</h3></div></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-projects" onmousedown="focusApp('projects')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-projects')"><span class="text-sm font-semibold">📁 Projects</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="projects">−</button><button class="win-ctrl-btn" data-act="max" data-app="projects">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="projects">×</button></div></div><div class="eyx-content"><div class="inside grid">
+<div class="tile"><h3>Roblox GFX</h3><p>Character posing, lighting and composition. See selected work in the gallery.</p><a class="btn" href="#" onclick="openApp('gallery');return false">View gallery</a></div>
+<div class="tile"><h3>3D Animation</h3><p>Roblox character animation and keyframe experiments in Prisma3D.</p></div>
+<div class="tile"><h3>Video Editing</h3><p>Mobile edits, transitions and music synchronization in Alight Motion.</p></div>
+<div class="tile"><h3>Personal Projects</h3><p>Creative experiments and new ideas in progress.</p></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-toolbox" onmousedown="focusApp('toolbox')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-toolbox')"><span class="text-sm font-semibold">🛠️ My Toolbox</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="toolbox">−</button><button class="win-ctrl-btn" data-act="max" data-app="toolbox">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="toolbox">×</button></div></div><div class="eyx-content"><div class="inside grid"><div class="tile"><h3>Prisma3D</h3>3D posing and animation on mobile.</div><div class="tile"><h3>Alight Motion</h3>Video editing, effects and motion graphics.</div><div class="tile"><h3>Roblox</h3>Character inspiration and creative projects.</div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-status" onmousedown="focusApp('status')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-status')"><span class="text-sm font-semibold">📊 Current Status</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="status">−</button><button class="win-ctrl-btn" data-act="max" data-app="status">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="status">×</button></div></div><div class="eyx-content"><div class="inside"><p><b>Creative mode:</b> Exploring GFX and animation.</p><p><b>Platform:</b> Mobile creator</p><p class="tag">Status is a profile note, not live activity.</p></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-guestbook" onmousedown="focusApp('guestbook')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-guestbook')"><span class="text-sm font-semibold">📘 Guestbook</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="guestbook">−</button><button class="win-ctrl-btn" data-act="max" data-app="guestbook">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="guestbook">×</button></div></div><div class="eyx-content"><div class="inside"><p>Leave a message in this browser's local guestbook. Messages are not shared publicly or sent to the owner.</p><form id="guest-form"><label for="guest-name">Name</label><input id="guest-name" maxlength="40" placeholder="Your name" required=""/><label for="guest-msg">Message</label><textarea id="guest-msg" maxlength="300" placeholder="Write a message..." required=""></textarea><button type="submit">Save locally</button></form><div aria-live="polite" id="guest-entries"></div></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-facts" onmousedown="focusApp('facts')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-facts')"><span class="text-sm font-semibold">💡 Fun Facts</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="facts">−</button><button class="win-ctrl-btn" data-act="max" data-app="facts">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="facts">×</button></div></div><div class="eyx-content"><div class="inside"><ul><li>I create most of my work on a phone.</li><li>I enjoy Roblox GFX, animation and editing.</li><li>Music is part of my creative process.</li><li>I like retro desktop aesthetics.</li></ul></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-socials" onmousedown="focusApp('socials')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-socials')"><span class="text-sm font-semibold">🌐 Social Links</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="socials">−</button><button class="win-ctrl-btn" data-act="max" data-app="socials">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="socials">×</button></div></div><div class="eyx-content"><div class="inside"><a class="btn" href="https://www.youtube.com/@eyxoryn" rel="noopener" target="_blank">YouTube / @eyxoryn</a></div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[650px]" id="win-secret" onmousedown="focusApp('secret')" style="top:55px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-secret')"><span class="text-sm font-semibold">🔒 Secret Room</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="secret">−</button><button class="win-ctrl-btn" data-act="max" data-app="secret">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="secret">×</button></div></div><div class="eyx-content"><div class="inside"><p>You've found the hidden archive. A few little peeks behind the scenes.</p>
+<form class="secret-form" id="secret-form">
+<label for="secret-password">Enter the password to unlock this room:</label>
+<div class="secret-entry">
+<input autocomplete="off" id="secret-password" placeholder="Password..." required="" type="password"/>
+<button type="submit">Unlock</button>
+</div>
+<p aria-live="polite" class="secret-error" hidden="" id="secret-error" role="alert">Incorrect password. Try again!</p>
+</form>
+</div></div></div><div class="os-window eyx-window w-[95vw] sm:w-[720px]" id="win-archive" onmousedown="focusApp('archive')" style="top:45px;left:45px"><div class="win-header" onpointerdown="startDrag(event,'win-archive')"><span>🔓 Behind the Scenes &amp; Secret Note</span><div class="win-controls"><button class="win-ctrl-btn" data-act="min" data-app="archive">−</button><button class="win-ctrl-btn" data-act="max" data-app="archive">□</button><button class="win-ctrl-btn close-btn" data-act="close" data-app="archive">×</button></div></div><div class="eyx-content"><div class="inside">
+<p>Welcome to the secret room! Here's a look at how some of my Roblox creations come together.</p><div class="bts-grid"><article class="bts-card"><video controls="" playsinline="" poster="assets/bts-poster-1.jpg" preload="none" src="assets/bts-1.mp4"></video><h3>Behind the Scenes 01</h3><p>3D scene and character setup.</p></article><article class="bts-card"><video controls="" playsinline="" poster="assets/bts-poster-2.jpg" preload="none" src="assets/bts-2.mp4"></video><h3>Behind the Scenes 02</h3><p>Another peek into the creative process.</p></article></div><p class="tag">A small archive of my creative process · eyxoo</p>
+<div class="bts-grid"><article class="bts-card"><video controls playsinline preload="none" style="width:100%;max-height:60vh" src="assets/secret-bts-3.mp4"></video><h3>Behind the Scenes 03</h3></article><article class="bts-card"><video controls playsinline preload="none" style="width:100%;max-height:60vh" src="assets/secret-bts-4.mp4"></video><h3>Behind the Scenes 04</h3></article></div>
+<div class="secret-note">
+<h3>✦ A little secret note</h3>
+<p>Teehee, you found these! I didn't expect that you would find this page, actually it looks clear on the website. whatever</p>
+<p>Actually, I just want to say thank you for supporting me since the beginning of 2025, until now. It's been almost 2 years with me!</p>
+<p>and I know, BTS and Secret are still lacking.. because they are limited.. TwT but its okay</p>
+<p>From then until now I have still focused on improving my animation skills. i hope it gets better!</p>
+<p>jangan lupain aku yaa, semoga aku masih aktif di tahun kedepannya!!</p>
+<p>- Love, Eyxoo</p>
+</div>
+</div></div></div><script src="js/part-05.js"></script>
+<link rel="stylesheet" href="css/part-08.css">
+
+<div id="aether-bsod-overlay" class="aether-bsod" aria-live="assertive">
+  <div style="font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; margin-bottom: 18px;">:(</div>
+  <div style="font-size: clamp(1.3rem, 2.5vw, 2rem); margin-bottom: 12px;">
+    AetherOS ran into a critical problem and needs to recover.
+  </div>
+  <div style="max-width: 680px; font-size: 0.95rem; line-height: 1.55; opacity: 0.95; margin-bottom: 20px;">
+    Essential file <strong>C:\Website\index.html</strong> was deleted from File Explorer, causing cascading shell failures.
+  </div>
+  <div class="font-mono-code" style="font-size: 0.85rem; opacity: 0.9;">
+    Stop code: CRITICAL_WEB_ROOT_MISSING (0x000000EF)
+  </div>
+  <div class="font-mono-code" style="font-size: 0.9rem; margin-top: 16px;">
+    Press <strong>F5</strong> to restore index.html and return AetherOS 11 to normal.
+  </div>
+</div>
+
+<script src="js/part-06.js"></script>
+<script src="js/part-07.js"></script><script src="js/part-08.js"></script>
+<script src="js/part-09.js"></script>
+<script src="js/part-10.js"></script>
+
+<link rel="stylesheet" href="css/part-09.css">
+<div id="ae-power" role="dialog" aria-label="Power"><div style="text-align:center"><div style="font-size:42px">⏻</div><p id="ae-power-label">AetherOS</p><button id="ae-power-start" style="display:none">Start AetherOS</button></div></div>
+<div id="ae-preview"></div>
+<script src="js/part-11.js"></script>
+
+<link rel="stylesheet" href="css/part-10.css">
+
+<link rel="stylesheet" href="css/part-11.css" id="aether-window-layout-fix">
+<script src="js/part-12.js" id="aether-window-position-fix"></script>
+
+
+<script src="js/part-13.js"></script>
+
+
+<link rel="stylesheet" href="css/part-12.css" id="ae-desktop-polish">
+<script src="js/part-14.js" id="ae-desktop-polish-script"></script>
+
+<script src="js/part-15.js"></script>
+<script src="js/part-16.js"></script>
+<script src="js/part-17.js"></script>
+<script src="js/part-18.js"></script>
+<!-- Discourage casual saving of creator media; public assets remain accessible. -->
+<script src="js/part-19.js"></script>
+<link rel="stylesheet" href="css/part-13.css" id="ae-direct-input">
+<script src="js/fps-badge.js"></script>
+<!-- AetherOS 7: Aero shell, using the original AetherOS application engine. -->
+<style id="aether7-aero">
+:root, [data-theme] { --glass-bg:#e6f2fc; --glass-border:#82a8c9; --glass-blur:0px; --win-bg:#f3f7fc; --win-bar:#c6e1f6; --text-main:#172b40; --text-sub:#465d72; --accent:#2379b5; }
+body {font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;color:#172b40;}
+#wallpaper-layer {background:radial-gradient(ellipse at 72% 28%,#a9e8ff 0%,transparent 36%),radial-gradient(ellipse at 20% 85%,#54a6dd 0%,transparent 45%),linear-gradient(145deg,#103c78,#277fbd 52%,#123e73)!important;}
+#wallpaper-layer::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 68% 55%,#e3faff66,transparent 32%);pointer-events:none;}
+.glass,.os-window {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.os-window {background:#e8f3fc!important;border:1px solid #467da7!important;border-radius:9px 9px 5px 5px!important;box-shadow:0 0 0 1px #e4f6ff inset,0 5px 18px #12324e70!important;transition:none!important;}
+.os-window .win-header {background:linear-gradient(#e8f7ff,#a5d2ee 48%,#78b2db 50%,#c4e2f4)!important;color:#102f4b!important;min-height:32px;border-bottom:1px solid #7aa4c5;box-shadow:inset 0 1px #fff;}
+.os-window .win-controls {gap:1px!important;}
+.os-window .win-ctrl-btn {border:1px solid #658eb1!important;border-radius:3px!important;background:linear-gradient(#f4fbff,#9dc9e6)!important;color:#17334b!important;min-width:25px;box-shadow:inset 0 1px #fff;}
+.os-window .close-btn {background:linear-gradient(#f9b4a8,#c53d2b)!important;color:white!important;border-color:#a33b31!important;}
+.os-window .win-ctrl-btn:hover {filter:brightness(1.12);}
+#taskbar {position:fixed!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;height:48px!important;border-radius:0!important;display:flex!important;align-items:center;gap:5px;padding:0 6px!important;overflow-x:auto;overflow-y:hidden;background:linear-gradient(#8fc5eb,#376b9a 48%,#17416e 50%,#326b9e)!important;border:0!important;border-top:1px solid #c7e8ff!important;box-shadow:0 -2px 9px #102c5166!important;color:white!important;z-index:8000;}
+#taskbar .ui-btn {background:linear-gradient(#ffffff40,#78a8d733)!important;border:1px solid #b7dbf266!important;color:white!important;border-radius:4px!important;box-shadow:inset 0 1px #ffffff66!important;}
+#taskbar #btn-start {order:-5;width:43px!important;height:43px!important;border-radius:50%!important;border:2px solid #d2ecff!important;background:radial-gradient(circle at 38% 25%,#a4edff,#3185d1 48%,#104879 78%)!important;box-shadow:0 1px 5px #0b294c,inset 0 1px 4px white!important;}
+#taskbar #btn-start svg {width:25px;height:25px;filter:drop-shadow(0 1px 1px #fff);}
+#taskbar-tabs {flex:1;max-width:none!important;min-width:0;}
+#start-menu {left:6px!important;bottom:50px!important;width:min(360px,calc(100vw - 12px))!important;border:1px solid #a9c9e0!important;border-radius:9px 9px 0 0!important;background:linear-gradient(110deg,#f8fcff 65%,#c2def1)!important;color:#17334b!important;transform:translateY(8px)!important;}
+#start-menu.open {transform:translateY(0)!important;}
+.flyout-panel {bottom:50px;border-radius:8px!important;background:#e7f2fb!important;color:#18324b!important;border:1px solid #8baec9!important;}
+#desktop-icons {padding-bottom:52px;}
+#lock-screen,#boot-screen {background:linear-gradient(145deg,#0d315e,#287eb5 55%,#102e56)!important;}
+.eyx-window.open {animation:none!important;}
+@media(max-width:600px){#taskbar{height:43px!important;gap:3px;padding:0 3px!important}#taskbar #btn-start{width:36px!important;height:36px!important}.flyout-panel,#start-menu{bottom:45px!important}.os-window{max-height:calc(100dvh - 50px)!important}.os-window .win-header{min-height:30px;}}
+</style>
+</body>
+</html>
